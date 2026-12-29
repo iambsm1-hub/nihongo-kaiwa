@@ -2,7 +2,7 @@
 <resources>
   <string name="app_name">일본어 매일 회화</string>
   <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
-    <item name="android:statusBarColor">#fff26a2e</item>
+    <item name="android:statusBarColor">#ffffffff</item>
     <item name="android:windowLightStatusBar">true</item>
     <item name="android:navigationBarColor">#ff1b1612</item>
     <item name="android:windowBackground">@android:color/white</item>

@@ -152,7 +152,7 @@ public class Alarm extends BroadcastReceiver {
       if (uri != null) b.setSound(uri, at);
       if (!quiet) b.setVibrate(vib);
     }
-    b.setSmallIcon(R.drawable.ic_note).setColor(0xfff26a2e)
+    b.setSmallIcon(R.drawable.ic_note).setColor(0xffd13f0e)
       .setContentTitle("일본어 공부할 시간입니다").setContentText("누르면 오늘 배울 내용이 바로 열립니다.")
       .setCategory(Notification.CATEGORY_ALARM).setVisibility(Notification.VISIBILITY_PUBLIC).setAutoCancel(true)
       .setContentIntent(activity(c, "start", 2))

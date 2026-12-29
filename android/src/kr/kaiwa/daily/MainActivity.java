@@ -39,6 +39,10 @@ public class MainActivity extends Activity {
 
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
+    if (android.os.Build.VERSION.SDK_INT >= 27) { // 흰 화면에 맞춰 아래 이동 막대도 흰색, 단추는 어둡게
+      getWindow().setNavigationBarColor(0xffffffff);
+      getWindow().getDecorView().setSystemUiVisibility(0x2000 | 0x10); // LIGHT_STATUS_BAR | LIGHT_NAVIGATION_BAR
+    }
     try {
       updater = new Updater(new java.io.File(getFilesDir(), "update"), getString(R.string.update_url), getResources().getInteger(R.integer.content), getPackageManager().getPackageInfo(getPackageName(), 0).versionCode);
     } catch (PackageManager.NameNotFoundException e) { throw new IllegalStateException(e); }
