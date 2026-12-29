@@ -10,6 +10,7 @@
   회의 통역과 같은 dictation을 나눠 쓰므로 convOwnsMic()로 구분함. 대화 내용은 공개 자막(room/db)에 절대 보내지 말 것.
 - 플랫폼 기능(claude.use): dictation(마이크, 주인·같은 조직만), sample(번역·요약), tts(대화 통역 읽어 주기, 없으면 기기 음성), room, db, downloads, user.
   선언된 capabilities를 지우거나 바꾸지 말 것. 새 기능을 쓰면 declare_capabilities 먼저, 그다음 게시.
+- ui 선언(claims all)으로 플랫폼의 공유·댓글 줄을 없애고, 같은 버튼을 페이지 맨 아래(.plat)에 둠.
 - db 경로: live/state(진행자 자막), live/cfg(주제·용어집), live/summary(공유 요약). 규칙: live 읽기 view, 쓰기 admin.
 - 이 페이지는 공개(public) 상태: 게시할 때 shared_live "public"과 artifact_title "일본어 실시간 통역" 필요.
 - 수정 전 반드시 최신 버전을 다시 읽을 것(페이지에서 직접 고친 내용이 있을 수 있음). 고친 뒤 스크립트 문법 검사 후 게시.
@@ -19,7 +20,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>일본어 실시간 통역</title>
-<meta name="claude:search" content="A minimal Japanese-to-Korean live interpreter page. The host taps one microphone button; a live Korean subtitle updates while the speaker talks, finished phrases are kept below with the Japanese original, and others who open the shared page see the host's subtitles live. It has a meeting topic and editable glossary, a large-caption mode for screens, and saves the meeting log as a text file. When the meeting ends it drafts a Korean summary the host can edit and share to everyone viewing the page. A separate two-person conversation mode splits one phone screen between two speakers, who take turns talking while each turn is translated and read aloud in the other person's chosen language.">
+<meta name="claude:search" content="A minimal Japanese-to-Korean live interpreter page. The host taps one microphone button; a live Korean subtitle updates while the speaker talks, finished phrases are kept below with the Japanese original, and others who open the shared page see the host's subtitles live. It has a meeting topic and editable glossary, a large-caption mode for screens, and saves the meeting log as a text file. When the meeting ends it drafts a Korean summary the host can edit and share to everyone viewing the page. A full-screen button hides the surrounding browser page. A separate two-person conversation mode splits one phone screen between two speakers, who take turns talking while each turn is translated and read aloud in the other person's chosen language.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Noto+Sans+JP:wght@400&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#161616);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#8a8a8a,#8f8f8f);--line:light-dark(#ececec,#2a2a2a);--soft:light-dark(#f5f5f4,#202020);--acc:#111;--accInk:#fff}
@@ -38,7 +39,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 </head>
 <body>
 <style>
-header{padding:12px 0 4px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{padding:16px 0 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
 h1{font-size:15px;font-weight:700;margin:0}
 .hbtn{font-size:13px;color:var(--mute);padding:10px 8px;min-height:44px}
 .hbtn:hover{color:var(--ink)}
@@ -61,12 +62,11 @@ h1{font-size:15px;font-weight:700;margin:0}
 #endBtn{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:40px;color:var(--ink)}
 </style>
 <div class="wrap" id="top">
-<button class="convgo" id="convGo" type="button">상호간 통역 <small>휴대폰 하나로 번갈아 말하기</small></button>
 <header>
 <h1>실시간 통역 <span style="color:var(--mute);font-weight:400">日本語 → 한국어</span></h1>
-<div><button class="hbtn" id="bigBtn" type="button">큰 자막</button><button class="hbtn" id="setBtn" type="button" hidden>설정</button></div>
+<div class="tools"><button class="hbtn" id="bigBtn" type="button">큰 자막</button><button class="hbtn" id="setBtn" type="button" hidden>설정</button></div>
 </header>
-<div class="topic" id="topicView"></div>
+<div class="subrow"><div class="topic" id="topicView"></div><div class="tools"><button class="fsbtn" type="button" aria-label="전체화면" title="전체화면" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="convgo" id="convGo" type="button">상호간 통역</button></div></div>
 <section class="stage" aria-live="polite">
 <div class="ja-live" id="live" lang="ja"></div>
 <div class="ko-live" id="liveKo" data-ph="마이크를 누르면 번역이 여기에 나타납니다"></div>
@@ -151,10 +151,19 @@ body.big .ctrl{border:0}
 <div class="hist-top"><span id="histTitle">기록</span><div><button class="hbtn" id="copy" type="button">복사</button><button class="hbtn" id="clear" type="button" hidden>지우기</button></div></div>
 <ol id="list"><li class="empty">아직 기록이 없습니다.</li></ol>
 </section></div>
+<div class="wrap plat"><claude-people></claude-people><claude-comment></claude-comment><claude-share></claude-share></div>
 
 <style>
-.convgo{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:12px;background:var(--acc);color:var(--accInk);border-radius:12px;font-size:16px;font-weight:700}
-.convgo small{font-weight:400;font-size:13px;opacity:.75}
+.subrow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.topic{overflow-wrap:anywhere}
+.convgo{flex:none;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:13px}
+.tools{display:flex;flex:none;align-items:center}
+.fsbtn{width:44px;height:44px;display:grid;place-items:center;color:var(--mute)}
+.fsbtn:hover{color:var(--ink)}
+.fsbtn svg{width:18px;height:18px}
+.cbar .fsbtn{color:var(--ink)}
+.plat{display:flex;justify-content:flex-end;gap:8px;padding-bottom:24px;--claude-color:var(--mute)}
+body.big .plat{display:none}
 body.big .convgo{display:none}
 #conv{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column}
 body.talking{overflow:hidden}
@@ -195,6 +204,7 @@ body.talking{overflow:hidden}
 <div class="side" data-s="you"></div>
 <div class="cbar"><div>
 <button class="hbtn" id="convClose" type="button">닫기</button>
+<button class="fsbtn" type="button" aria-label="전체화면" title="전체화면" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 <button class="hbtn" id="convFace" type="button">화면 돌리기</button>
 <button class="hbtn" id="convSound" type="button" aria-pressed="true">소리 켬</button>
 <button class="hbtn" id="convSave" type="button">저장</button>
@@ -468,6 +478,26 @@ $('bigBtn').addEventListener('click',()=>{
   try{localStorage.setItem('big',on?'1':'')}catch(e){}
 });
 try{if(localStorage.getItem('big')==='1'){document.body.classList.add('big');$('bigBtn').textContent='기본 화면'}}catch(e){}
+// 전체화면: 주소창과 claude.ai 화면을 숨긴다. 지원하지 않는 기기에서는 버튼을 감춘다
+const FS_ON='M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',FS_OFF='M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5';
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement||null;
+function drawFs(){
+  const on=!!fsEl();
+  document.querySelectorAll('.fsbtn').forEach(b=>{
+    b.hidden=!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+    b.title=on?'전체화면 끝내기':'전체화면';b.setAttribute('aria-label',b.title);
+    b.querySelector('path').setAttribute('d',on?FS_OFF:FS_ON);
+  });
+}
+document.querySelectorAll('.fsbtn').forEach(b=>b.addEventListener('click',()=>{
+  const e=document.documentElement;
+  try{
+    const r=fsEl()?(document.exitFullscreen||document.webkitExitFullscreen).call(document):e.requestFullscreen?e.requestFullscreen({navigationUI:'hide'}):e.webkitRequestFullscreen();
+    if(r&&r.catch) r.catch(()=>{b.title='이 화면에서는 전체화면을 쓸 수 없습니다'});
+  }catch(err){}
+}));
+for(const n of ['fullscreenchange','webkitfullscreenchange']) document.addEventListener(n,drawFs);
+drawFs();
 $('setBtn').addEventListener('click',()=>{$('panel').hidden=!$('panel').hidden});
 function fillCfg(){$('topicIn').value=cfg.topic;$('glossIn').value=cfg.glossary;showTopic(cfg.topic)}
 $('saveCfg').addEventListener('click',()=>{
