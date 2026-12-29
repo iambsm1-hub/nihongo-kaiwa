@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <title>일본어 매일 회화</title>
-<meta name="claude:search" content="한국어 사용자를 위한 일본어 학습 페이지. 12단계 48챕터(반도체 포토레지스트 업무 4단계 포함)를 단어, 문법, 회화, 확인 시험 순서로 배운다. 초급·중급·고급과 일상, 쇼핑, 길찾기, 취미, 여행·음식, 비즈니스, 반도체 포토레지스트 주제로 나뉜 73개 상황에서 골라 상대와 대사를 주고받는다. 따라 말하기, 골라 말하기, 스스로 말하기, Claude와 자유 대화, 간격 반복 복습과 단어장, SJPT 형식의 자체 제작 모의시험 10회와 가이드 답안이 있고, 마이크나 키보드 음성 입력으로 말하면 상대가 답한다. 단어와 문장을 큰 글씨로 한 장씩 넘겨 보며, 글자 크기를 세 단계로 고른다. 일본 역 표지판 모양의 주황색 화면. Japanese conversation practice, role play, flashcards.">
+<meta name="claude:search" content="한국어 사용자를 위한 일본어 학습 페이지. 히라가나·가타카나 22장(획순, 따라 쓰기, 읽기, 듣기)과 12단계 48챕터(반도체 포토레지스트 업무 4단계 포함)를 단어, 문법, 회화, 확인 시험 순서로 배운다. 초급·중급·고급과 일상, 쇼핑, 길찾기, 취미, 여행·음식, 비즈니스, 반도체 포토레지스트 주제로 나뉜 73개 상황에서 골라 상대와 대사를 주고받는다. 따라 말하기, 골라 말하기, 스스로 말하기, Claude와 자유 대화, 간격 반복 복습과 단어장, SJPT 형식의 자체 제작 모의시험 10회와 가이드 답안이 있고, 마이크나 키보드 음성 입력으로 말하면 상대가 답한다. 단어와 문장을 큰 글씨로 한 장씩 넘겨 보며, 글자 크기를 세 단계로 고른다. 전체 진도를 구불구불한 길로 보여 주고 하던 곳에서 이어 간다. 일본 역 표지판 모양의 주황색 화면. Japanese conversation practice, role play, flashcards.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
 <style>
@@ -13,7 +13,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Gothic A1","
 [lang=ja]{font-family:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;font-weight:700;word-break:normal;line-height:1.95}
 rt{font-size:.5em;font-weight:500;user-select:none}.nofuri rt{display:none}.nofuri [lang=ja]{line-height:1.6}
 button,input,select,textarea{font:inherit;color:inherit}
-button,.btn{min-height:44px;border:1.5px solid var(--line);background:var(--bg);border-radius:6px;padding:8px 16px;cursor:pointer;font-weight:600}
+button,.btn{min-height:38px;border:1.5px solid var(--line);background:var(--bg);border-radius:6px;padding:5px 12px;cursor:pointer;font-weight:600}
 button:hover{border-color:var(--ink)}button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:3px solid var(--bluet);outline-offset:2px}
 .main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -66,10 +66,10 @@ select,input[type=text],textarea{background:var(--bg);border:1.5px solid var(--s
 .sign .ch>small{font-size:16px;font-weight:800}.sign .ch b{font-size:clamp(26px,5vw,42px);line-height:1.35}.chip{padding:6px 12px;font-size:15px}.chip.ok{border-color:var(--bluet);color:var(--bluet)}.chs li{padding-block:14px}.cp{padding-bottom:48px}.cp h3{font-size:19px;margin-top:20px}.gr{border-top:1px solid var(--line);margin-top:26px;padding-top:4px}.gr h3 [lang=ja]{font-size:22px}.gr p{margin-top:4px}.dh .tb{max-width:none}.pick .good{border-color:var(--bluet);color:var(--bluet);opacity:1;font-weight:800}.gap{border-bottom:3px solid var(--or)}.line{display:flex;flex-wrap:wrap;gap:8px;min-height:62px;margin-top:12px;padding:8px 0;border-bottom:3px solid var(--or)}.lvt{font-size:14px;font-weight:600;color:var(--bluet);margin-left:6px}.plat .xh h2{margin-bottom:4px}
 #app{zoom:var(--fs)}#app:has(.learn){zoom:1}.focus .top{display:none}
 .tb2{display:flex;gap:6px;align-items:center}.tb2 a,.tb2 button{display:grid;place-items:center;min-height:44px;padding:6px 14px;background:#fff;color:#1b1612;border:0;border-radius:6px;font-weight:700;text-decoration:none}
-.trk{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:860px;margin:14px auto 0}.trk button{background:#fff;color:#1b1612;border-color:#fff;padding:8px 6px}
+.trk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:860px;margin:14px auto 0}.trk button{background:#fff;color:#1b1612;border-color:#fff;padding:6px 2px;font-size:16px;white-space:nowrap}
 .sec .lv{margin:10px 0 0;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.sec .lv [aria-pressed=true],.fsz [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.sec .lv+h3,.sec h2+h3{margin-top:18px}
 .all{border-top:1px solid var(--line);padding-block:10px}.all summary{cursor:pointer;font-weight:700;font-size:17px;min-height:36px}.all summary small{font-weight:400}.cp .list.xp+.row+.all,.cp .row+.all{margin-top:18px}
-.talk h3{margin-top:24px}#imp{width:100%;margin-top:10px}.ob{border-bottom:1px solid var(--line)}.one .bub [lang=ja]{font-size:25px}.one .msg{max-width:100%}.one .turn{position:static;max-height:none}.one{min-height:100vh}.turn .ans{font-size:25px}.xb .q{font-size:27px}.pick button{font-size:20px;padding-block:12px}.flash b{font-size:28px}.flash [lang=ja]{font-size:32px}rt{font-size:.55em}
+.talk h3{margin-top:24px}#imp{width:100%;margin-top:10px}.ob{border-bottom:1px solid var(--line)}.one .bub [lang=ja]{font-size:25px}.one .msg{max-width:100%}.one .turn{position:static;max-height:none}.one{min-height:100vh}.turn .ans{font-size:25px}.xb .q{font-size:27px}.pick button{font-size:19px;padding-block:8px}.flash b{font-size:28px}.flash [lang=ja]{font-size:32px}rt{font-size:.55em}
 .learn{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;max-width:900px;margin:auto}
 .lt{display:flex;align-items:center;gap:10px;background:var(--or);color:var(--on);padding:8px 14px;font-size:calc(16px*var(--fs))}.lt b{flex:1}.lt button{background:#fff;color:#1b1612;border:0}.lb{height:8px;background:var(--line)}.lb i{display:block;height:100%;background:var(--ink)}
 .lc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:16px 18px}
@@ -77,18 +77,38 @@ select,input[type=text],textarea{background:var(--bg);border:1.5px solid var(--s
 .lk{font-size:calc(25px*var(--fs));font-weight:700;line-height:1.4}.lx{font-size:calc(18px*var(--fs));line-height:1.65;text-align:left;max-width:34em}.lg [lang=ja]{font-size:calc(34px*var(--fs));line-height:1.7}.ls{font-size:calc(20px*var(--fs));line-height:1.4!important;color:var(--bluet)}
 .le [lang=ja]{font-size:calc(40px*var(--fs));line-height:1.8}.le.mid [lang=ja]{font-size:calc(33px*var(--fs))}.le.long [lang=ja]{font-size:calc(28px*var(--fs))}
 .le [lang=ja],.lg [lang=ja],.bub [lang=ja],.turn .ans [lang=ja],.xb .q [lang=ja],.xb .ans [lang=ja]{word-break:auto-phrase;text-wrap:balance}
-.lf{position:sticky;bottom:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;padding:10px 14px calc(14px + env(safe-area-inset-bottom));background:var(--bg);border-top:3px solid var(--or)}.lf button{min-height:62px;font-size:calc(19px*var(--fs));padding-inline:4px}
+.lf{position:sticky;bottom:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;padding:10px 14px calc(14px + env(safe-area-inset-bottom));background:var(--bg);border-top:3px solid var(--or)}.lf button{min-height:52px;font-size:calc(17px*var(--fs));padding-inline:4px}
 .app [data-m=free],.app [data-a=ai],.app [data-x=fb],.app #own,.app [data-free],.app .noapp{display:none!important}
+.home{padding-bottom:26px}.hc{background:#fff;color:#1b1612;border-radius:10px;max-width:860px;margin:14px auto 0;padding:16px 10px 12px;text-align:center}.hc>p{font-size:17px;font-weight:700}.hc h2{font-size:30px;font-weight:900;line-height:1.25;margin:2px 0 14px}
+.rd{display:block;width:100%;margin-top:12px}.steps{--ln:light-dark(#d9d0c8,#4a4038);--in:var(--ink);--pg:var(--bg);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin-top:4px}.hc .steps{--ln:#d9d0c8;--in:#1b1612;--pg:#fff}
+.steps button{position:relative;display:grid;justify-items:center;align-content:start;gap:4px;border:0;border-radius:0;background:none;color:inherit;padding:4px 0;font-size:17px;line-height:1.3}.steps button+button:before{content:"";position:absolute;top:19px;right:50%;width:100%;height:8px;background:var(--ln)}.steps .ok+button:before{background:var(--or)!important}
+.steps i{position:relative;z-index:1;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:5px solid var(--ln);background:var(--pg);font:900 20px/1 sans-serif}.steps .ok i{background:var(--or);border-color:var(--or);color:#1b1612}.steps .now i{border:10px solid var(--in);border-radius:5px;background:var(--pg)}
+.steps b{font-weight:700}.steps .now b{font-weight:900}.steps small{font-size:14px;color:inherit;font-weight:400}.steps .now small{background:var(--in);color:var(--pg);border-radius:20px;padding:1px 10px;font-weight:700}.steps [aria-pressed=true] b{border-bottom:4px solid var(--or)}
+.cont{display:grid;gap:2px;width:100%;max-width:860px;margin:12px auto 0;padding:10px 14px;background:#1b1612;color:#fff;border:0;border-radius:10px;text-align:center;line-height:1.4}.cont b{font-size:23px;font-weight:900}.cont span{font-size:16px;font-weight:500}.alt{display:block;margin:10px auto 0;background:none;border:0;color:#1b1612;text-decoration:underline;font-size:16px}
+.tot{display:flex;align-items:center;gap:18px;margin-top:10px}.tot>b{flex:none;white-space:nowrap;font-size:54px;font-weight:900;line-height:1}.tot>b small{font-size:26px}.tot p{font-size:17px}
+.map{display:flex;gap:4px;margin:14px 0 6px}.map span{flex:1;height:18px;background:var(--line);border-radius:3px;overflow:hidden}.map .now{outline:3px solid var(--ink);outline-offset:2px}.map i{display:block;height:100%;background:var(--or)}
+.chl{margin-top:14px}.chl button{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:2px 12px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:12px 4px;color:inherit}.chl .no{grid-row:1/3;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--zone);font-weight:800}.chl b{font-size:19px;line-height:1.35;grid-column:2/4}.chl .now{background:var(--zone)}.chl .now .no{background:#1b1612;color:#fff}
+.dt{display:flex;gap:5px}.dt i{flex:1;max-width:44px;height:9px;border-radius:5px;background:var(--line)}.dt .on{background:var(--or)}.chl small{font-size:15px;color:var(--soft)}.chl .now small{color:inherit;font-weight:800}
+.lnk{margin-top:14px}.ln{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:58px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;color:inherit;padding:8px 4px;text-align:left}.ln b{font-size:19px}.ln span{font-size:16px;color:var(--soft);text-align:right}
+.kc{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;margin-top:10px}.kc.five{grid-template-columns:repeat(5,minmax(0,1fr))}.kc.three{grid-template-columns:repeat(3,minmax(0,1fr))}.kc button{display:grid;place-items:center;padding:4px 0;line-height:1.25}.kc b{font-size:25px}.kc small{font-size:14px;font-weight:400;color:var(--soft)}
+.xb .kq{font-size:clamp(40px,13vw,64px);text-align:center;line-height:1.3}.kp{grid-template-columns:1fr 1fr}.pick.kp button{text-align:center;font-size:27px}
+.pad{width:min(62vw,40dvh,300px);aspect-ratio:1;border:2px solid var(--line);border-radius:10px;background:#fff;touch-action:none;cursor:crosshair}.pad path{fill:none;stroke-linecap:round;stroke-linejoin:round}.pad .gd{stroke:#e2dad3;stroke-width:.6;stroke-dasharray:3 3}.pad .bg{stroke:#e8e0d8;stroke-width:8}.pad .so{stroke:#f26a2e;stroke-width:5;stroke-dasharray:1;animation:so .6s calc(var(--i)*.75s + .3s) both linear}.pad text{font:700 8px sans-serif;fill:#0a5fa5}.pad #ink path{stroke:#1b1612;stroke-width:5}@keyframes so{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.pad .so{animation:none}}
+.pb{display:flex;gap:8px;justify-content:center}.pb button{font-size:15px}.kw{font-size:calc(18px*var(--fs));font-weight:500}.kw span{font-weight:800}
+.road{position:relative;width:100%;max-width:520px;margin:10px auto 0}.road svg{position:absolute;inset:0;width:100%;height:100%}.road path{fill:none;stroke-linecap:round}.r0{stroke:light-dark(#ddd4cc,#453b33);stroke-width:21}.r1{stroke:var(--or);stroke-width:21}.r2{stroke:light-dark(#fff,#16130f);stroke-width:1.6;stroke-dasharray:6 7}
+.rl{white-space:nowrap;position:absolute;left:0;right:0;text-align:center;font-size:14px;font-weight:700;line-height:1.2;margin:0;max-width:none}.rl b{display:inline-block;background:var(--ink);color:var(--bg);border-radius:4px;padding:0 7px;line-height:1.5}.rl small{font-weight:400;font-size:13px}
+.road button{position:absolute;translate:-50% -50%;width:11.5%;aspect-ratio:1;min-height:0;padding:3px;border:0;border-radius:50%;background:conic-gradient(#0a5fa5 var(--p),light-dark(#a89d93,#7a6d62) 0)}.road span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#fff;color:#1b1612;font-size:15px;font-weight:800}.road .ok{background:#1b1612}.road .ok span{background:var(--or)}.road .now{width:15%;border-radius:24%;background:#1b1612;padding:5px}.road .now span{border-radius:18%;font-size:19px;font-weight:900}.road [aria-pressed=true]{outline:3px solid var(--bluet);outline-offset:2px;z-index:2}
+.rb{position:sticky;bottom:0;display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--bg);border-top:3px solid var(--or);padding:8px 16px calc(8px + env(safe-area-inset-bottom));z-index:3}.rb b{display:block;font-size:17px;line-height:1.3}.rb span{font-size:14px;color:var(--soft)}.rb button{flex:none}
+.act>b{white-space:nowrap}.svd{background:var(--zone);border-radius:6px;padding:12px 14px}
 .act,.one .turn.on>.row{position:fixed;left:0;right:0;bottom:0;z-index:5;margin:0;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:8px;padding:10px max(14px,calc((100% - 720px)/2)) calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:3px solid var(--or)}
-.act:empty,.xb .pick button:disabled:not(.good,.bad){display:none}.act button,.act b,.one .turn.on>.row button{flex:1;min-height:58px;font-size:19px;padding-inline:6px}.act b{display:grid;place-items:center;color:var(--bluet)}.act b.no{color:var(--or)}.act [data-a=mic],.one .turn.on>.row [data-a=mic]{flex:none}.act .main,.one .turn.on>.row .main{flex:1.6}
+.act:empty,.xb .pick button:disabled:not(.good,.bad){display:none}.act button,.act b,.one .turn.on>.row button{flex:1;min-height:46px;font-size:17px;padding-inline:6px}.act b{display:grid;place-items:center;color:var(--bluet)}.act b.no{color:var(--or)}.act [data-a=mic],.one .turn.on>.row [data-a=mic]{flex:none}.act .main,.one .turn.on>.row .main{flex:1.6}
 .w:has(>.act),.one:has(.turn.on){padding-bottom:130px}
 .alm{display:grid;gap:12px;margin-top:10px}.alm input[type=time]{font-size:34px;font-weight:800;padding:10px 14px;width:100%;max-width:300px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.days button{padding:0;min-height:48px;min-width:0}.alm [aria-pressed=true],.lt [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .wake{min-height:calc(100dvh/var(--fs));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px 18px;background:var(--or);color:var(--on)}.wake .ck{font-size:76px;font-weight:800;line-height:1}.wake button{width:100%;max-width:420px;min-height:66px;font-size:22px;background:#fff;color:#1b1612;border:0}.wake .main{min-height:88px;font-size:26px;background:#1b1612;color:#fff}
 #toast{width:max-content;position:fixed;left:50%;top:14px;translate:-50%;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:6px;max-width:90vw;z-index:9}
-@media(max-width:680px){.day{grid-template-columns:1fr}.groups{grid-template-columns:minmax(0,1fr)}.xp li{grid-template-columns:minmax(0,1fr)!important}.xp .row{justify-content:flex-start}nav a{padding-inline:10px}.list li{grid-template-columns:minmax(0,1fr) auto}.list li span:nth-child(2){grid-row:2}.lv small{font-size:13px}.cp .seg button{font-size:13px;padding-inline:2px}.top nav{width:100%;overflow-x:auto}nav{margin-left:-12px}.seg button{font-size:14px}}
+@media(max-width:680px){.day{grid-template-columns:1fr}.groups{grid-template-columns:minmax(0,1fr)}.xp li{grid-template-columns:minmax(0,1fr)!important}.xp .row{justify-content:flex-start}nav a{padding:7px 8px;white-space:nowrap;flex:none}.list li{grid-template-columns:minmax(0,1fr) auto}.list li span:nth-child(2){grid-row:2}.lv small{font-size:13px}.cp .seg button{font-size:13px;padding-inline:2px}.top nav{width:100%;overflow-x:auto}nav{margin-left:-12px}.seg button{font-size:14px}}
 @media(prefers-reduced-motion:no-preference){.sts button:before{transition:background .2s}}
 </style></head><body>
-<header class="top"><div class="w"><h1>일본어 매일 회화</h1><div class="tb2"><button id="fs" hidden>전체 화면</button><a href="#more">설정</a></div><nav><a href="#today">오늘</a><a href="#talks">회화</a><a href="#review">복습</a><a href="#words">단어장</a><a href="#sjpt">SJPT</a></nav></div></header>
+<header class="top"><div class="w"><h1>일본어 매일 회화</h1><div class="tb2"><button id="fs" hidden>전체 화면</button><a href="#more">설정</a></div><nav><a href="#today">오늘</a><a href="#road">진도</a><a href="#talks">회화</a><a href="#review">복습</a><a href="#words">단어장</a><a href="#sjpt">SJPT</a></nav></div></header>
 <main id="app"></main><div id="toast" role="status" hidden></div>
 <script>
 // 설치형 앱에서만 쓰는 연결부. 휴대전화의 음성 기능을 웹 화면이 쓰는 모양(claude.use)으로 바꿔 준다.
@@ -3007,6 +3027,138 @@ for (const C of CHAPS) for (const w of C.words) if (!w.ex && EXS[w.ja]) [w.ex, w
 }
 
 </script><script>
+// 히라가나·가타카나 과정
+// 획순(KV): KanjiVG, Copyright (C) 2009/2010/2011 Ulrich Apel, https://kanjivg.tagaini.net
+// Creative Commons Attribution-Share Alike 3.0. 획 좌표만 뽑아 소수 첫째 자리로 줄였으며, KV 자료에는 같은 라이선스가 적용된다.
+const KV={"あ":"M31.0,33c0.8,0.8,2.7,1.8,5.2,1.7c8.6-0.2,20-2.1,29.5-4.2c1.5-0.3,4.6-0.8,6.6-0.5|M49.7,17.6c0.8,1,1.8,3.2,1.3,5.2c-3.7,16.7-6.2,38.1-5.1,53.6c0.4,5.7,1.8,10.8,3.3,13.6|M65.6,44.1c0.7,1.1,1.1,4.3,0.5,6.1c-4.6,12.2-11.2,23.7-25.3,35.7c-6.8,5.8-15.8,3.7-16.2-8.3c-0.3-10.8,13.3-23.1,32.3-26.7c12.4-2.3,27,1.3,30.5,12.7c4.0,13.1-3.7,26.3-20.8,30.4","ア":"M23.5,26.2c2.4,1.5,3.9,1.4,8.5,0.7c11.4-1.7,37.7-5.5,48.2-6.7c5.2-0.6,7.9,2.0,2.6,6.0c-6.7,5-13.1,9.5-23.2,16|M53.1,41.1c0.7,1.5,1.0,3.2,0.5,5.2c-4.0,18.4-9.9,31.8-19.9,45.4","い":"M21.5,29.6c2.0,2.1,2.6,4.6,2.1,7.4c-3.0,19.1-1.0,32.0,7.9,41.4c6.1,6.4,6.2,3.1,7.0-5.2|M72.9,36.5c9.4,8.0,17.7,18.8,18.4,33.8","イ":"M69.7,16.7c0.1,1.7-0.3,3.8-1.6,5.5c-10.1,12.8-23.7,29.6-45.6,42.8|M56.3,43.8c1,1.1,1.2,3,1.2,4.6c0,1.6,0,32.7,0,34.6c0,1.8-0.1,9.1-0.1,11.7","う":"M42,15.5c5.6,2.1,9.6,3,12.8,3c8.2,0,8,1.1-0.3,5.5|M33,42.3c2.1,1.1,4.1,2.8,8.5,1.3c4.3-1.5,12.7-7.1,18.5-7c5.7,0.1,10.2,5,10.2,18c0,15.4-8.2,30.2-24.3,41.2","ウ":"M53.2,14.6c1,1.1,1.2,3,1.2,4.6c0,1.6,0,10.7,0,12.6|M26.5,31.2c1,1.1,1.2,3,1.2,4.6c0.0,4.4,0.2,10.9,0.4,16.3c0.0,2.5,0.1,4.7,0.1,6.5|M29.1,35.8c19.3-2.2,40.2-4.2,49-5.5c8.7-1.2,8.2,0.8,6.2,6.8c-5,14.8-20.1,43.5-41,56.6","え":"M40.5,13.2c5.6,2.1,10,3,14.1,3c8.2,0,8,1.1-0.3,5.5|M32.5,45.1c1.8,1.2,4.5,1.7,7.3,0.6c3.2-1.2,17-7.8,21.2-9.8c4.2-2,8.3,0.0,4.3,4.6c-12.2,14.2-27.2,31.5-39.5,44.4c-3.2,3.4-0.5,3.5,1.5,1.3c13.5-14.1,18.1-20.1,23.6-20.1c7.1,0,3.5,16.7,6.7,22.3c3.2,5.6,19.1,3.7,26.1,2.1","エ":"M31.8,35.6c2.3,0.7,5.1,0.6,7.4,0.2c8.5-1.3,22.4-2.8,33.6-3.8c2.2-0.2,4.5-0.1,6.7,0.2|M53.3,38.1c1,1.1,1.3,3,1.2,4.6c-0.1,4.7-0.5,12.8-0.8,22.2c-0.0,2.3-0.1,4.7-0.2,7.1|M19,75.4c3.4,0.9,7.5,0.8,11.0,0.3c17.7-2.4,34.5-3.8,50.5-3.9c3.3-0.0,7.2,0.4,10.4,1.8","お":"M22.8,35.1c1.3,1,3.6,2.3,6,2.1c2.3-0.2,19.6-5.1,21.1-5.7c1.5-0.6,4-1.2,5.8-2|M41.5,16.1c2.2,1,3.5,4.3,3.1,7.3c-2.5,16.1-3.3,45.5-2.2,58.3c0.7,8.6-0.6,10.4-7.1,7.1c-5.1-2.6-13.7-8-13.7-12.3c0-7.5,24.3-23.6,44.7-23.6c17.2,0,25,8.2,25,17.2c0,8.2-9.3,18.8-26.7,21|M73,22.1c5.3,2.6,8.8,5.8,10.6,8.2c2.2,3.0,0.3,4.5-1.1,5","オ":"M19.5,37.8c3.9,1.7,7.5,1.5,11.0,1.0c18.0-2.7,34.4-4.5,50.5-5.4c3.3-0.1,6.3,0.1,10.4,1.3|M60.3,16.3c1.3,1.4,1.6,3.9,1.6,6.1c0,8-0.2,46.2-0.2,58.6c0,20.3-5.8,7.5-9.2,5.5|M60.2,36.3c0,1.6-1.6,3.6-3.6,6c-7.8,9.5-21.1,22.7-34.6,33","か":"M24.6,38.6c1.8,1.6,4.6,2.3,8.6,1c25.5-8.5,29.5-4.1,29.5,7.6c0,9.3-1.2,17.4-4.2,25.2c-7.6,19.7-10.8,17.3-16.1,10.8|M48.5,17.5c1,1.3,1.2,4.7,0.5,7.1c-5,15.2-18.0,40.9-19.6,43.8c-3.1,5.7-6.3,11.8-9.3,16.2|M77.3,31.6c7.5,6.8,13.2,15.7,15,24.8","カ":"M25.5,40.6c1.8,1.2,4.5,1.8,7.1,1.5c17.8-2.5,32.7-4.5,42.5-5.8c7.1-1,10.5,0.2,8.6,7.8c-2.1,8.2-4.4,17.8-9.2,29.1c-10.4,24.8-14.1,14.5-19.2,11.8|M55.8,17.1c0.8,1.6,1.2,3.8,0.7,6.7c-4.2,22.8-15.8,45.2-30.2,58.8","き":"M30.5,30.2c1.8,0.7,4.6,1.0,5.8,0.8c6.7-1,22.2-4.5,26.5-6c2.1-0.7,3.5-1.2,4.8-2.1|M36.2,48.7c2.0,0.8,4.9,1.2,6.2,0.9c7.2-1.1,23.8-5.0,28.3-6.7c2.3-0.8,3.7-1.4,5.2-2.4|M42,14.1c1.5,0.8,3.1,2.9,4,5.1c5.5,13.7,16,29.2,26.3,40.7c7.6,8.4,9.1,9.3-6,3.8|M33.7,83.2c10.6,9.7,27.2,8.6,38.1,5","キ":"M27,40.5c1.7,0.6,4.7,1.0,7.2,0.3c11.7-3.3,30.6-8.1,37.5-9.8c2.6-0.6,6.7-1.1,9-1|M19.5,65.8c2.2,0.8,6.2,1.1,9.4,0.1c17.7-5.5,32.6-9.0,49.1-12.9c3.4-0.8,8.8-1.5,11.7-1.3|M48.8,16.7c2.5,1.7,3.4,3.2,3.8,6.1c2.1,13.6,6.3,45.3,8.2,59.2c0.4,3,1,8.3,1.3,11.1","く":"M60.6,15c0.5,1.6,0.3,5.4-1,7.3c-6.7,9.6-14.3,19.0-18.6,24.5c-4,5-3.7,7.0-0.8,11c5.5,7.5,12.7,18.7,17.6,27.2c1.4,2.5,2.7,4.7,4.5,8.6","ク":"M50,19.6c0.3,1.5,0.3,3.4-0.5,5.1c-4.1,8.1-7.8,15.5-16.1,24.1|M51.2,28.6c2.6,0.2,5.6-0.3,7.6-0.8c6-1.5,9.7-2.3,15.1-3.8c5.7-1.6,7.5-0.4,5.1,4.8c-10.3,22.8-26.2,44.1-48.6,60.5","け":"M24.6,19.7c1.2,1.5,2.6,3.7,2.1,6.3c-3,15.8-6.5,29.5-4.8,44.6c2.0,18.8,2.2,4.7,6.7-3.5|M53.6,38.6c2.1,1.3,4.2,1.8,6.8,1.5c8.2-1.2,15.3-2.5,20.6-4c2.7-0.7,5.2-1.1,6.8-1.1|M71.6,14.3c2.1,1.3,2.8,3.3,2.8,5.1c0,11.6,0.1,20.3,0.1,30.1c0,20.7-0.6,30.8-12.5,42.2","ケ":"M40.9,17.8c0.4,1.9,0.3,4.4-0.5,6.5c-4.8,10.3-9.2,19.6-18.8,30.6|M37.8,37.6c2.1,0.8,4.1,1.0,6.6,0.5c12.6-2.7,25.5-4.8,35.7-6.5c3.6-0.5,6.2-0.7,9.2-0.5|M64.4,38.8c0.4,1.9,0.5,4.2-0.0,6.5c-3.6,13.7-9.2,31.2-24.6,43.8","こ":"M34.7,26.7c1.1,0.8,2.9,2.0,6,1.5c7.6-1.2,14.1-2.5,22.3-2.6c15.5-0.1,5.8,5-5.7,9|M30,68.1c2.2,14.5,15.2,17.9,31,16.7c6.5-0.5,11.8-1.2,17.6-2.8","コ":"M30.1,35c1.7,1,3.0,2.1,6.5,1.6c14.2-2.2,29.6-4.2,37.3-5.5c9.3-1.5,9.8,0.2,8,7.5c-2.7,10.7-5.2,22.1-7,34.8|M27.5,77.3c2.6,1.1,4.3,1.5,8.2,1c11.3-1.5,22.6-3,33.7-3.3c4-0.1,5.8,0,9.6,0.5","さ":"M27,38.9c2.4,1.3,5.3,1.4,8.3,1.0c8.7-1.2,28.6-7.7,34.1-10.4c2.7-1.3,3.7-1.9,6.2-3.5|M41.5,13.8c1.5,0.8,3.6,2.9,4.5,5.1c5.5,13.7,15.2,27.6,26.8,39.5c7.9,8.1,6.3,10-6,3.1|M35.2,80.5c4.5,11.7,20.8,12.5,38.3,7.5","サ":"M16.5,44.3c2.8,1.2,4.7,1.9,8.9,1.1c17.2-3.2,40.4-5.3,58.5-5.3c4.3,0,6.9,0.3,10.4,0.8|M36.6,23.3c1.1,1.3,1.1,2.5,1.2,4.7c0.2,9,0.3,20.2,0.7,28.8c0.1,3.2,0.3,7.1,0.3,9.2|M69.6,16.6c1.5,2,1.6,2.8,1.6,6.2c0,8.2-0.1,9-0.1,15.8c0,23.2-9.3,42.5-23.2,53","し":"M39.1,17.5c1.2,3.1,0.9,6.7,0.3,10.2c-2.1,13.5-3,26.5-3,39.1c0,27.3,19.8,30.1,45.5,17.2","シ":"M39.8,19.7c5.1,1.5,9.7,6.0,11.5,8.6|M26,42.6c3.2,0.8,10.2,5.5,12.2,8.1|M33,85c3.7,0.8,7.1,0.4,10.3-1.3c17.8-10.2,32.3-23.8,46.1-42.8","す":"M15.5,37.1c2.8,2.1,6.9,1.5,12.7,0.2c16.1-3.5,36.1-5.3,46.6-6.5c7-0.7,11.8-0.6,17.7,0.1|M57.6,13.3c2,1.5,2.7,3.2,2.7,5.8c0,10.3,0,35.1,0,40.7c0,14.6-15.6,16.3-15.6,1.7c0-14.2,18-14.1,18,6.3c0,13.2-7.7,21.5-16,28.3","ス":"M30.1,29.3c1.7,1.5,4.1,1.9,6.6,1.3c13.2-3.2,24.2-5.6,31.2-7.3c7-1.7,8.6,1.1,6.5,5.7c-11.2,24.1-28.3,45.8-53.5,57.2|M61,57.2c11,7.3,21,17,28,28.6","せ":"M16.5,49.9c2.8,2.4,6.8,1.5,12.7,0.5c19-3.3,33-5.7,47.1-7.6c6.9-0.9,11.8-1.2,17.7-0.3|M69.7,17.7c2,1.5,2.7,3.2,2.7,5.8c0,10.3,0,17.8,0,23.5c0,25.6-5.7,23.2-11.8,19|M35.6,26.2c2,1.5,2.7,3.2,2.7,5.8c0,10.3,0,28.3,0,34c0,14.5,6.3,19.5,20.1,19.5c10.2,0,13.7,0.0,22.6-1.6","セ":"M17,49.3c3.1,1.5,5.0,2.1,8.6,1.3c23.5-5.2,31.2-7.4,50.6-11.6c23.1-5,6.5,7.7-3.2,18.1|M42.3,19.5c2,2.2,2.1,3.5,2.1,6.6c-0.1,17.5-0.8,31.7-0.8,41.1c0,14,3.1,16.9,12.3,17.1c8.3,0.1,14.1,0.1,18,0.1c3.8,0,7.5-0.5,10.5-1.1","そ":"M38.4,22c1.8,1.2,4.9,1.0,7.5,0.3c6.5-1.7,13.2-3.7,19.3-5.3c4.6-1.2,7.1,2.0,3.6,5.2c-12.1,10.8-31.1,24.4-40,30.2c-6.2,4.1-5.8,5.7,1.3,3.8c17.0-4.4,35.9-8.6,50.1-10.3c9.3-1.1,9.6,0.1,0.5,1.3c-15.8,2.1-34.3,14.2-34.3,26.5c0,12.8,11.6,20.3,31.5,16.6","ソ":"M23.5,25.5c3.9,4.1,7.7,9.9,10.7,17.8|M83.5,21c1.2,2.5,1.3,4.4,0.1,8.5c-5.8,20.3-26.2,49.5-45.6,61.2","た":"M24.3,35.3c1.3,0.6,3.8,1.5,6.3,1.1c6.5-1,16.2-2.8,24.8-4.7c2.6-0.5,5.3-1.5,7.6-2.3|M45,16.8c0.7,1.2,0.8,3.6,0.3,5.2c-6.3,20.9-12.7,36.3-18.8,52.3c-1.3,3.5-4.7,11.7-6,14.6|M56.3,53.2c12.3-2.7,18.2-3.7,23.6-3.1c15.1,1.6-1.1,2.2-4.2,4.8|M54.1,82.2c4.3,7,14.2,8.1,34.5,5.6","タ":"M48.8,19.7c0.4,1.7,0.3,4-0.5,5.8c-4.7,9.3-9.1,17.8-18.6,27.7|M49.7,30.3c2.7,0.5,5,0,7.6-0.6c6.0-1.4,10.5-2.6,15.8-4.1c5.7-1.6,8.2,0.3,5.8,5.6c-10.8,24.6-22.1,43.9-50.1,59.9|M43.3,45.6c6.7,3.5,10.6,7.8,14.7,15.2","ち":"M24.5,32.6c1.3,0.6,3.8,1.5,6.3,1.1c6.5-1,18.2-4.1,26.8-6c2.6-0.5,5.3-1.5,7.6-2.3|M45.6,15.6c0.7,1.2,0.7,3.5,0.3,5.2c-3,15-4.2,22.5-8.3,38.6c-3.2,12.6-5.3,11.1,3.6,4.3c8.2-6.2,19.7-9.5,28.5-9.5c8.6,0,14.5,5.8,14.5,14.5c-0.1,13.5-16.5,20.6-29.8,23.2","チ":"M69.7,15.2c-0.3,2.6-2.0,4.3-3.8,5.3c-7.8,4.2-18.6,9.7-35.5,13.2|M18.5,51.5c2.8,0.8,4.3,1.6,7.8,1.2c22-2.5,36.3-4.2,56.1-4.8c4.8-0.1,7.8,0.5,10.8,1.5|M54.8,30.7c0.8,0.7,1.7,2.4,1.7,4.7c0,6.0,0.0,11.2,0.0,18.2c0,14.9-5.0,29.4-16.5,39.2","つ":"M14,44.7c1.8,1.6,4.6,2.0,8.1,0.6c17.8-7.6,30-11.1,44.8-10.8c12.5,0.2,22.9,7.1,22.8,19.1c-0.1,18.7-24.7,28.7-45.0,32.0","ツ":"M21.5,31.3c2.3,3,4.5,9.3,4.8,13.8|M45.6,23.7c3.3,3.5,6.6,9.5,7,14.8|M84.6,27.8c0.7,2.2,0.3,5.2-0.7,8c-7.6,18.3-21.2,41.1-46,52.5","て":"M20.5,26.3c1.8,1.6,4.4,1.9,8.1,1.3c21.7-3.5,33-5.1,50.1-8.3c12.3-2.3,13-0.8,0.3,1.3c-17.8,3.1-33.7,19.1-33.7,37.6c0,20.5,17.9,30.2,35.1,30.2","テ":"M36.5,21.5c2.1,1.2,4.3,1.5,7.2,1.2c10.6-1.2,16.8-2.2,24.6-3.2c3.7-0.4,5.6-0.5,8.1-0.2|M20,44.1c2.8,1,5.2,1.0,7.5,0.7c22.3-3,37-5.6,54.1-6.1c5.6-0.1,7.7,0,10.3,0.6|M58,43.2c0.8,1,1.3,2.6,1.1,4.3c-1.7,15.3-11.6,34.9-24.6,41.8","と":"M35.5,18.3c1.7,0.7,3.6,2.6,4.1,5.3c0.5,2.7,4.7,25,5.3,28.1|M78.1,25.5c0.2,1.8,0.0,4.0-2.2,5.7c-6.3,4.6-13.2,8.4-22.7,15.2c-12.8,9.1-21.6,18.3-21.6,27.5c0,10.1,8.5,13.8,26.8,13.8c6.2,0,14.7-0.1,21.6-1.2","ト":"M44,16.3c1.2,1.1,2.1,3.2,2.1,5.5c0,26.1,0,53.5,0,57.6c0,4.1,0,10.5,0,13.3|M49.2,43.1c11.7,4.1,18.2,10.6,24.5,18.7","な":"M22.8,28.9c1.1,0.5,3.3,1.1,5.4,1.0c5.5-0.1,10.9-0.9,16.5-2.4c4.8-1.2,9.1-3.1,11.3-4.2|M42.9,14c0.6,0.8,0.5,2.5,0.3,3.7c-2.9,14.1-7.9,26.5-14.2,37.8c-2.0,3.6-4.2,7.2-6.5,10.6|M72.2,23.2c6.8,2.5,12.6,5.6,14.7,9.5c4.0,7.4-0.2,3.3-3.5,3.8|M68.8,44.6c-1,1.8-2.1,5.2-1.8,8.2c0.6,7,1.5,13.1,1.5,20.6c0,20-27.8,19.7-27.8,9.3c0-5.6,8.2-8.2,13.8-8.2c8.7,0,21.5,3.2,29.7,11.5","ナ":"M18.5,44.1c2.6,1,4.7,1.1,9.1,0.5c19.3-3,37.7-4.7,52.3-5.6c3.7-0.2,8.8-0.2,11.8,0.1|M53.2,14.5c1.7,1.2,2.7,3,2.7,6c0,3,0.1,21.5,0.1,24.2c0,20-6,37.6-18.3,49.1","に":"M24.5,22.7c1.2,1.5,1.6,3.7,1.1,6.3c-3,15.8-9,32.5-7.3,47.6c2.0,18.8,4.5,5.7,8.5-3.5|M53.2,30.6c0.9,0.7,2.4,1.5,5.1,1.3c6.9-0.6,15.0-3.3,22.0-3.3c13.1-0.1,1.5,3.7-8.3,7.3|M52.5,68c1.7,12.9,11.9,16.0,24.2,14.9c5.0-0.4,8.9-0.8,14.2-2.0","ニ":"M32.6,34.6c2.5,1.1,4.3,1.6,7.4,1.3c11.5-0.9,18.3-2.4,27.0-3.1c2.6-0.2,6.2-0.1,8.3,0.0|M20,74.8c2.6,1,4.7,1.4,9.1,0.7c20.2-3.2,36.5-3.8,52.3-3.8c3.7,0,8,1,11.1,2.3","ぬ":"M25.3,28.5c2,1.3,2.9,3.2,3.3,5.8c1.8,12.1,4.1,23.9,8.5,34.6c1.7,4.3,3.9,8.3,6.8,12.4|M57.1,19.2c0.8,2.1,1.0,3.7,0.6,5.8c-3.1,15-13.1,39.8-18.1,48.6c-11.8,21-20.6,1.2-20.6-4.5c0-22.6,43.7-44.2,62.3-29.5c7.6,6.0,9.8,14.5,9.1,23.3c-2,26.7-32.8,28.3-32.8,16.8c0-9.3,17.3-7.1,27.1-1.1c3.1,1.9,7.2,5.2,9.5,7.5","ヌ":"M33.3,27.6c2.7,1.2,5.3,1.1,8.5,0.6c10.1-1.7,19-3.1,28.6-5c6.6-1.3,7.7-0.1,5.3,5.6c-6.7,16.2-20.6,40.5-48.8,57.8|M44.8,46.3c12,6.7,22.3,15.3,30.6,28.1","ね":"M33.2,14.5c1.6,1.6,2.1,3.2,1.8,5.8c-1.0,11.9-2.0,31.6-2.5,53.1c-0.1,4.6-0.1,9.3-0.2,14|M17.1,37.8c1.6,0.8,3.2,1.3,5.6,0.7c2.1-0.5,7.8-2.3,12.3-4.0c6.2-2.3,6.8-1.4,3.1,3.6c-5.5,7.5-13.0,17.3-18.4,26.7c-5.6,9.6-3.4,8.3,2,3c19.1-18.6,38.5-39.1,54.1-39.1c11.3,0,12.8,11.2,12.8,32.5c0,28.6-30.1,24.8-30.1,16.2c0-9.6,18.7-7.8,28.0-1.8c2.7,1.7,5.8,4.8,7.5,6.7","ネ":"M51.3,12.3c3.3,2.1,8,5.8,11,10.8|M26.8,36.1c2.6,1.4,5.4,1.9,8.5,1.1c10.7-2.6,20.7-4.9,30.8-7.5c6.5-1.6,7.8,1.2,4.6,4.6c-11.6,12.4-22.7,23.3-48.8,37.9|M54.3,54.1c1.3,1.7,1.6,3.5,1.6,6c0,2.5,0,27.5,0,29.3c0,1.8,0,4,0,6.8|M65.3,53.6c12.5,6,19.8,11.7,24.8,18.8","の":"M53.8,28.6c1,1.5,1.3,4.1,0.8,6.6c-1.7,9.5-6.8,25-10.7,33.1c-9.6,20.2-16.5,14.7-24.3-1.9c-9.1-19.5,23.5-48.8,50.6-40.3c32.3,10.1,28,54.6-4.7,60.8","ノ":"M72.3,25.2c0.7,2,0.9,4.8,0.2,7.2c-7.1,25-25.3,44.7-43.6,56.8","は":"M24.5,18c1.2,1.5,2.1,4,1.6,6.6c-3.5,17.6-6.9,36.4-4,54.8c2.5,15.5,1.1,2,5.6-6.2|M49.6,37.8c2.4,1.5,4.8,2.1,7.8,1.7c9.3-1.4,17.4-2.9,23.4-4.5c3.1-0.8,5.9-1.2,7.8-1.2|M69.7,16.5c2.2,2.1,2.8,4.1,2.8,6.5c0,2.3,1.5,38.6,1.5,48c0,22.5-30.6,19.6-30.6,10.5c0-9.7,23.8-5.6,29.5-2.8c5.6,2.7,11.9,8.2,13.3,9.3","ハ":"M39.3,36.8c0.3,1.1,0.4,2.8-0.1,4.1c-6.3,13.7-13.3,23.8-22.2,32.2|M65.5,36.3c13,9.1,23.1,22.6,28,33.3","ひ":"M20,25.1c1.2,0.8,3.7,2.2,6.5,1.3c2.7-0.8,7.3-2.3,11.3-4.5c6-3.1,8.4-1.0,4.2,4c-27.1,32.6-23.7,58.5-1.5,62.8c18.0,3.5,37.6-16.3,35.6-56.5c-0.7-14.5-0.1-14.7,4.1-1.7c3.7,11.3,10.2,20.7,16.1,26.5","ヒ":"M35.3,44.5c1.7,1.3,4.5,2.1,6.8,1.8c10.2-1.3,17.2-2.8,24.2-4.2c3.0-0.5,7.1-1,9.3-0.8|M31,17.6c1.3,1.2,1.8,3.3,1.8,6.1c0,2.7-0.8,44-0.8,47.2c0,9.7,4,14.6,13.7,14.6c6,0,16.3,0.1,21.3,0c5-0.1,9.5-0.6,13.5-1.5","ふ":"M42.6,15.6c3.6,3.3,7.5,5.3,12.7,6.1c9.5,1.3,3.5,3.3-1.8,6.1|M43.6,46.8c1.8,4.6,7.5,9.4,14.2,17.5c10.6,12.7,0.4,30-19.1,21.6|M16.5,73.3c0.7,4,1.8,8.1,5,10.1c1.1,0.7,0.1-3.3,13.2-9.1|M80.1,61.8c5.1,3.3,10.2,7.4,11.3,8.8c6.7,8.5-0.2,4.6-4.6,7.1","フ":"M24.5,30c1.8,1.8,3.5,2.0,6.5,1.6c14.5-2,29-4.3,43.7-6.8c6.8-1.1,10.5,2.2,6.8,9.1c-10.3,19.1-21.2,39.5-50.0,53.6","へ":"M15,48.7c2.2,1.6,4.6,1.9,7-0.3c3.6-3.6,7.4-6.5,11.2-10.5c5.5-5.7,8.4-4.7,13.1-0.8c12.1,10.1,30.3,25.1,33.3,27.3c3,2.2,12.3,10.3,13.8,11.6","ヘ":"M15.5,49.0c2.7,1.5,5.3,0.6,6.9-0.9c4.0-4.0,9.4-8.3,12-10.8c3.1-3.2,7.3-5.2,12.0-1.1c11.2,9.8,25.0,21.4,35.7,30.3c4.2,3.5,7.7,6.8,11.2,9.5","ほ":"M24.5,18.7c1.2,1.5,2.1,4,1.6,6.6c-3.5,17.6-6.9,37.4-4,55.8c2.5,15.5,1.1,2,5.6-6.2|M53.0,21.1c1.9,1.2,3.8,1.7,6.1,1.4c7.3-1.1,13.7-2.4,18.4-3.7c2.4-0.7,4.6-1.0,6.1-1.0|M53.8,44.3c2.2,1.4,4.4,1.9,7.1,1.5c8.5-1.3,15.7-2.4,21.2-3.9c2.8-0.7,5.7-1.1,7.4-1.1|M72.5,23c1.3,1.6,1.6,4.1,1.6,6.5c0,2.3,2,35.1,2,44.5c0,17.5-29.8,17.1-29.8,8c0-9.7,21.3-7.8,29.5-2.8c5.3,3.2,12,8.2,13.3,9.3","ホ":"M22.6,40.3c2.6,1,4.7,1.7,9.1,1.2c17.7-1.8,29.2-2.7,45.3-3.8c3.7-0.2,7.3-0.1,11.1,0.6|M53.7,17.1c1.3,1.8,1.3,4.5,1.3,7.3c0,2.8-0.1,46.6-0.1,51.8c0,23.1-6.2,11.2-9.7,9.6|M27.3,59.3c0.5,9.2-1.3,16.6-6.3,21.8|M73.2,52.7c10.8,9.6,15.5,17.6,16.6,24.8","ま":"M29.8,32.2c2.2,1.1,4.4,1.5,7.1,1.2c11.5-1.0,25.9-3.1,34.6-4.8c2.8-0.5,5.4-0.4,7.1-0.4|M33.8,51.8c2.4,1.6,4.9,1.7,7.9,1.2c9.5-1.4,17.8-3.1,27.0-5.1c3.2-0.7,6.3-1.3,8.2-1.3|M55.8,14c1.5,1.8,1.8,4.5,1.8,7.1c0,2.6,0.4,43.8,0.4,54.2c0,21.3-30.0,19.9-30.0,9.8c0-10.7,25.8-9.9,38.5-3.1c6.1,3.2,11.5,6.3,14.8,9.1","マ":"M21.5,33.7c1.8,1.8,3.5,1.9,6.5,1.6c19.6-2.3,33.5-4,51.2-6.3c6.8-0.9,9.3,1.6,4.3,7.6c-7.1,8.5-17.8,20-28.7,31.6|M43.3,58.8c8.4,6.5,16.6,15.9,20.2,26.2","み":"M32.5,26c1.8,1.7,4.0,1.7,6.8,1.2c3.8-0.6,7.6-1.7,11.8-3.1c4.2-1.3,6.2-0.1,4.5,5.1c-1.7,5.2-6.6,17.3-12,30.1c-13.6,32.5-29.2,29.2-29.2,18.6c0-14.2,20.4-15.3,33-13.5c18.5,2.7,30,6.6,44.3,14.2|M79.3,54.7c0.7,2.3,0.4,4.3,0,6.2c-2.1,8.1-7.5,25-22.1,33.7","ミ":"M41.8,20c10.4,2.5,20.5,6.3,25,10.3|M42,46.8c10.7,2.6,21.1,6.6,25.7,10.8|M36.5,75c15.7,4.4,30.9,11,37.7,18.1","む":"M19.5,31.6c2.1,1.5,4.2,1.6,6.8,1.2c8.1-1.4,15.3-2.9,23.1-4.9c2.7-0.6,5.4-1.2,7.0-1.2|M37.0,15.5c1.6,1.2,2.3,2.8,2.1,5.2c-0.8,11.1-1.5,20.7-4,34.8c-3.6,20.4-19.2,16.9-18.6,7.3c0.5-7.7,6.2-12.8,12.6-13.5c5-0.5,14.2,1.9,5.8,15c-12.6,19.6-11.4,24.5,5.1,25.5c10.9,0.6,19.2,0.7,28.4-0.9c14.1-2.5,7.4-2.6,7.4-11.1|M78.5,36.2c6.8,3.1,11.7,5.9,14.8,10.1c6.2,8.2-1.3,3.6-4.5,4.5","ム":"M53.8,22.5c0.8,1.7,0.7,4.5-0.3,6.8c-9.2,18.3-16.1,30.9-25.2,45.7c-3.7,6.1-3,8.3,4.3,7.1c7.3-1.2,46.6-8.1,49.6-8.8|M72.2,60.1c6.8,6.3,13.6,14.8,16,25.3","め":"M27.4,31.7c1.7,1,2.4,3.0,2.5,5.2c0.5,11.6,2.7,23.5,7.2,31.3c1.3,2.4,5.3,8.5,7.2,10.3|M59.6,19.3c1,1.5,1.3,4.1,0.8,6.6c-2.7,14.6-13.6,37.7-20.1,47.2c-12.2,17.1-16.7,13.1-22.2,0.6c-5.3-15.3,26.4-42.1,53.4-35.2c29.0,8.2,23.9,46.0-7.9,50.1","メ":"M73.3,19.1c0.8,1.7,0.4,4.4-0.3,6.8c-7.7,22.1-21.7,47.6-45,62.8|M39.5,39.5c16.5,7.7,32.1,18,38.5,30.8","も":"M49.1,14.7c1.8,1.8,1.8,4.5,1.1,8c-3,14.2-5,26.6-7,42.1c-2.5,19.7-0.7,29.8,17,29.8c20.2-0.0,28.6-13.1,20.0-35.7|M26.5,34.6c1.1,0.8,2.8,2.2,6,2c11.1-0.7,20-2.1,27.7-3.4c3.8-0.6,5.8-1.1,8.8-1.0|M26.4,53.3c-1.5,4,1,6.7,7.7,6.7c8.7,0,17.6-1,22.8-1.8c2.0-0.3,5.3-1,7.5-1.7","モ":"M27.8,26.1c2.5,1.1,4.3,1.6,7.4,1.3c11.5-0.9,21.9-2.1,32.7-3.9c2.6-0.4,6.2-0.4,8.3-0.1|M17.5,54.3c2.6,1,4.7,1.4,9.1,0.7c20.2-3.2,33.8-5.3,51.6-6.1c3.7-0.1,7.3,0.2,11.1,0.8|M48.7,29.8c1.1,1.6,1.4,3.6,1.4,6.1c0,6.5-0.6,33.5-0.6,35.8c0,7.6,3.0,11.0,10.5,11.7c5.3,0.4,12.3,0.2,16.3,0c4.4-0.2,6.5-0.7,9.5-1.4","や":"M18,49.3c1.8,1.6,5.2,2.5,8.6,0.8c18.5-8.8,35.7-19.3,50.8-19.2c9.0,0.1,16.0,4.1,15.9,12.2c0,8.3-10.8,16.5-24.5,17.8|M47.1,15.8c5.1,0.8,10.4,4.0,11.5,6.6c2.1,5-1,2.3-2.8,2.6|M30,24.3c2.3,1.8,3.2,2.8,3.8,5.2c2.6,10.5,11.1,41.1,14.7,52.5c0.6,2.0,1.8,6.2,2.8,9.3","ヤ":"M18,45.7c2.1,1.6,6.1,2.3,10.1,1.3c18.8-4.6,33.3-7.8,48.8-11.8c22-5.7,1.5,14.2-2.7,20|M38.4,19.3c1.6,1.4,2.5,2.6,3.1,5.2c0.6,2.5,11.9,52.9,12.5,55.5c0.6,2.6,2.1,9.1,3.0,12.4","ゆ":"M21.0,25.3c1.3,1.5,2.0,4.1,1.5,6.2c-2.8,11.7-4,22.2-2.1,35c2.7,18.8,1.1,3.8,3.2-1.5c9-22.7,27.2-34.5,44.3-34.5c16.8,0,21.8,11.3,21.8,20.2c0,27.3-30.8,29.6-43,16.7|M58.4,16.7c2.6,1.7,3.1,3.1,3.5,7.1c0.8,10.5,1.4,18.7,1.6,29.3c0.5,24-6.2,32-12.3,39.2","ユ":"M29.5,35.3c2.3,1.5,5.1,2.0,9.2,1.5c13.2-1.8,18.0-2.4,27.6-4c6.7-1.1,7.7,0.1,6.5,6.3c-2.3,11.5-4.8,24.5-6.5,34.5|M17,76.8c2.7,1.5,4.7,2.0,9.1,1.5c22.6-2.8,36-3.8,54.1-3.8c3.7,0,7.3,0.5,11.1,1.1","よ":"M58.2,35.3c7.5-1.2,13.7-2.6,18.5-4.1c2.5-0.7,4.7-1.1,6.2-1.1|M54.6,13.8c2.2,2.1,2.9,4.1,2.8,6.5c-0.7,17-0.1,34.8,1.3,53.5c1.8,23.0-34.8,20.8-34.8,11.5c0-12,26.2-8,35.9-4.1c8.1,3.2,11.5,4.8,18.5,10.3","ヨ":"M29.1,30.1c2.3,1.5,5.1,1.9,9.2,1.5c14-1.6,26.7-3.0,36.3-4.2c6-0.7,6.8,0.5,6.5,6.3c-1,15.5-1.8,30.6-3.0,42.2|M29.2,52.8c2.3,1.5,5.1,1.9,9.2,1.5c10.5-1.2,22.8-2.2,31.1-3.0c2.7-0.2,5.2,0.0,7.7,0.5|M23.5,78.8c2.7,1.3,4.7,1.6,9.1,1.3c12.5-1.0,29.3-2.9,41.3-2.9c3.3,0,5.6,0,9.3,0.5","ら":"M35.3,15c3.7,3,9.2,4.4,16.5,4.2c11.1-0.2-0.2,2.3-1.2,3.5|M35.8,35.7c-2.1,4.3-2.7,8.6-3.1,13.2c-0.4,5.8-0.3,12.0-2.1,19.1c-3.1,12.2,1.4,4.7,3,3.5c11.8-10,21.7-12.6,32.6-12.4c9.2,0.1,16.8,5.1,16.7,13.8c-0.1,13.6-14.2,21.4-32.4,22.4","ラ":"M38.6,21.0c2.0,1.8,4.4,2.5,8.0,2.1c9.2-0.9,14.3-2.0,21.5-2.9c2.4-0.3,4.1-0.5,6.5-0.1|M26,41.8c2.3,1.7,5.1,2.2,9.2,1.7c14-1.8,31.2-4.9,40.8-6.3c6-0.8,8.1,0.6,6.2,5.7c-6.8,18.6-22,38.2-45.2,48.6","り":"M38.7,25.2c1.2,1.5,2.2,4.0,1.6,6.6c-2.8,12.1-6.2,29.6-4.2,42.3c2,12.5,1.7-0.7,5.6-6.2|M69.3,18.7c2.2,2.1,2.8,4.1,2.8,6.5c0,2.3,0,26.3,0,35.7c0,16.5-5,25.7-12.6,33.1","リ":"M35,18.3c1.1,1.5,1.6,3,1.6,4.8c0,1.8,0,25,0,27c0,2,0,6.1,0,7.7|M71,15.3c1.5,1.2,2.3,3.1,2.3,5.3c0,2.2-0.1,28.8-0.1,32.8c0,19.6-9.5,32.2-21.7,40.3","る":"M34.3,20.3c1.7,1.2,4.6,2.6,8.5,1.5c3.8-1.1,9.6-2.5,15.6-4.6c6-2.1,7.5-0.1,4.3,4.2c-3.1,4.3-18.8,24.6-27.7,34c-8.5,9-13.0,11.8,0.7,3.2c15.6-9.7,43-10.8,43,13.3c0,22.5-40.8,24.5-40.8,12.6c0-11.2,18.1-8.7,24.3-0.3","ル":"M34.3,31.8c1.1,1.5,1.7,3,1.6,4.8c-1.1,22.8-8.8,40.6-17.5,49.5|M56.5,19.6c1.5,1.2,2.3,3.1,2.3,5.3c0,2.2-0.1,47.6-0.1,51.6c0,10.5,0.5,10.2,9.3,2.7c9.5-8,16.5-14.6,26.3-25.6","れ":"M34.4,13c1.5,1.3,2.8,3.7,2.5,6.3c-0.5,4-2.7,44.5-2.7,52.8c0,8.3,0.1,16.6,0.1,19.5|M16.9,40.7c2.1,1.3,3.7,1.4,7.5,0c4.5-1.7,6.5-2.6,13-5.5c4.2-1.8,4.4,0.2,2.5,3.5c-5.2,9-10.5,16.7-18.8,27.6c-7.5,9.8-6.9,12.8,3.2,3.1c14-13.3,20.3-19.7,33.8-32.5c6.3-6,19.3-12.0,18.1,0.8c-1.0,10.6-1.8,22.1-2.2,30.7c-1.0,21.7,11.5,18,20.1,8.6","レ":"M34.5,19.7c1.5,1.2,2.3,3.1,2.3,5.3c0,2.2-0.1,50.1-0.1,54.1c-0.0,8.7-0.1,8.6,9.3,3.7c13.2-6.7,33.3-22.5,43.2-33.5","ろ":"M36.9,21.8c1.5,2,4.6,3.6,8.5,2.5c3.8-1.1,8.1-2.2,14.1-4.3c6-2.1,6.5-0.1,3.3,4.2c-7.8,10.8-18,22.7-27.5,35.2c-7.4,9.8-10.6,11.3,2.8,2.2c17.3-11.6,46.6-14,46.6,8.1c0,15.6-16,22.5-32.1,25.1","ロ":"M25,33.2c1.5,1.2,2.1,3.1,2.3,5.3c0.9,10.0,2.1,23.6,3.1,34.8c0.3,3.4,0.5,6.5,0.8,9.3|M28.1,36.1c9.2-1,37.6-3.1,45.6-4.2c8-1.1,9.5,0.5,8.3,6.6c-2.1,10.8-4.1,21.8-6.7,34.8|M32,78.1c5.3-0.5,33.6-3,36.5-3c2.8,0,7.8-0.2,11.5,0.2","わ":"M38.5,14.7c1.5,1.3,2.2,3.7,2,6.3c-1,11.8-2.7,44.4-2.7,52.8c0,8.3-0.6,16.6-0.6,19.5|M17.5,40.7c2.1,1.3,3.6,1.3,7.5,0c5.8-2,9.8-3.1,16.2-6c4.2-1.8,6.1,0,2.7,4c-6.7,7.9-13,16.5-22.1,27.8c-7.7,9.6-7.5,12.2,3,2.8c21.8-19.3,49.7-35.6,63.5-21c14.3,15.2,1.6,36.6-23.3,42.6","ワ":"M25,23.6c1.5,1.2,2.1,3.1,2.3,5.3c0.9,10.0,0.8,8.1,1.8,19.3c0.3,3.4,0.5,6.5,0.8,9.3|M27.7,26.3c3.1,0.3,5.1,0.2,8.2-0.0c13.7-1.2,27.1-2.3,41.6-3.7c8.0-0.7,9.4,0.5,8.3,6.6c-4.7,27.2-20.6,47.6-43.8,61.5","を":"M28.5,27.8c1.6,1.1,3.1,1.6,6.0,1.1c10.8-1.9,16.7-3.3,24.7-4.7c3.6-0.6,5.6-0.9,8.4-0.7|M49.9,14.3c0.7,1,1.4,3.2,0.3,5.6c-4.6,10.1-10,20.7-17.1,30.2c-9.2,12.3-9.2,11.1,2.1,2.5c9-6.8,23.7-12.1,22.8,19.8|M83.0,39.8c0.6,1.7,0,4-3,5.7c-3,1.7-49.6,24.1-44.7,38.2c3.2,9.4,17.9,9.1,29.9,7.7c4.4-0.5,9.1-1.1,12.4-1.7","ヲ":"M30.2,25.1c2.3,1.7,5.1,2.1,9.2,1.7c12.3-1.2,21.9-2.6,30.4-3.6c2.8-0.3,5.5-0.6,8.1-0.9|M29,46.6c2.2,1.4,4.4,1.9,8.0,1.4c8.1-1.1,19.9-2.6,28.5-3.7c2.3-0.3,4.6-0.6,6.7-0.9|M78,22.8c0.8,2,0.6,4.6,0.1,7c-4.8,22.5-23.5,47.1-44.1,60.7","ん":"M56.3,16.5c0.7,1.7,1.1,5.8-0.3,8.2c-7,11.2-27.2,43.4-33.8,54.3c-9,14.7-7.6,16.2,1.5,1.2c17.8-29.3,32-23.7,32-6.7c0,25,19,26.5,34.2-5","ン":"M26.5,24.8c5.7,2.1,12.6,8.4,15.7,14.2|M28.6,83.7c2.5,1.6,5.1,0.9,7.7-0.6c20.1-12.1,35-24.6,49.6-41.1","が":"M24.6,38.6c1.8,1.6,4.6,2.3,8.6,1c25.5-8.5,29.5-4.1,29.5,7.6c0,9.3-1.2,17.4-4.2,25.2c-7.6,19.7-10.8,17.3-16.1,10.8|M48.5,17.5c1,1.3,1.2,4.7,0.5,7.1c-5,15.2-18.0,40.9-19.6,43.8c-3.1,5.7-6.3,11.8-9.3,16.2|M77.3,31.6c7.5,6.8,13.2,15.7,15,24.8|M80.5,18.2c2.7,1.7,6,5.3,7.7,8.5|M86.8,13.3c3.0,1.5,6.6,4.8,8.6,7.6","ガ":"M25.5,40.6c1.8,1.2,4.5,1.8,7.1,1.5c17.8-2.5,32.7-4.5,42.5-5.8c7.1-1,10.5,0.2,8.6,7.8c-2.1,8.2-4.4,17.8-9.2,29.1c-10.4,24.8-14.1,14.5-19.2,11.8|M55.8,17.1c0.8,1.6,1.2,3.8,0.7,6.7c-4.2,22.8-15.8,45.2-30.2,58.8|M83,19.7c2.7,1.7,6,5.3,7.7,8.5|M89.3,14.8c3.0,1.5,6.6,4.8,8.6,7.6","ぎ":"M30.5,30.5c1.8,0.7,4.6,1.0,5.8,0.8c6.7-1,22.2-4.5,26.5-6c2.1-0.7,3.5-1.2,4.8-2.1|M36.2,48.9c2.0,0.8,4.9,1.2,6.2,0.9c7.2-1.1,23.8-5.0,28.3-6.7c2.3-0.8,3.7-1.4,5.2-2.4|M42,14.3c1.5,0.8,3.1,2.9,4,5.1c5.5,13.7,16,29.2,26.3,40.7c7.6,8.4,9.1,9.3-6,3.8|M33.7,83.5c10.6,9.7,27.2,8.6,38.1,5|M77.3,19c2.7,1.7,6,5.3,7.7,8.5|M83.7,14.1c3.0,1.5,6.6,4.8,8.6,7.6","ギ":"M27,40.5c1.7,0.6,4.7,1.0,7.2,0.3c11.7-3.3,30.6-8.1,37.5-9.8c2.6-0.6,6.7-1.1,9-1|M19.5,65.8c2.2,0.8,6.2,1.1,9.4,0.1c17.7-5.5,32.6-9.0,49.1-12.9c3.4-0.8,8.8-1.5,11.7-1.3|M48.8,16.7c2.5,1.7,3.4,3.2,3.8,6.1c2.1,13.6,6.3,45.3,8.2,59.2c0.4,3,1,8.3,1.3,11.1|M81.8,15.1c2.7,1.9,6,5.9,7.7,9.3|M88.2,10c2.7,1.7,5.9,5.3,7.6,8.4","ぐ":"M60.6,15c0.5,2.1,0.7,5-1,7.3c-6.9,9.4-14.2,19.0-18.6,24.5c-4,5-3.7,7.0-0.8,11c5.5,7.5,12.7,18.7,17.6,27.2c1.4,2.5,2.7,4.7,4.5,8.6|M73.5,30c2.7,1.7,6,5.3,7.7,8.5|M79.9,25.1c3.0,1.5,6.6,4.8,8.6,7.6","グ":"M50,19.6c0.3,1.5,0.3,3.4-0.5,5.1c-4.1,8.1-7.8,15.5-16.1,24.1|M51.2,28.6c2.6,0.2,5.6-0.3,7.6-0.8c6-1.5,9.7-2.3,15.1-3.8c5.7-1.6,7.5-0.4,5.1,4.8c-10.3,22.8-26.2,44.1-48.6,60.5|M83.7,13.5c2.7,1.7,6,5.3,7.7,8.5|M90.1,8.6c3.0,1.5,6.6,4.8,8.6,7.6","げ":"M24.9,20.2c1.2,1.5,2.3,3.7,1.8,6.3c-3,15.8-6.5,29.5-4.8,44.6c2.0,18.8,2.2,4.7,6.7-3.5|M53.6,39.1c2.1,1.3,4.2,1.8,6.8,1.5c8.2-1.2,15.3-2.5,20.6-4c2.7-0.7,5.2-1.1,6.8-1.1|M71.6,14.6c2.1,1.3,2.8,3.6,2.8,5.3c0,11.6,0.1,20.3,0.1,30.1c0,20.7-0.6,30.8-12.5,42.2|M86.1,13c2.7,1.7,6,5.3,7.7,8.5|M92.5,8.1c3.0,1.5,6.6,4.8,8.6,7.6","ゲ":"M40.9,17.8c0.4,1.9,0.3,4.4-0.5,6.5c-4.8,10.3-9.2,19.6-18.8,30.6|M37.8,37.6c2.1,0.8,4.1,1.0,6.6,0.5c12.6-2.7,25.5-4.8,35.7-6.5c3.6-0.5,6.2-0.7,9.2-0.5|M64.4,38.8c0.4,1.9,0.5,4.2-0.0,6.5c-3.6,13.7-9.2,31.2-24.6,43.8|M83.6,13.9c2.9,1.8,6.4,5.5,8.3,8.8|M90.1,9.1c3.0,1.6,6.5,5,8.5,7.9","ご":"M34.7,27c1.1,0.8,2.9,2.0,6,1.5c7.6-1.2,14.1-2.5,22.3-2.6c15.5-0.1,5.8,5-5.7,9|M30,68.3c2.2,14.5,15.2,17.9,31,16.7c6.5-0.5,11.8-1.2,17.6-2.8|M80.3,16.2c2.7,1.7,6,5.3,7.7,8.5|M86.7,11.3c3.0,1.5,6.6,4.8,8.6,7.6","ゴ":"M30.1,35c1.7,1,3.0,2.1,6.5,1.6c14.2-2.2,29.6-4.2,37.3-5.5c9.3-1.5,9.8,0.2,8,7.5c-2.7,10.7-5.2,22.1-7,34.8|M27.5,77.3c2.6,1.1,4.3,1.5,8.2,1c11.3-1.5,22.6-3,33.7-3.3c4-0.1,5.8,0,9.6,0.5|M84.7,15.5c2.7,1.7,6,5.3,7.7,8.5|M90.8,10.3c3.0,1.5,6.6,4.8,8.6,7.6","ざ":"M27,39.1c2.4,1.3,5.3,1.4,8.3,1.0c8.7-1.2,28.6-8.0,34.1-10.6c2.7-1.3,3.7-1.9,6.2-3.5|M41.5,14.1c1.5,0.8,3.6,2.9,4.5,5.1c5.5,13.7,15.2,27.6,26.8,39.5c7.9,8.1,6.3,10-6,3.1|M35.2,80.7c4.5,11.7,20.8,12.5,38.3,7.5|M79.8,14.2c2.7,1.7,6,5.3,7.7,8.5|M86.2,9.3c3.0,1.5,6.6,4.8,8.6,7.6","ザ":"M16.5,44.3c2.8,1.2,4.7,1.9,8.9,1.1c17.2-3.2,40.4-5.3,58.5-5.3c4.3,0,6.9,0.3,10.4,0.8|M36.6,23.3c1.1,1.3,1.1,2.5,1.2,4.7c0.2,9,0.3,20.2,0.7,28.8c0.1,3.2,0.3,7.1,0.3,9.2|M69.6,16.6c1.5,2,1.6,2.8,1.6,6.2c0,8.2-0.1,9-0.1,15.8c0,23.2-9.3,42.5-23.2,53|M82.7,18.7c2.8,1.7,6.2,5.4,8.0,8.6|M89.5,14.1c2.9,1.5,6.3,4.8,8.2,7.6","じ":"M39.1,17.2c1.2,3.1,0.9,6.7,0.3,10.2c-2.1,13.5-3,26.5-3,39.1c0,27.3,19.8,30.1,45.5,17.2|M64.2,27c2.7,1.7,6,5.3,7.7,8.5|M70.6,22.1c3.0,1.5,6.6,4.8,8.6,7.6","ジ":"M39.8,19.7c5.1,1.5,9.7,6.0,11.5,8.6|M26,42.6c3.2,0.8,10.2,5.5,12.2,8.1|M33,85c3.6,1.6,6.5,0.8,10.3-1.3c17.8-10.3,32.3-23.8,46.1-42.8|M78.5,18.9c2.8,1.7,6.2,5.4,8.0,8.6|M85.2,14.3c2.9,1.5,6.3,4.8,8.2,7.6","ず":"M15.5,37.1c2.8,2.1,6.9,1.5,12.7,0.2c16.1-3.5,36.1-5.3,46.6-6.5c7-0.7,11.8-0.6,17.7,0.1|M57.6,13.3c2,1.5,2.7,3.2,2.7,5.8c0,10.3,0,35.1,0,40.7c0,14.6-15.6,16.3-15.6,1.7c0-14.2,18-14.1,18,6.3c0,13.2-7.7,21.5-16,28.3|M77,13c2.7,1.7,6,5.3,7.7,8.5|M83.3,8.1c3.0,1.5,6.6,4.8,8.6,7.6","ズ":"M30.1,29.3c1.7,1.5,4.1,1.9,6.6,1.3c13.2-3.2,24.2-5.6,31.2-7.3c7-1.7,8.6,1.1,6.5,5.7c-11.2,24.1-28.3,45.8-53.5,57.2|M61,57.2c11,7.3,21,17,28,28.6|M85.3,16.5c2.7,1.7,6,5.3,7.7,8.5|M91.7,11.6c3.0,1.5,6.6,4.8,8.6,7.6","ぜ":"M16.5,49.9c2.8,2.4,6.8,1.5,12.7,0.5c19-3.3,32.5-5.3,47.1-7.6c6.9-1.1,11.8-1.2,17.7-0.3|M69.7,17.7c2,1.5,2.7,3.2,2.7,5.8c0,10.3,0,17.8,0,23.5c0,25.6-5.7,23.2-11.8,19|M35.6,26.2c2,1.5,2.7,3.2,2.7,5.8c0,10.3,0,28.3,0,34c0,14.5,6.3,19.5,20.1,19.5c10.2,0,13.7,0.0,22.6-1.6|M84.5,17.2c2.7,1.7,6,5.3,7.7,8.5|M90.8,12.3c3.0,1.5,6.6,4.8,8.6,7.6","ゼ":"M17,49.3c3.1,1.5,5.0,2.1,8.6,1.3c23.5-5.2,31.2-7.4,50.6-11.6c23.1-5,6.5,7.7-3.2,18.1|M42.3,19.5c2,2.2,2.1,3.5,2.1,6.6c-0.1,17.5-0.8,31.7-0.8,41.1c0,14,3.1,16.9,12.3,17.1c8.3,0.1,14.1,0.1,18,0.1c3.8,0,7.5-0.5,10.5-1.1|M83.3,20.2c2.7,1.7,6,5.3,7.7,8.5|M89.7,15.3c3.0,1.5,6.6,4.8,8.6,7.6","ぞ":"M38.4,22c1.8,1.2,4.9,1.0,7.5,0.3c6.5-1.7,13.2-3.7,19.3-5.3c4.6-1.2,7.1,2.0,3.6,5.2c-12.1,10.8-31.1,24.4-40,30.2c-6.2,4.1-5.8,5.7,1.3,3.8c17.0-4.4,35.9-8.6,50.1-10.3c9.3-1.1,9.6,0.1,0.5,1.3c-15.8,2.1-34.3,14.2-34.3,26.5c0,12.8,11.6,20.3,31.5,16.6|M81.7,26.7c2.7,1.7,6,5.3,7.7,8.5|M88.1,21.8c3.0,1.5,6.6,4.8,8.6,7.6","ゾ":"M23.5,26.6c3.8,4.0,7.5,9.7,10.5,17.5|M83,21.9c1.2,2.5,1.3,4.4,0.1,8.5c-5.8,20.3-26.2,49-45.6,60.7|M86.2,10.6c2.7,1.7,6,5.3,7.7,8.5|M92.6,5.7c3.0,1.5,6.6,4.8,8.6,7.6","だ":"M24.3,35.3c1.3,0.6,3.8,1.5,6.3,1.1c6.5-1,16.2-2.8,24.8-4.7c2.6-0.5,5.3-1.5,7.6-2.3|M45,16.8c0.7,1.2,0.8,3.6,0.3,5.2c-6.3,20.9-12.7,36.3-18.8,52.3c-1.3,3.5-4.7,11.7-6,14.6|M56.3,53.2c12.3-2.7,18.2-3.7,23.6-3.1c15.1,1.6-1.1,2.2-4.2,4.8|M54.1,82.2c4.3,7,14.2,8.1,34.5,5.6|M76,22.5c2.7,1.7,6,5.3,7.7,8.5|M82.3,17.6c3.0,1.5,6.6,4.8,8.6,7.6","ダ":"M48.8,19.7c0.4,1.7,0.3,4-0.5,5.8c-4.7,9.3-9.1,17.8-18.6,27.7|M49.7,30.3c2.5,0.6,5.6-0.1,7.6-0.6c6-1.5,10.5-2.6,15.8-4.1c5.7-1.6,8.2,0.3,5.8,5.6c-10.8,24.6-22.1,43.9-50.1,59.9|M43.3,45.6c6.7,3.5,10.6,7.8,14.7,15.2|M83.6,14.1c2.9,1.8,6.4,5.5,8.3,8.8|M90.1,9.3c3.0,1.6,6.5,5,8.5,7.9","ぢ":"M24.5,32.8c1.3,0.6,3.8,1.5,6.3,1.1c6.5-1,18.2-4.1,26.8-6c2.6-0.5,5.3-1.5,7.6-2.3|M45.6,15.8c0.7,1.2,0.7,3.5,0.3,5.2c-3,15-4.2,22.5-8.3,38.6c-3.2,12.6-5.3,11.1,3.6,4.3c8.2-6.2,19.7-9.5,28.5-9.5c8.6,0,14.5,5.8,14.5,14.5c-0.1,13.5-16.5,20.6-29.8,23.2|M74.6,21.7c2.7,1.7,6,5.3,7.7,8.5|M81,16.8c3.0,1.5,6.6,4.8,8.6,7.6","ヂ":"M70,15.2c-0.3,2.6-2.2,4.3-4.1,5.3c-7.8,4.2-18.6,9.7-35.5,13.2|M18.5,51.5c2.8,0.8,4.3,1.6,7.8,1.2c22-2.5,36.3-4.2,56.1-4.8c4.8-0.1,7.8,0.5,10.8,1.5|M54.8,30.7c0.8,0.7,1.7,2.4,1.7,4.7c0,6.0,0.0,11.2,0.0,18.2c0,14.9-5.0,29.4-16.5,39.2|M79.8,25.7c2.8,1.7,6.2,5.4,8.0,8.6|M86.6,21.1c2.9,1.5,6.3,4.8,8.2,7.6","づ":"M14,44.7c1.8,1.6,4.6,2.0,8.1,0.6c17.8-7.6,30-11.1,44.8-10.8c12.5,0.2,22.9,7.1,22.8,19.1c-0.1,18.7-24.7,28.7-45.0,32.0|M81,18c2.7,1.7,6,5.3,7.7,8.5|M87.3,13.1c3.0,1.5,6.6,4.8,8.6,7.6","ヅ":"M21.5,30.6c2.3,3,5,9.3,5.3,13.8|M45.8,23c3.3,3.5,6.6,9.5,7,14.8|M84.6,27.6c0.7,2.2,0.3,5.2-0.7,8c-7.6,18.3-21.2,41.3-46,52.7|M86.5,14.5c2.6,1.9,5.7,5.8,7.3,9.3|M92.6,9.6c2.7,1.8,5.9,5.5,7.6,8.7","で":"M20.5,26.3c1.8,1.6,4.4,1.9,8.1,1.3c21.7-3.5,33-5.1,50.1-8.3c12.3-2.3,13-0.8,0.3,1.3c-17.8,3.1-33.7,19.1-33.7,37.6c0,20.5,17.9,30.2,35.1,30.2|M75,41.7c2.7,1.7,6,5.3,7.7,8.5|M81.3,36.8c3.0,1.5,6.6,4.8,8.6,7.6","デ":"M36.5,21.5c2.1,1.2,4.3,1.5,7.2,1.2c10.6-1.2,16.8-2.2,24.6-3.2c3.7-0.4,5.6-0.5,8.1-0.2|M20,44.1c2.8,1,5.2,1.0,7.5,0.7c22.3-3,37-5.6,54.1-6.1c5.6-0.1,7.7,0,10.3,0.6|M58,43.2c0.8,1,1.3,2.6,1.1,4.3c-1.7,15.3-11.6,34.9-24.6,41.8|M84.2,16.9c2.8,1.7,6.2,5.4,8.0,8.6|M91,12.3c2.9,1.5,6.3,4.8,8.2,7.6","ど":"M35.5,18.3c1.7,0.7,3.6,2.6,4.1,5.3c0.5,2.7,4.7,25,5.3,28.1|M78.1,25.5c0.2,1.8,0.0,4.0-2.2,5.7c-6.3,4.6-13.2,8.4-22.7,15.2c-12.8,9.1-21.6,18.3-21.6,27.5c0,10.1,8.5,13.8,26.8,13.8c6.2,0,14.7-0.1,21.6-1.2|M84.2,14.5c2.7,1.7,6,5.3,7.7,8.5|M90.6,9.6c3.0,1.5,6.6,4.8,8.6,7.6","ド":"M44,16.3c1.2,1.1,2.1,3.2,2.1,5.5c0,26.1,0,53.5,0,57.6c0,4.1,0,10.5,0,13.3|M49.2,43.1c11.7,4.1,18.2,10.6,24.5,18.7|M66.8,26.7c2.7,1.7,6,5.3,7.7,8.5|M73.2,21.8c3.0,1.5,6.6,4.8,8.6,7.6","ば":"M24.7,17.7c1.2,1.5,1.9,4.2,1.3,6.8c-3.5,17.6-6.9,36.4-4,54.8c2.5,15.5,1.1,2,5.6-6.2|M49.8,37.8c2.4,1.5,4.8,2.4,7.8,1.9c9.3-1.4,17.2-3.1,23.1-4.8c3.1-0.8,5.9-1.2,7.8-1.2|M69.7,16.5c2.2,2.1,2.8,4.1,2.8,6.5c0,2.3,1.5,38.6,1.5,48c0,22.5-30.6,19.6-30.6,10.5c0-9.7,23.8-5.6,29.5-2.8c5.6,2.7,12,8.2,13.3,9.3|M84.7,15.2c2.7,1.7,6,5.3,7.7,8.5|M91.1,10.3c3.0,1.5,6.6,4.8,8.6,7.6","バ":"M39.0,36.6c0.3,1.1,0.3,2.8-0.1,4.1c-5.4,13.9-13.0,24.1-21.9,32.4|M65.5,36.3c13,9.1,23.1,22.6,28,33.3|M81.1,21c2.7,1.7,6,5.3,7.7,8.5|M87.5,16.1c3.0,1.5,6.6,4.8,8.6,7.6","び":"M20,25.1c1.2,0.8,3.7,2.2,6.5,1.3c2.7-0.8,7.3-2.3,11.3-4.5c6-3.1,8.4-1.0,4.2,4c-27.1,32.6-23.7,58.5-1.5,62.8c18.0,3.5,37.6-16.3,35.6-56.5c-0.7-14.5-0.1-14.7,4.1-1.7c3.7,11.3,10.2,20.7,16.1,26.5|M86.5,13.5c2.7,1.7,6,5.3,7.7,8.5|M92.8,8.6c3.0,1.5,6.6,4.8,8.6,7.6","ビ":"M35.3,44.5c1.7,1.3,4.5,2.1,6.8,1.8c10.2-1.3,17.2-2.8,24.2-4.2c3.0-0.5,7.1-1,9.3-0.8|M31,17.6c1.3,1.2,1.8,3.3,1.8,6.1c0,2.7-0.8,44-0.8,47.2c0,9.7,4,14.6,13.7,14.6c6,0,16.3,0.1,21.3,0c5-0.1,9.5-0.6,13.5-1.5|M78.1,26.2c2.7,1.7,6,5.3,7.7,8.5|M84.5,21.3c3.0,1.5,6.6,4.8,8.6,7.6","ぶ":"M42.1,15.6c3.6,3.3,7.5,5.3,12.7,6.1c9.5,1.3,3.5,3.3-1.8,6.1|M43.1,46.8c1.8,4.6,7.5,9.4,14.2,17.5c10.6,12.7,0.5,30-19.1,21.6|M16.5,73.8c0.7,4,1.8,8.1,5,10.1c1.1,0.7,0.1-3.3,13.2-9.1|M79.6,61.8c5.5,3.3,10.2,7.4,11.3,8.8c6.7,8.5-0.2,4.6-4.6,7.1|M73.6,16.2c2.7,1.7,6,5.3,7.7,8.5|M80,11.3c3.0,1.5,6.6,4.8,8.6,7.6","ブ":"M24.5,30c1.8,1.8,3.5,2.0,6.5,1.6c14.5-2,29-4.3,43.7-6.8c6.8-1.1,10.5,2.2,6.8,9.1c-10.3,19.1-21.2,39.5-50.0,53.6|M86,15.6c2.6,1.9,5.7,5.9,7.3,9.3|M92.0,10.5c2.8,1.7,6.1,5.4,7.9,8.6","べ":"M15,48.7c2.2,1.6,5,1.3,7.6-1c3.8-3.5,6.1-5.7,10.6-9.8c5.8-5.3,8.4-4.7,13.1-0.8c12.1,10.1,30.3,25.1,33.3,27.3c3,2.2,12.3,10.3,13.8,11.6|M66.7,26.7c2.7,1.7,6,5.3,7.7,8.5|M73.1,21.8c3.0,1.5,6.6,4.8,8.6,7.6","ベ":"M15.5,49c2.7,1.5,5.3,0.6,6.8-0.8c4-3.8,9.3-8.5,11.8-11c3.1-3.1,7.2-5.0,11.8-1.1c11.1,9.5,26.2,22.5,36.8,31.1c4.2,3.4,7.6,6.6,11.1,9.2|M66.8,27c2.7,1.7,6,5.3,7.7,8.5|M73.2,22.1c3.0,1.5,6.6,4.8,8.6,7.6","ぼ":"M24.5,18.7c1.2,1.5,2.1,4,1.6,6.6c-3.5,17.6-6.9,37.4-4,55.8c2.5,15.5,1.1,2,5.6-6.2|M53.0,21.1c1.9,1.2,3.8,1.7,6.1,1.4c7.3-1.1,13.7-2.4,18.4-3.7c2.4-0.7,4.6-1.0,6.1-1.0|M53.8,44.3c2.2,1.4,4.4,1.9,7.1,1.5c8.5-1.3,15.7-2.4,21.2-3.9c2.8-0.7,5.7-1.1,7.4-1.1|M72.5,23c1.3,1.6,1.6,4.1,1.6,6.5c0,2.3,2,35.1,2,44.5c0,17.5-29.8,17.1-29.8,8c0-9.7,21.3-7.8,29.5-2.8c5.3,3.2,12,8.2,13.3,9.3|M87.5,26c2.7,1.7,6,5.3,7.7,8.5|M93.8,21.1c3.0,1.5,6.6,4.8,8.6,7.6","ボ":"M22.6,40.3c2.6,1,4.7,1.7,9.1,1.2c17.7-1.8,29.2-2.7,45.3-3.8c3.7-0.2,7.3-0.1,11.1,0.6|M53.7,17.1c1.3,1.8,1.3,4.5,1.3,7.3c0,2.8-0.1,46.6-0.1,51.8c0,23.1-6.2,11.2-9.7,9.6|M27.3,59.3c0.5,9.2-1.3,16.6-6.3,21.8|M73.5,53c10.8,9.6,15.5,17.6,16.6,24.8|M72.6,17.5c2.7,1.7,6,5.3,7.7,8.5|M79.0,12.6c3.0,1.5,6.6,4.8,8.6,7.6","ぱ":"M24.5,18c1.2,1.5,2.1,4,1.6,6.6c-3.5,17.6-6.9,36.4-4,54.8c2.5,15.5,1.1,2,5.6-6.2|M49.6,37.8c2.4,1.5,4.8,2.1,7.8,1.7c9.3-1.4,17.4-2.9,23.4-4.5c3.1-0.8,5.9-1.2,7.8-1.2|M69.7,16.5c2.2,2.1,2.8,4.1,2.8,6.5c0,2.3,1.5,38.6,1.5,48c0,22.5-30.6,19.6-30.6,10.5c0-9.7,23.8-5.6,29.5-2.8c5.6,2.7,11.9,8.2,13.3,9.3|M91.0,24.3c-9.6,0-9.2-14.2,0-14.2c9.7-0.0,9.5,14.2,0,14.2","パ":"M39.0,36.6c0.3,1.1,0.3,2.8-0.1,4.1c-5.4,13.9-13.0,24.1-21.9,32.4|M65.5,36.3c13,9.1,23.1,22.6,28,33.3|M86,30.1c-9.6,0-9.2-14.2,0-14.2c9.7,0.0,9.5,14.2,0,14.2","ぴ":"M20,25.1c1.2,0.8,3.7,2.2,6.5,1.3c2.7-0.8,7.3-2.3,11.3-4.5c6-3.1,8.4-1.0,4.2,4c-27.1,32.6-23.7,58.5-1.5,62.8c18.0,3.5,37.6-16.3,35.6-56.5c-0.7-14.5-0.1-14.7,4.1-1.7c3.7,11.3,10.2,20.7,16.1,26.5|M93.8,22.1c-9.6,0-9.2-14.2,0-14.2c9.7,0.0,9.5,14.2,0,14.2","ピ":"M35.3,44.5c1.7,1.3,4.5,2.1,6.8,1.8c10.2-1.3,17.2-2.8,24.2-4.2c3.0-0.5,7.1-1,9.3-0.8|M31,17.6c1.3,1.2,1.8,3.3,1.8,6.1c0,2.7-0.8,44-0.8,47.2c0,9.7,4,14.6,13.7,14.6c6,0,16.3,0.1,21.3,0c5-0.1,9.5-0.6,13.5-1.5|M83,32.8c-9.6,0-9.2-14.2,0-14.2c9.7-0.0,9.5,14.2,0,14.2","ぷ":"M42.1,15.6c3.6,3.3,7.5,5.3,12.7,6.1c9.5,1.3,3.5,3.3-1.8,6.1|M43.1,46.8c1.8,4.6,7.5,9.4,14.2,17.5c10.6,12.7,0.4,30-19.1,21.6|M16.5,73.8c0.7,4,1.8,8.1,5,10.1c1.1,0.7,0.1-3.3,13.2-9.1|M79.6,61.8c5.5,3.3,10.2,7.4,11.3,8.8c6.7,8.5-0.2,4.6-4.6,7.1|M80.8,26.6c-9.6,0-9.2-14.2,0-14.2c9.7,0.0,9.5,14.2,0,14.2","プ":"M24.5,30c1.8,1.8,3.5,2.0,6.5,1.6c14.5-2,29-4.3,43.7-6.8c6.8-1.1,10.5,2.2,6.8,9.1c-10.3,19.1-21.2,39.5-50.0,53.6|M92.6,23.8c-9.6,0-9.2-14.2,0-14.2c9.7-0.0,9.5,14.2,0,14.2","ぺ":"M15,48.7c2.2,1.6,4.6,1.9,7-0.3c3.6-3.6,7.4-6.5,11.2-10.5c5.5-5.7,8.4-4.7,13.1-0.8c12.1,10.1,30.3,25.1,33.3,27.3c3,2.2,12.3,10.3,13.8,11.6|M73.6,36.7c-9.6,0-9.2-14.2,0-14.2c9.7,0,9.5,14.2,0,14.2","ペ":"M15.5,49.2c2.7,1.5,5.3,0.6,6.8-0.8c4-3.8,9.1-8.7,11.6-11.2c3.1-3.1,7.2-5.0,11.8-1.1c11.1,9.5,26.2,22,36.8,30.6c4.2,3.4,7.6,6.6,11.1,9.2|M72.7,36.1c-9.6,0-9.2-14.2,0-14.2c9.7,0.0,9.5,14.2,0,14.2","ぽ":"M24.5,19c1.2,1.5,2.1,4,1.6,6.6c-3.5,17.6-6.9,37.4-4,55.8c2.5,15.5,1.1,2,5.6-6.2|M53.0,21.3c1.9,1.2,3.8,1.7,6.1,1.4c7.3-1.1,13.7-2.4,18.4-3.7c2.4-0.7,4.6-1.0,6.1-1.0|M53.8,44.5c2.2,1.4,4.4,1.9,7.1,1.5c8.5-1.3,15.7-2.4,21.2-3.9c2.8-0.7,5.7-1.1,7.4-1.1|M72.5,23.2c1.3,1.6,1.6,4.1,1.6,6.5c0,2.3,2,35.1,2,44.5c0,17.5-29.8,17.1-29.8,8c0-9.7,21.3-7.8,29.5-2.8c5.3,3.2,12,8.2,13.3,9.3|M95.1,34.5c-9.6,0-9.2-14.2,0-14.2c9.7,0,9.5,14.2,0,14.2","ポ":"M22.6,40.3c2.6,1,4.7,1.7,9.1,1.2c17.7-1.8,29.2-2.7,45.3-3.8c3.7-0.2,7.3-0.1,11.1,0.6|M53.7,17.1c1.3,1.8,1.3,4.5,1.3,7.3c0,2.8-0.1,46.6-0.1,51.8c0,23.1-6.2,11.2-9.7,9.6|M27.3,59.3c0.5,9.2-1.3,16.6-6.3,21.8|M73.5,53c10.8,9.6,15.5,17.6,16.6,24.8|M79.7,25.6c-9.6,0-9.2-14.2,0-14.2c9.7,0.0,9.5,14.2,0,14.2"};
+// [글자, 로마자, 한글, 히라가나 단어, 뜻, 가타카나 단어, 뜻]
+const KT=[["あ","a","아","あめ","비","アイス","아이스크림"],
+["い","i","이","いぬ","개","イギリス","영국"],
+["う","u","우","うみ","바다","ウール","울"],
+["え","e","에","えき","역","エアコン","에어컨"],
+["お","o","오","おちゃ","차","オレンジ","오렌지"],
+["か","ka","카","かさ","우산","カメラ","카메라"],
+["き","ki","키","きって","우표","キス","키스"],
+["く","ku","쿠","くるま","자동차","クラス","반"],
+["け","ke","케","けさ","오늘 아침","ケーキ","케이크"],
+["こ","ko","코","こども","어린이","コーヒー","커피"],
+["さ","sa","사","さかな","물고기","サラダ","샐러드"],
+["し","shi","시","しお","소금","シャツ","셔츠"],
+["す","su","스","すし","초밥","スープ","수프"],
+["せ","se","세","せき","자리","セーター","스웨터"],
+["そ","so","소","そら","하늘","ソース","소스"],
+["た","ta","타","たまご","달걀","タクシー","택시"],
+["ち","chi","치","ちず","지도","チーズ","치즈"],
+["つ","tsu","쓰","つくえ","책상","ツアー","투어"],
+["て","te","테","てがみ","편지","テレビ","텔레비전"],
+["と","to","토","とり","새","トイレ","화장실"],
+["な","na","나","なつ","여름","ナイフ","나이프"],
+["に","ni","니","にく","고기","ニュース","뉴스"],
+["ぬ","nu","누","ぬの","천","ヌードル","누들"],
+["ね","ne","네","ねこ","고양이","ネクタイ","넥타이"],
+["の","no","노","のみもの","음료","ノート","노트"],
+["は","ha","하","はな","꽃","ハンカチ","손수건"],
+["ひ","hi","히","ひと","사람","ヒーター","히터"],
+["ふ","fu","후","ふね","배(타는 것)","フランス","프랑스"],
+["へ","he","헤","へや","방","ヘルメット","헬멧"],
+["ほ","ho","호","ほし","별","ホテル","호텔"],
+["ま","ma","마","まど","창문","マスク","마스크"],
+["み","mi","미","みず","물","ミルク","우유"],
+["む","mu","무","むし","벌레","ムード","분위기"],
+["め","me","메","めがね","안경","メール","메일"],
+["も","mo","모","もり","숲","モデル","모델"],
+["や","ya","야","やま","산","タイヤ","타이어"],
+["ゆ","yu","유","ゆき","눈(내리는 것)","ユーモア","유머"],
+["よ","yo","요","よる","밤","ヨーグルト","요구르트"],
+["ら","ra","라","さくら","벚꽃","ラジオ","라디오"],
+["り","ri","리","りんご","사과","リモコン","리모컨"],
+["る","ru","루","はる","봄","ルール","규칙"],
+["れ","re","레","れきし","역사","レストラン","레스토랑"],
+["ろ","ro","로","ろうそく","양초","ロボット","로봇"],
+["わ","wa","와","わたし","나, 저","ワイン","와인"],
+["を","wo","오","みずを のむ","물을 마시다","",""],
+["ん","n","응","みかん","귤","パン","빵"],
+["が","ga","가","がくせい","학생","ガム","껌"],
+["ぎ","gi","기","かぎ","열쇠","ギター","기타"],
+["ぐ","gu","구","かぐ","가구","グラス","유리잔"],
+["げ","ge","게","げんき","기운, 건강","ゲーム","게임"],
+["ご","go","고","ごはん","밥","ゴルフ","골프"],
+["ざ","za","자","ひざ","무릎","デザイン","디자인"],
+["じ","ji","지","じかん","시간","ラジオ","라디오"],
+["ず","zu","즈","すずしい","시원하다","サイズ","사이즈"],
+["ぜ","ze","제","かぜ","바람","ゼロ","제로"],
+["ぞ","zo","조","かぞく","가족","ゾーン","구역"],
+["だ","da","다","だいがく","대학","ダンス","춤"],
+["ぢ","ji","지","はなぢ","코피","",""],
+["づ","zu","즈","つづく","계속되다","",""],
+["で","de","데","でんわ","전화","デパート","백화점"],
+["ど","do","도","どこ","어디","ドア","문"],
+["ば","ba","바","かばん","가방","バス","버스"],
+["び","bi","비","えび","새우","ビル","빌딩"],
+["ぶ","bu","부","ぶた","돼지","ブラシ","브러시"],
+["べ","be","베","べんとう","도시락","ベッド","침대"],
+["ぼ","bo","보","ぼうし","모자","ボタン","버튼"],
+["ぱ","pa","파","かんぱい","건배","パソコン","컴퓨터"],
+["ぴ","pi","피","えんぴつ","연필","ピアノ","피아노"],
+["ぷ","pu","푸","てんぷら","튀김","プール","수영장"],
+["ぺ","pe","페","ぺこぺこ","배가 몹시 고픔","ペン","펜"],
+["ぽ","po","포","さんぽ","산책","ポスト","우체통"],
+["きゃ","kya","캬","おきゃくさん","손님","キャンプ","캠핑"],
+["きゅ","kyu","큐","きゅうりょう","월급","バーベキュー","바비큐"],
+["きょ","kyo","쿄","きょう","오늘","",""],
+["しゃ","sha","샤","かいしゃ","회사","シャワー","샤워"],
+["しゅ","shu","슈","しゅみ","취미","シュークリーム","슈크림"],
+["しょ","sho","쇼","しょくどう","식당","ショップ","가게"],
+["ちゃ","cha","챠","あかちゃん","아기","チャンス","기회"],
+["ちゅ","chu","츄","ちゅうもん","주문","チューリップ","튤립"],
+["ちょ","cho","쵸","ちょきん","저금","チョコレート","초콜릿"],
+["ぎゃ","gya","갸","ぎゃく","반대","ギャラリー","갤러리"],
+["ぎゅ","gyu","규","ぎゅうにゅう","우유","",""],
+["ぎょ","gyo","교","きんぎょ","금붕어","ギョーザ","만두"],
+["じゃ","ja","쟈","じゃがいも","감자","ジャム","잼"],
+["じゅ","ju","쥬","じゅぎょう","수업","ジュース","주스"],
+["じょ","jo","죠","じょうず","능숙함","ジョギング","조깅"],
+["にゃ","nya","냐","こんにゃく","곤약","",""],
+["にゅ","nyu","뉴","にゅうがく","입학","メニュー","메뉴"],
+["にょ","nyo","뇨","にょうぼう","아내","",""],
+["ひゃ","hya","햐","ひゃく","백(100)","",""],
+["ひゅ","hyu","휴","ひゅうが","휴가(지명)","ヒューズ","퓨즈"],
+["ひょ","hyo","효","ひょう","표","",""],
+["みゃ","mya","먀","みゃく","맥박","ミャンマー","미얀마"],
+["みゅ","myu","뮤","","","ミュージカル","뮤지컬"],
+["みょ","myo","묘","みょうじ","성(이름)","",""],
+["りゃ","rya","랴","しょうりゃく","생략","",""],
+["りゅ","ryu","류","りゅうがく","유학","リュック","배낭"],
+["りょ","ryo","료","りょこう","여행","",""],
+["びゃ","bya","뱌","さんびゃく","삼백","",""],
+["びゅ","byu","뷰","","","デビュー","데뷔"],
+["びょ","byo","뵤","びょういん","병원","",""],
+["ぴゃ","pya","퍄","はっぴゃく","팔백","",""],
+["ぴゅ","pyu","퓨","","","コンピューター","컴퓨터"],
+["ぴょ","pyo","표","はっぴょう","발표","",""]];
+const KTIP={"は":"조사 ‘은/는’으로 쓰일 때는 ‘와’로 읽습니다. ほ는 위에 가로선이 하나 더 있습니다.","へ":"조사 ‘~(으)로’로 쓰일 때는 ‘에’로 읽습니다.","を":"조사 ‘을/를’로만 씁니다. 소리는 お와 같습니다.","ん":"받침처럼 읽습니다. 뒤에 오는 소리에 따라 ㄴ, ㅁ, ㅇ에 가깝게 바뀝니다.","つ":"‘쓰’와 ‘츠’의 중간쯤 되는 소리입니다.","き":"さ와 비슷합니다. き는 가로선이 두 개입니다.","さ":"き와 비슷합니다. さ는 가로선이 한 개입니다.","ち":"さ와 좌우가 뒤집힌 모양입니다.","ぬ":"め와 비슷합니다. ぬ는 끝에 고리가 있습니다.","め":"ぬ와 비슷합니다. め는 끝에 고리가 없습니다.","ね":"れ, わ와 비슷합니다. ね는 끝에 고리가 있습니다.","れ":"ね, わ와 비슷합니다. れ는 끝이 바깥으로 휘어집니다.","わ":"ね, れ와 비슷합니다. わ는 끝이 안쪽으로 둥글게 말립니다.","ほ":"は와 비슷합니다. ほ는 위쪽 가로선이 두 개입니다.","る":"ろ와 비슷합니다. る는 끝에 고리가 있습니다.","ろ":"る와 비슷합니다. ろ는 끝에 고리가 없습니다.","ぢ":"じ와 소리가 같습니다. 쓰이는 단어가 적습니다.","づ":"ず와 소리가 같습니다. 쓰이는 단어가 적습니다.",
+"シ":"ツ와 헷갈리기 쉽습니다. 긴 획을 아래에서 위로 올려 씁니다.","ツ":"シ와 헷갈리기 쉽습니다. 긴 획을 위에서 아래로 내려 씁니다.","ン":"ソ와 헷갈리기 쉽습니다. 긴 획을 아래에서 위로 올려 씁니다.","ソ":"ン과 헷갈리기 쉽습니다. 긴 획을 위에서 아래로 내려 씁니다.","ク":"ケ, タ와 비슷합니다. タ는 안에 획이 하나 더 있습니다.","タ":"ク와 비슷합니다. タ는 안에 획이 하나 더 있습니다.","ウ":"ワ, フ와 비슷합니다. ウ는 맨 위에 짧은 획이 있습니다.","ワ":"ウ, フ와 비슷합니다. ワ는 왼쪽에 짧은 세로획이 있습니다.","フ":"ワ, ウ와 비슷합니다. フ는 한 획입니다.","コ":"ユ와 비슷합니다. ユ는 아래 가로선이 더 길게 나옵니다.","ユ":"コ와 비슷합니다. ユ는 아래 가로선이 더 길게 나옵니다.","ヌ":"ス와 비슷합니다. ヌ는 획이 서로 엇갈립니다.","ス":"ヌ와 비슷합니다. ス는 획이 엇갈리지 않습니다.","チ":"テ와 비슷합니다. チ는 세로획이 가로선을 뚫고 지나갑니다.","テ":"チ와 비슷합니다. テ는 세로획이 아래 가로선에서 시작합니다.","ヲ":"요즘은 거의 쓰지 않습니다. 모양만 알아 두세요.","ヂ":"ジ와 소리가 같고 거의 쓰지 않습니다.","ヅ":"ズ와 소리가 같고 거의 쓰지 않습니다."};
+// 모양이 비슷한 글자. 보기에 함께 낸다
+const KSIM=["はほけ","ぬめ","ねれわ","さきち","るろ","いり","あお","くへ","こに","まも","シツ","ソンノ","クケタ","アマ","ウワフ","コユロ","チテ","ラヲ","スヌ","ルレ","ナメ"];
+const KRULE=[
+ {ko:"작은 っ와 긴소리",goal:"きって, おばあさん처럼 박자가 달라지는 말을 구별할 수 있다",g:[
+  ["작은 っ","한 박자 멈추기","작은 っ는 뒤 글자의 첫소리를 받침처럼 막고 한 박자 쉽니다. きて는 2박자, きって는 3박자입니다.",[["きって","킷테","우표","きて"],["ざっし","잣시","잡지","ざし"],["がっこう","각코-","학교","がこう"]]],
+  ["あ・い・う","모음을 길게","같은 모음이 이어지면 한 박자 길게 읽습니다. 길이가 다르면 다른 말이 됩니다.",[["おばあさん","오바-상","할머니","おばさん"],["おばさん","오바상","아주머니","おばあさん"],["おじいさん","오지-상","할아버지","おじさん"],["くうき","쿠-키","공기","くき"]]],
+  ["えい・おう","에-, 오-","え 소리 뒤의 い와 お 소리 뒤의 う는 보통 앞소리를 길게 늘여 읽습니다.",[["せんせい","센세-","선생님","せんせ"],["とけい","토케-","시계","とけ"],["おとうさん","오토-상","아버지","おとさん"],["ありがとう","아리가토-","고마워","ありがと"]]]]},
+ {ko:"긴소리표 ー와 외래어 소리",goal:"ビル와 ビール을 구별하고 ファ, ティ 같은 표기를 읽을 수 있다",g:[
+  ["ー","한 박자 길게","가타카나는 ー로 긴소리를 나타냅니다. 앞 글자를 한 박자 더 길게 읽습니다.",[["ビール","비-루","맥주","ビル"],["ビル","비루","빌딩","ビール"],["コーヒー","코-히-","커피","コヒー"],["スーパー","스-파-","슈퍼마켓","スパー"]]],
+  ["작은 ッ","한 박자 멈추기","히라가나와 같습니다. 작은 ッ에서 한 박자 쉽니다.",[["ベッド","벳도","침대","ベド"],["コップ","콥푸","컵","コプ"],["チケット","치켓토","티켓","チケト"]]],
+  ["ファ・ティ・ウェ","외래어 소리","작은 모음 글자를 붙여 일본어에 없던 소리를 적습니다. ファ는 ‘화/파’, ティ는 ‘티’, ウェ는 ‘웨’에 가깝습니다.",[["ソファー","소화-","소파","ソフー"],["パーティー","파-티-","파티","パーテー"],["フォーク","훠-크","포크","ホーク"],["ウェハー","웨하-","웨이퍼","ウハー"]]]]}];
+const KLV=[["히라가나","일본어의 기본 글자. 고유어와 조사, 활용 어미를 적습니다"],["가타카나","외래어와 외국 이름, 강조할 말을 적습니다"]];
+const KCH=(()=>{const up=s=>s.replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)),o=[];
+  const G=[["あ·か행",0,10],["さ·た행",10,20],["な·は행",20,30],["ま·や행",30,38],["ら·わ행과 ん",38,46],["탁음 が·ざ·だ행",46,61],["탁음 ば행과 반탁음 ぱ행",61,71],["작은 ゃ·ゅ·ょ 1",71,86],["작은 ゃ·ゅ·ょ 2",86,104]];
+  for(const f of [0,1]){const c=s=>f?up(s):s,it=KT.map(r=>({c:c(r[0]),r:r[1],h:r[2],w:r[3+2*f],k:r[4+2*f]})),add=x=>o.push({id:101+o.length,st:101+f,no:o.filter(y=>y.st===101+f).length+1,kana:true,les:[],words:[],gram:[],items:[],...x});
+    for(const [n,a,b] of G)add({ko:c(n),goal:`${it.slice(a,b).map(x=>x.c).slice(0,5).join(" ")} … ${b-a}자를 읽고 구별할 수 있다`,items:it.slice(a,b)});
+    add({ko:KRULE[f].ko,goal:KRULE[f].goal,rule:KRULE[f].g});
+    add({ko:`${KLV[f][0]} 전체 섞어 풀기`,goal:"지금까지 배운 글자를 섞어서 읽고 듣는다",items:it,all:true})}
+  return o})();
+
+</script><script>
 // SJPT 형식 연습 문제. 실제 기출이 아니라 이 페이지를 위해 새로 쓴 문제다.
 // [이름, 문항 수, 준비(초), 답변(초), 설명, 요령]
 const PARTS = [
@@ -3469,7 +3621,8 @@ const VW={"ゃ":2,"ゅ":17,"ょ":12,"ぁ":0,"ぃ":20,"ぅ":13,"ぇ":5,"ぉ":8};
 const hira=s=>s.replace(/[ァ-ヴ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
 // 음성으로 넘길 글: 잘못 읽힐 수 있는 표기는 가나로 바꾼다. 한 글자 한자 단어는 늘 가나로 읽힌다
 const kata=y=>/[はへ]/.test(y)?y.replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)):y; // は·へ가 들어 있으면 조사(わ·え)로 읽히지 않게 가타카나로
-const voice=s=>s.replace(RB,(m,k,y)=>YOMI.has(m)||m===s&&k.length===1&&y.length>1?kata(y):k).replace(/[~〜]/g,"");
+const KSAY=new Set(KCH.flatMap(c=>c.items.flatMap(x=>[x.c,x.w])).filter(Boolean));
+const voice=s=>KSAY.has(s)&&!s.includes(" ")?kata(s):s.replace(RB,(m,k,y)=>YOMI.has(m)||m===s&&k.length===1&&y.length>1?kata(y):k).replace(/[~〜]/g,"");
 const hangul=src=>{const s=hira(kana(src));let o="";
   const fin=n=>{const c=o.charCodeAt(o.length-1)-0xAC00;if(c>=0&&c<11172&&c%28===0)o=o.slice(0,-1)+String.fromCharCode(0xAC00+c+n)};
   for(let i=0;i<s.length;i++){const c=s[i],x=s[i+1];
@@ -3498,7 +3651,9 @@ let ref=null,busy=false,again=false;
 const push=async()=>{if(!ref)return;if(busy){again=true;return}busy=true;
   try{await ref.set(JSON.parse(JSON.stringify(st)))}catch(e){console.warn("save",e)}
   busy=false;if(again){again=false;push()}};
-let pt;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}clearTimeout(pt);pt=setTimeout(push,900)};
+let pt;// 설정 화면에서 아직 저장하지 않은 값은 남기지 않는다
+const snap=()=>S.set?{...st,opt:{...st.opt,...JSON.parse(S.set.b)}}:st;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(snap()))}catch{}clearTimeout(pt);pt=setTimeout(push,900)};
 const today=()=>st.days[dayKey()]||={n:0,s:0,r:0,f:0};
 const APP=!!window.KaiwaApp; // 설치형 앱으로 열렸는지
 const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
@@ -3507,7 +3662,7 @@ use("tts").then(t=>{tts=t;t?.onSound?.(({drawn,on})=>{if(drawn&&!on)toast("화�
 (async()=>{const[db,user]=await Promise.all([use("db"),use("user")]);if(!db||!user)return;
   try{const id=await user.id();if(!id)return;const d=db.doc("data/users/"+id+"/progress"),s=await d.get();
     if(!s.exists&&s.metadata?.fromCache)return;
-    if(s.exists)st=merge(st,s.data());ref=d;save();if(["today","words","talks","chap"].includes(S.view)||S.view==="sjpt"&&!X)draw()}catch(e){console.warn("load",e)}})();
+    if(s.exists)st=merge(st,s.data());ref=d;save();if(["today","words","talks","chap","road"].includes(S.view)||S.view==="sjpt"&&!X)draw()}catch(e){console.warn("load",e)}})();
 
 /* ---------- 음성 ---------- */
 window.speechSynthesis?.getVoices(); // 목록은 늦게 채워지므로 미리 불러 둔다
@@ -3596,35 +3751,54 @@ const nextL=()=>{const P=pool(),n=P.length,s=P.findIndex(l=>l.id===st.last);
   return [...P].sort((a,b)=>st.done[a.id].t-st.done[b.id].t)[0]};
 /* 챕터 과정 */
 const STEPS=[["w","단어"],["g","문법"],["k","회화"],["t","확인 시험"]], PASS=80;
-const chap=id=>CHAPS.find(c=>c.id===+id), dk=(c,k)=>st.done[`c:${c.id}:${k}`];
+const KSTEPS=[["a","글자"],["b","읽기"],["c","듣기"],["t","확인 시험"]];
+const ALLC=[...KCH,...CHAPS],SETS=new WeakMap(ALLC.map(c=>[c,!c.kana?STEPS:c.all?KSTEPS.slice(1):KSTEPS])),stepsOf=c=>SETS.get(c);
+const trk=st=>st>100?0:st<PRST?1:2,TRK=["히라가나·가타카나","일본어 과정","반도체 PR 업무"],inTrk=t=>ALLC.filter(c=>trk(c.st)===t),lvl=st=>st>100?KLV[st-101]:LEVELS[st-1];
+const cn=c=>`${c.kana?lvl(c.st)[0]+" ":""}${c.no}장`,nextC=c=>ALLC[ALLC.indexOf(c)+1];
+const nDone=c=>stepsOf(c).filter(([k])=>stepOk(c,k)).length;
+const chap=id=>ALLC.find(c=>c.id===+id), dk=(c,k)=>st.done[`c:${c.id}:${k}`];
 const SET=10, sets=c=>Math.ceil(c.words.length/SET); // 단어는 10개씩 묶는다
 const wset=(c,n)=>c.words.slice((n-1)*SET,n*SET);
 const setOk=(c,n)=>!!(dk(c,"w")||dk(c,"w"+n));
 const setNow=c=>{for(let n=1;n<=sets(c);n++)if(!setOk(c,n))return n;return 0};
 const cOf=l=>CHAPS.find(c=>c.les.includes(l?.id));
 const stepOk=(c,k)=>k==="w"?!setNow(c):k==="k"?!!dk(c,"s")&&c.les.every(x=>st.done[x]):k==="t"?dk(c,"t")?.p>=PASS:!!dk(c,k);
-const chapOk=c=>STEPS.every(([k])=>stepOk(c,k));
-const stepOf=c=>STEPS.find(([k])=>!stepOk(c,k))?.[0]||"";
+const chapOk=c=>stepsOf(c).every(([k])=>stepOk(c,k));
+const stepOf=c=>stepsOf(c).find(([k])=>!stepOk(c,k))?.[0]||"";
+// 이어하기: 하던 카드, 퀴즈, 대화의 위치를 이 기기에 남긴다
+const RK="kaiwa-resume";let RS=null;try{RS=JSON.parse(localStorage.getItem(RK))}catch{}
+const rSave=v=>{RS=v;try{v?localStorage.setItem(RK,JSON.stringify(v)):localStorage.removeItem(RK)}catch{}};
+const rMark=()=>{const v=S.view;
+  if(v==="learn"){const L=S.L,h=`l-${L.c}-${L.k}`;if(lNow())rSave({h,L:{c:L.c,k:L.k,i:L.i,see:false}});else{if(RS?.h===h)rSave(null);if(L.k==="a"&&!dk(chap(L.c),"a")){st.done[`c:${L.c}:a`]={t:Date.now(),c:1,p:100};save()}}}
+  else if(v==="quiz"){const K=S.K,h=`q-${K.c}-${K.k}`;if(kq())rSave({h,K});else if(RS?.h===h)rSave(null)}
+  else if(v==="talk"&&!S.topic&&S.mode!=="free"){const h="s-"+S.id;if(lesson().lines[S.i])rSave({h,i:S.i,mode:S.mode});else if(RS?.h===h)rSave(null)}};
+// 버튼에 적을 [무엇, 어디까지]. 이어 갈 수 없는 기록이면 null
+const rText=()=>{try{const h=RS?.h;if(!h)return null;
+  if(RS.L){const c=chap(RS.L.c),n=cardsOf(RS.L).length;return RS.L.i<n?[`${cn(c)} ${nm(RS.L.k)}`,`카드 ${RS.L.i+1} / ${n}`]:null}
+  if(RS.K)return [`${cn(chap(RS.K.c))} ${nm(RS.K.k)}${/[wgbc]/.test(RS.K.k)?" 퀴즈":""}`,`${RS.K.i+1} / ${RS.K.q.length}번 문제`];
+  const l=by(h.slice(2));return l?.lines[RS.i]?[`회화 ${l.ko}`,`대화 ${RS.i+1} / ${l.lines.length}`]:null}catch{return null}};
+// 고른 과정과 다른 과정의 기록은 이어하기로 내지 않는다
+const rHere=()=>{const t=rText(),c=chap(RS?.L?.c||RS?.K?.c)||cOf(by(RS?.h?.slice(2)));return t&&c&&trk(c.st)!==trk(curSt())?null:t};
 const curSt=()=>st.opt.stg||(CHAPS.find(c=>!chapOk(c))||CHAPS[0]).st;
-const curC=()=>{const a=CHAPS.filter(c=>c.st===curSt());return a.find(c=>!chapOk(c))||a[0]};
+const curC=()=>{const a=ALLC.filter(c=>c.st===curSt());return a.find(c=>!chapOk(c))||a[0]};
 const WMAP={};CHAPS.forEach(c=>c.words.forEach(w=>WMAP[plain(w.ja)]||={...w,l:{ko:`${c.no}장 단어`}}));
 const cardOf=id=>{if(id.startsWith("w:"))return WMAP[id.slice(2)];const[a,b]=id.split(":"),l=by(a);return l?.lines[b]&&{...l.lines[b],l}};
 const due=()=>Object.keys(st.cards).filter(k=>st.cards[k].d<=dayKey()&&cardOf(k));
 const reset=()=>{stopMic(true);return Object.assign(S,{voice:false,kbv:false,i:0,draft:"",res:null,bad:[],chat:[],wait:false,err:"",show:false})};
-const route=()=>{const h=location.hash.slice(1),m=/^([cql])-(\d+)(?:-(w\d?|[gstpe]))?$/.exec(h),c=m&&chap(m[2]);if(c&&m[3]?.[0]==="w"&&!(m[3][1]>0&&m[3][1]<=sets(c)))m[3]="w1";xStop();X=null;hush();stopMic(true);clearTimeout(kt);clearTimeout(lt);
+const route=()=>{const h=location.hash.slice(1);if(S.view==="more"&&h!=="more")setLeave();const m=/^([cql])-(\d+)(?:-(w\d?|[gstpeabc]))?$/.exec(h),c=m&&chap(m[2]);if(c&&m[3]?.[0]==="w"&&!(m[3][1]>0&&m[3][1]<=sets(c)))m[3]="w1";if(c&&m[3]&&m[3]!=="t"&&(!!c.kana!==/[abc]/.test(m[3])||m[3]==="a"&&c.all))m[1]="c";xStop();X=null;hush();stopMic(true);clearTimeout(kt);clearTimeout(lt);
   if(["talks","today"].includes(S.view))S.back=S.view;else if(S.view==="chap")S.back="c-"+S.c;
-  if(c&&m[1]==="c"){if(S.view!=="chap"&&!(S.c===c.id&&S.tab)||S.c!==c.id)S.tab=stepOf(c)||"w";S.c=c.id;S.view="chap";S.K=S.K&&S.K.i<S.K.q.length?S.K:null}
-  else if(c&&m[1]==="l"&&/w|g|e/.test(m[3])){S.view="learn";S.c=c.id;S.tab=m[3]==="e"?"k":m[3][0];if(S.L?.c!==c.id||S.L.k!==m[3]||S.L.i>=cardsOf(S.L).length)S.L={c:c.id,k:m[3],i:0,see:false};setTimeout(lPlay,300)}
+  if(c&&m[1]==="c"){if(S.view!=="chap"&&!(S.c===c.id&&S.tab)||S.c!==c.id)S.tab=stepOf(c)||stepsOf(c)[0][0];S.c=c.id;S.view="chap";S.K=S.K&&S.K.i<S.K.q.length?S.K:null}
+  else if(c&&m[1]==="l"&&/w|g|e|a/.test(m[3])){S.view="learn";S.c=c.id;S.tab=m[3]==="e"?"k":m[3][0];if(S.L?.c!==c.id||S.L.k!==m[3]||S.L.i>=cardsOf(S.L).length)S.L={c:c.id,k:m[3],i:0,see:false};setTimeout(lPlay,300)}
   else if(c&&m[1]==="q"&&m[3]){const K=S.K;S.view="quiz";S.c=c.id;S.res=null;S.draft="";S.kbv=false;S.show=false;if(!K||K.c!==c.id||K.k!==m[3]||K.i>=K.q.length)S.K=quiz(c,m[3]);S.tab=/[spe]/.test(m[3])?"k":m[3][0];setTimeout(kPlay,300)}
   else 
-if(h.startsWith("s-")&&by(h.slice(2))){const id=h.slice(2);if(S.view!=="talk"||S.id!==id||S.topic){reset();S.topic=null;S.id=id;S.mode=st.opt.mode;S.view="talk";begin()}}
+if(h.startsWith("s-")&&by(h.slice(2))){const id=h.slice(2);if(S.view!=="talk"||S.id!==id||S.topic){reset();S.topic=null;S.id=id;S.mode=st.opt.mode;S.view="talk";const at=S.re&&RS?.h===h&&RS;S.re=false;if(at){S.i=at.i;S.mode=at.mode;const b=by(id).lines[S.i-1];if(b&&!b.me)partner(b.ja);else live(spot())}else begin()}}
   else if(h==="free"&&S.topic){S.view="talk"}
   else if(APP&&h==="start"){wakeStart();return}
   else if(APP&&h==="wake"){S.view="wake";if(alm("get")?.cfg.self)lt=setTimeout(()=>{if(S.view==="wake")wakeStart()},15000)}
-  else{S.view=["review","words","sjpt","talks","more"].includes(h)?h:"today";S.show=false}
+  else{S.view=["review","words","sjpt","talks","more","road"].includes(h)?h:"today";S.show=false}
   if(updNew&&S.view==="today"){location.reload();return} // 하던 연습을 끊지 않고, 첫 화면으로 돌아왔을 때 새 내용으로 바꾼다
-  if(S.view!=="learn")S.auto=false;
-  draw();scrollTo(0,0)};
+  S.re=false;if(S.view!=="learn")S.auto=false;
+  if(S.view==="road")S.rd=0;draw();scrollTo(0,0);if(S.view==="road"){const b=$(".road .now");if(b)scrollTo(0,b.getBoundingClientRect().top+scrollY-innerHeight*.45)}};
 const go=h=>{if(location.hash==="#"+h)route();else location.hash=h};
 const lesson=()=>S.topic||by(S.id);
 const begin=()=>{const l=lesson();
@@ -3639,29 +3813,33 @@ const viewTalks=()=>{const l=nextL(),P=pool();
   <div class="cats" role="group" aria-label="주제">${["",...CATS].map(c=>`<button data-cat="${c}" aria-pressed="${st.opt.cat===c}">${c||"전체"}</button>`).join("")}</div></div><div class="tile"></div></section>
   <section class="sec"><div class="w"><h2>${STAGES[l.st-1][0]} ${st.opt.cat||"전체"} ${P.length}개 상황</h2><p class="note">${STAGES[l.st-1][1]}. ${P.filter(x=>st.done[x.id]).length}개를 마쳤습니다.</p><div class="groups">${CATS.filter(c=>P.some(x=>x.cat===c)).map(c=>`<div class="stg"><h3>${c}</h3><div class="sts">${P.filter(x=>x.cat===c).map(x=>`<button data-go="s-${x.id}" class="${st.done[x.id]?"done":""} ${x===l?"cur":""}">${ruby(x.ja)}<span>${esc(x.ko)}</span><small>${st.done[x.id]?st.done[x.id].c+"번 연습":x===l?"다음 역":"아직 안 감"}</small></button>`).join("")}</div></div>`).join("")}</div></div></section>
 `};
-const NAME={w:"단어",g:"문법",s:"문장 말하기",p:"예문 말하기",e:"예문 듣기",t:"확인 시험",k:"회화"};
+const NAME={w:"단어",g:"문법",s:"문장 말하기",p:"예문 말하기",e:"예문 듣기",t:"확인 시험",k:"회화",a:"글자 카드",b:"읽기",c:"듣기"};
 const nm=k=>NAME[k[0]]+(k[1]?` ${k[1]}묶음`:"");
-const stBtn=(s,k)=>{const a=CHAPS.filter(x=>x.st===k+1);return `<button data-sg="${k+1}" aria-pressed="${curSt()===k+1}"><b>${s[0]}</b><small>${a.filter(chapOk).length}/${a.length}장 완료</small></button>`};
+const stBtn=(s,k)=>{const a=ALLC.filter(x=>x.st===k+1);return `<button data-sg="${k+1}" aria-pressed="${curSt()===k+1}"><b>${s[0]}</b><small>${a.filter(chapOk).length}/${a.length}장 완료</small></button>`};
 // 챕터에서 다음에 할 일: [주소, 버튼 글]
-const todo=c=>{const k=stepOf(c);if(k==="w")return [`l-${c.id}-w${setNow(c)}`,"단어 하나씩 보기"];if(k==="g")return [`l-${c.id}-g`,"문법 하나씩 보기"];if(k!=="k")return [`c-${c.id}`,k?`${NAME[k]} 시작`:"다시 보기"];
+const todo=c=>{const k=stepOf(c);if(k==="w")return [`l-${c.id}-w${setNow(c)}`,"단어 하나씩 보기"];if(k==="a")return [`l-${c.id}-a`,"글자 카드 보기"];if(k==="b"||k==="c")return [`q-${c.id}-${k}`,k==="b"?"읽기 퀴즈":"듣기 퀴즈"];if(k==="g")return [`l-${c.id}-g`,"문법 하나씩 보기"];if(k!=="k")return [`c-${c.id}`,k?`${NAME[k]} 시작`:"다시 보기"];
   if(!dk(c,"s"))return [`q-${c.id}-s`,"문장 말하기 시작"];return ["s-"+c.les.find(x=>!st.done[x]),"회화 시작"]};
-const chips=c=>STEPS.map(([k,n])=>`<button class="chip ${stepOk(c,k)?"ok":""}" data-tab="${k}" data-ch="${c.id}" aria-label="${c.no}장 ${n}${stepOk(c,k)?" 완료":""}">${stepOk(c,k)?"✓ ":""}${n}</button>`).join("");
-const viewToday=()=>{const l=nextL(),t=today(),d=due().length,sg=curSt(),c=curC(),i=CHAPS.indexOf(c),p=CHAPS[i-1],n=CHAPS[i+1],go=todo(c),L=LEVELS[sg-1];
+// 단어 → 문법 → 회화 → 시험을 노선도처럼 보여 준다. on: 지금 펼쳐 보는 탭
+const steps=(c,on)=>{const now=stepOf(c);return `<div class="steps" role="group" aria-label="학습 순서">${stepsOf(c).map(([k,n])=>{const ok=stepOk(c,k),w=k==="w"&&!ok&&setNow(c)>1;return `<button data-tab="${k}" data-ch="${c.id}" class="${ok?"ok":k===now?"now":""}" ${on?`aria-pressed="${on===k}"`:""}><i>${ok?"✓":""}</i><b>${k==="t"?"시험":n}</b><small>${ok?"완료":w?`${[...Array(sets(c))].filter((_,i)=>setOk(c,i+1)).length}/${sets(c)}`:k===now?"지금":"&nbsp;"}</small></button>`}).join("")}</div>`};
+const viewToday=()=>{const l=nextL(),t=today(),d=due().length,sg=curSt(),c=curC(),go=todo(c),L=lvl(sg),T=trk(sg),TC=inTrk(T);
   let streak=0;for(let k=st.days[dayKey()]&&act(dayKey())?0:-1;act(dayKey(k));k--)streak++;
   const wk=(new Date().getDay()+6)%7;
-  return `<section class="plat"><div class="w"><div class="trk" role="group" aria-label="과정"><button data-trk="1" aria-pressed="${sg<PRST}">일본어 과정</button><button data-trk="${PRST}" aria-pressed="${sg>=PRST}">반도체 PR 업무</button></div>
-  <div class="sign"><div class="n ch"><small>${L[0]} · ${c.no}장</small><b>${esc(c.ko)}</b><span>${esc(c.goal)}</span></div><div class="bar"></div>
-  <div class="nb">${p?`<button data-go="c-${p.id}"><small>이전</small>${p.no}장 ${esc(p.ko)}</button>`:"<span></span>"}${n?`<button data-go="c-${n.id}"><small>다음</small>${n.no}장 ${esc(n.ko)}</button>`:"<span></span>"}</div></div>
-  ${APP?(a=>a?`<div class="go"><button data-go="more">${a.cfg.on?`알람 ${hm(a.cfg)} ${dayTxt(a.cfg.days)}`:"아침 알람 켜기"}</button></div>`:"")(alm("get")):""}<div class="go"><p>${stepOf(c)?`${L[0]}. 다음 순서는 ${NAME[stepOf(c)]}입니다.`:"이 단계를 모두 마쳤습니다."}</p><button class="main" data-go="${go[0]}">${go[1]}</button></div></div><div class="tile"></div></section>
-  <section class="sec"><div class="w"><h2>${L[0]} 챕터</h2><p class="note">${L[2]}. 단어, 문법, 회화 순으로 익히고 확인 시험 ${PASS}점을 넘기면 완료입니다. 아는 내용은 건너뛰어도 됩니다.</p>
-  <ul class="list xp chs">${CHAPS.filter(x=>x.st===sg).map(x=>`<li><div><b>${x.no}장 ${esc(x.ko)}</b><p class="note">${esc(x.goal)}</p></div><div class="row">${chips(x)}</div></li>`).join("")}</ul></div></section>
-  <section class="sec"><div class="w"><h2>단계 고르기</h2><h3>일본어 과정</h3><div class="lv">${LEVELS.slice(0,PRST-1).map(stBtn).join("")}</div><h3>반도체 PR 업무</h3><div class="lv">${LEVELS.slice(PRST-1).map((x,k)=>stBtn(x,k+PRST-1)).join("")}</div></div></section>
-  <section class="sec"><div class="w"><div class="week"><h2>${streak?`${streak}일째 이어 가는 중`:"오늘 학습을 시작하세요"}</h2><div class="dots">${[..."월화수목금토일"].map((c,k)=>`<i class="${bar(dayKey(k-wk))?"on":""} ${k===wk?"now":""}">${c}</i>`).join("")}</div></div>
-  <div class="day"><div><b>주제별 회화</b><p>챕터와 상관없이 ${LESSONS.length}개 상황에서 골라 말합니다.</p>${t.s?`<span class="ok">오늘 ${t.s}개 완료</span>`:""}<button data-go="talks">상황 고르기</button></div>
-  <div><b>복습</b><p>${d?`기억이 흐려질 때가 된 단어와 문장이 ${d}개 있습니다.`:"오늘 복습할 것이 없습니다. 단어 퀴즈나 회화를 마치면 다음 날부터 쌓입니다."}</p>${t.r?`<span class="ok">오늘 ${t.r}개 복습</span>`:""}<button data-go="review" ${d?"":"disabled"}>복습하기</button></div>
-  <div class="noapp"><b>Claude와 자유 대화</b><p>대본 없이 말하고 바로 교정을 받습니다.</p>${t.f?`<span class="ok">오늘 ${t.f}번 주고받음</span>`:""}<button data-free="${l.id}">이 상황으로 대화하기</button></div></div></div></section>
-  <section class="sec noapp"><div class="w"><h2>내 상황으로 연습하기</h2><p class="note">내일 있을 회의나 전화를 적으면 Claude가 상대역을 맡습니다. 회사 기밀은 적지 마세요.</p>
-  <form id="own" class="row"><input type="text" id="topic" maxlength="300" required placeholder="예: 고객사에 감도 평가 일정이 늦어진다고 설명하기" aria-label="연습할 상황"><select id="lv" aria-label="난이도">${STAGES.map((s,k)=>`<option value="${k+1}" ${st.opt.lv===k+1?"selected":""}>${s[0]} (${s[2]})</option>`).join("")}</select><button class="main">대화 시작</button></form></div></section>`};
+  const TS=[...new Set(TC.map(x=>x.st))],dn=TC.filter(chapOk).length,pct=a=>100*a.reduce((n,x)=>n+nDone(x),0)/a.reduce((n,x)=>n+stepsOf(x).length,0),pc=Math.floor(pct(TC));
+  const R=rHere(),same=R&&RS.h===go[0],al=APP&&alm("get")?.cfg,fresh=!R&&!Object.keys(st.done).length;
+  const link=(to,b,t,x="")=>`<button class="ln" ${to} ${x}><b>${b}</b><span>${t}</span></button>`;
+  return `<section class="plat"><div class="w home"><div class="trk" role="group" aria-label="과정">${["글자","일본어","반도체 PR"].map((n,k)=>`<button data-trk="${k}" aria-pressed="${T===k}">${n}</button>`).join("")}</div>
+  <div class="hc"><p>${L[0]} · ${c.no}장</p><h2>${esc(c.ko)}</h2>${steps(c)}</div>
+  <button class="cont" data-a="cont"><b>${fresh&&!nDone(c)?"시작하기":"이어하기"}</b><span>${R?`${esc(R[0])}<br>${R[1]}`:`${cn(c)} ${go[1]}`}</span></button>
+  ${R&&!same&&stepOf(c)?`<button class="alt" data-go="${go[0]}">대신 ${cn(c)} ${stepsOf(c).find(([k])=>k===stepOf(c))[1]} 하러 가기</button>`:""}</div></section>
+  <section class="sec"><div class="w"><h2>내 진행 상황</h2>
+  <div class="tot"><b>${pc}<small>%</small></b><p>${TRK[T]} ${TC.length}장 가운데 <b>${dn}장</b> 완료<br>${TS.length}단계 중 <b>${TS.indexOf(sg)+1}단계 ${L[0]}</b></p></div>
+  <div class="map" role="img" aria-label="${TS.length}단계 중 ${TS.indexOf(sg)+1}단계">${TS.map(k=>`<span class="${k===sg?"now":""}"><i style="width:${pct(ALLC.filter(x=>x.st===k))}%"></i></span>`).join("")}</div><button class="rd" data-go="road">전체 진도 길 보기</button>
+  <div class="chl">${ALLC.filter(x=>x.st===sg).map(x=>{const n=nDone(x),q=stepsOf(x);return `<button data-go="c-${x.id}" class="${x===c?"now":""}"><span class="no">${x.no}</span><b>${esc(x.ko)}</b><span class="dt" aria-hidden="true">${q.map(([k])=>`<i class="${stepOk(x,k)?"on":""}"></i>`).join("")}</span><small>${n===q.length?"완료":x===c?`지금 ${n}/${q.length}`:n?`${n}/${q.length}`:"아직"}</small></button>`}).join("")}</div>
+  <details class="all"><summary>다른 단계 고르기</summary><h3>글자</h3><div class="lv">${KLV.map((x,k)=>stBtn(x,k+100)).join("")}</div><h3>일본어 과정</h3><div class="lv">${LEVELS.slice(0,PRST-1).map(stBtn).join("")}</div><h3>반도체 PR 업무</h3><div class="lv">${LEVELS.slice(PRST-1).map((x,k)=>stBtn(x,k+PRST-1)).join("")}</div></details>${T?"":`<details class="all"><summary>${L[0]} 표 보기</summary>${kChart(sg-101)}</details>`}</div></section>
+  <section class="sec"><div class="w"><h2>${streak?`${streak}일째 이어 가는 중`:"이번 주"}</h2><div class="dots">${[..."월화수목금토일"].map((c,k)=>`<i class="${act(dayKey(k-wk))?"on":""} ${k===wk?"now":""}">${c}</i>`).join("")}</div>
+  <div class="lnk">${link('data-go="review"',"복습",d?`${d}개 남음`:"오늘은 없음",d?"":"disabled")}${link('data-go="talks"',"주제별 회화",`${LESSONS.length}개 상황`)}${al?link('data-go="more"',"아침 알람",al.on?`${dayTxt(al.days)} ${hm(al)}`:"꺼짐"):""}<span class="noapp">${link(`data-free="${l.id}"`,"Claude와 자유 대화","대본 없이 말하기")}</span></div>
+  <details class="all noapp"><summary>내 상황으로 연습하기</summary><p class="note">내일 있을 회의나 전화를 적으면 Claude가 상대역을 맡습니다. 회사 기밀은 적지 마세요.</p>
+  <form id="own" class="row"><input type="text" id="topic" maxlength="300" required placeholder="예: 고객사에 감도 평가 일정이 늦어진다고 설명하기" aria-label="연습할 상황"><select id="lv" aria-label="난이도">${STAGES.map((s,k)=>`<option value="${k+1}" ${st.opt.lv===k+1?"selected":""}>${s[0]} (${s[2]})</option>`).join("")}</select><button class="main">대화 시작</button></form></details></div></section>`};
 const act=k=>{const d=st.days[k];return !!d&&d.n+d.s+d.r+d.f>0};
 
 const MODES=[["follow","따라 말하기"],["pick","골라 말하기"],["self","스스로 말하기"],["free","자유 대화"]];
@@ -3705,53 +3883,94 @@ const viewTalk=()=>{const l=lesson(),free=S.mode==="free";
 
 const talkRow=(id)=>{const l=by(id);return `<li><div>${ruby(l.ja)}<p>${esc(l.ko)}</p><p class="note">${esc(l.sit)}${st.done[id]?` ${st.done[id].c}번 연습했습니다.`:""}</p></div><div class="row"><button data-go="s-${id}">${st.done[id]?"다시 하기":"대화 시작"}</button></div></li>`};
 const all=(t,h)=>`<details class="all"><summary>${t}</summary>${h}</details>`;
-const viewChap=()=>{const c=chap(S.c),k=S.tab,L=LEVELS[c.st-1],e=dk(c,k),n=CHAPS[c.no],res=S.K&&S.K.c===c.id&&S.K.i<S.K.q.length&&S.K.i>0?S.K:null;
+const viewChap=()=>{const c=chap(S.c),k=S.tab,L=lvl(c.st),e=dk(c,k),n=nextC(c),res=S.K&&S.K.c===c.id&&S.K.i<S.K.q.length&&S.K.i>0?S.K:null;
   const go=(kind,name,main)=>`<button class="${main?"main":""}" data-go="q-${c.id}-${kind}">${res?.k===kind?`${name} 이어서 (${res.i}/${res.q.length})`:name}</button>`;
+  // 하던 카드가 있으면 이어 보기와 처음부터 보기를 함께 낸다
+  const ln=(x,name,main)=>{const L=S.L&&S.L.c===c.id&&S.L.k===x&&S.L.i>0&&S.L.i<cardsOf(S.L).length?S.L:null,h=`l-${c.id}-${x}`;return `<button class="${main?"main":""}" data-go="${h}">${L?`이어 보기 (${L.i+1}/${cardsOf(L).length})`:name}</button>${L?`<button data-lnew="${h}">처음부터</button>`:""}`};
   const nx=(to,name)=>stepOk(c,k)?`<button data-tab="${to}" data-ch="${c.id}">다음: ${name}</button>`:"";
   const row=(t,d,b)=>`<li><div><b>${t}</b><p class="note">${d}</p></div><div class="row">${b}</div></li>`;
   let b="";
-  if(k==="w")b=`<h3>단어 ${c.words.length}개</h3><p class="note">카드를 한 장씩 넘기며 소리 내어 읽고, 퀴즈로 확인하세요. 퀴즈를 마친 단어는 내일부터 복습에 나옵니다.</p>
-    <ul class="list xp">${[...Array(sets(c))].map((_,i)=>{const N=i+1,d=dk(c,"w"+N);return row(`${setOk(c,N)?"✓ ":""}${N}묶음`,`단어 ${wset(c,N).length}개${d?`, 최고 정답률 ${d.p}%`:""}`,`<button class="main" data-go="l-${c.id}-w${N}">하나씩 보기</button>${go("w"+N,"퀴즈")}`)}).join("")}</ul><div class="row">${nx("g","문법")}</div>
+  if(c.kana&&k!=="t"){const W=c.items.length?`${c.items.length}자`:`단어 ${ruleW(c).length}개`,y=stepsOf(c),m=y[y.findIndex(x=>x[0]===k)+1];
+    b=k==="a"?`<h3>${c.rule?"규칙과 단어 카드":`글자 카드 ${W}`}</h3><p class="note">${c.rule?"설명을 읽고 소리의 길이를 비교하며 따라 읽으세요.":"획순을 보고 손가락으로 따라 쓰면서 소리를 익힙니다."}</p>`:k==="b"?`<h3>읽기 퀴즈</h3><p class="note">${c.rule?"단어를 보고 알맞은 소리를":"글자를 보고 소리를"} 고릅니다.${e?` 최고 정답률은 ${e.p}%입니다.`:""}</p>`:`<h3>듣기 퀴즈</h3><p class="note">소리를 듣고 ${c.rule?"맞는 표기를":"글자를"} 고릅니다.${e?` 최고 정답률은 ${e.p}%입니다.`:""}</p>`;
+    b+=`<div class="row">${k==="a"?ln("a","하나씩 보기",1):go(k,"시작하기",1)}${nx(m[0],m[1])}</div>`+(c.items.length?`<h3>눌러서 소리 듣기</h3><div class="kc">${c.items.map(kBtn).join("")}</div>`:`<ul class="list">${ruleW(c).map(x=>`<li>${jaBlock(x.ja)}<span>${esc(x.h)}, ${esc(x.ko)}</span>${sayBtn(x.ja)}</li>`).join("")}</ul>`)}
+  else if(k==="w")b=`<h3>단어 ${c.words.length}개</h3><p class="note">카드를 한 장씩 넘기며 소리 내어 읽고, 퀴즈로 확인하세요. 퀴즈를 마친 단어는 내일부터 복습에 나옵니다.</p>
+    <ul class="list xp">${[...Array(sets(c))].map((_,i)=>{const N=i+1,d=dk(c,"w"+N);return row(`${setOk(c,N)?"✓ ":""}${N}묶음`,`단어 ${wset(c,N).length}개${d?`, 최고 정답률 ${d.p}%`:""}`,`${ln("w"+N,"하나씩 보기",1)}${go("w"+N,"퀴즈")}`)}).join("")}</ul><div class="row">${nx("g","문법")}</div>
     ${all("단어 전체 목록",`<ul class="list">${c.words.map(w=>`<li>${jaBlock(w.ja)}<span>${esc(w.ko)}</span>${sayBtn(w.ja)}</li>`).join("")}</ul>`)}`;
-  else if(k==="g")b=`<h3>문법 ${c.gram.length}개</h3><p class="note">설명과 예문을 한 장씩 본 다음, 빈칸 채우기와 어순 맞추기 ${c.gram.length*5}문제를 풉니다.${e?` 최고 정답률은 ${e.p}%입니다.`:""}</p><div class="row"><button class="main" data-go="l-${c.id}-g">하나씩 보기</button>${go("g","문법 연습")}${nx("k","회화")}</div>
+  else if(k==="g")b=`<h3>문법 ${c.gram.length}개</h3><p class="note">설명과 예문을 한 장씩 본 다음, 빈칸 채우기와 어순 맞추기 ${c.gram.length*5}문제를 풉니다.${e?` 최고 정답률은 ${e.p}%입니다.`:""}</p><div class="row">${ln("g","하나씩 보기",1)}${go("g","문법 연습")}${nx("k","회화")}</div>
     ${c.gram.map((g,i)=>all(`${i+1}. ${ruby(g.p)} <small>${esc(g.ko)}</small>`,`<p>${esc(g.ex)}</p><ul class="list">${g.e.map(x=>`<li>${jaBlock(x.ja)}<span>${esc(x.ko)}</span>${sayBtn(x.ja)}</li>`).join("")}</ul>`)).join("")}`;
   else if(k==="k")b=`<h3>회화</h3><p class="note">배운 문장을 먼저 말해 보고, 상황 대화로 이어 갑니다.</p><ul class="list xp">${row(`${dk(c,"s")?"✓ ":""}문장 말하기 ${c.gram.length*3}개`,`한국어를 보고 문법 예문을 일본어로 말합니다.${dk(c,"s")?` ${dk(c,"s").c}번 연습했습니다.`:""}`,go("s","시작",1))}${c.les.map(talkRow).join("")}</ul><div class="row">${nx("t","확인 시험")}</div>
-    <h3>더 연습하기</h3><p class="note">선택 연습입니다. 할 때마다 다른 문장 10개가 나옵니다.</p><ul class="list xp">${row(`예문 ${exs(c).length}개 하나씩 보기`,"이 챕터의 모든 예문을 큰 글씨로 봅니다.",`<button data-go="l-${c.id}-e">하나씩 보기</button>`)}${row("예문 듣기 10문제",`소리만 듣고 뜻을 고릅니다.${dk(c,"e")?` ${dk(c,"e").c}번 연습했습니다.`:""}`,go("e","시작"))}${row("예문 말하기 10개",`한국어를 보고 단어 예문을 말합니다.${dk(c,"p")?` ${dk(c,"p").c}번 연습했습니다.`:""}`,go("p","시작"))}</ul>`;
-  else b=`<h3>확인 시험</h3><p class="note">단어 8문제, 빈칸 4문제, 어순 3문제가 무작위로 나옵니다. ${PASS}점을 넘으면 합격이고, 볼 때마다 문제가 바뀝니다.</p>${e?`<p class="res">최고 ${e.p}점, ${e.c}번 응시${e.p>=PASS?". 합격했습니다.":""}</p>`:""}<div class="row">${go("t",e?"다시 보기":"시험 보기",1)}${stepOk(c,"t")&&n?`<button data-go="c-${n.id}">다음 장: ${esc(n.ko)}</button>`:""}</div>`;
+    <h3>더 연습하기</h3><p class="note">선택 연습입니다. 할 때마다 다른 문장 10개가 나옵니다.</p><ul class="list xp">${row(`예문 ${exs(c).length}개 하나씩 보기`,"이 챕터의 모든 예문을 큰 글씨로 봅니다.",ln("e","하나씩 보기"))}${row("예문 듣기 10문제",`소리만 듣고 뜻을 고릅니다.${dk(c,"e")?` ${dk(c,"e").c}번 연습했습니다.`:""}`,go("e","시작"))}${row("예문 말하기 10개",`한국어를 보고 단어 예문을 말합니다.${dk(c,"p")?` ${dk(c,"p").c}번 연습했습니다.`:""}`,go("p","시작"))}</ul>`;
+  else b=`<h3>확인 시험</h3><p class="note">${c.kana?"읽기와 듣기 15문제가":"단어 8문제, 빈칸 4문제, 어순 3문제가"} 무작위로 나옵니다. ${PASS}점을 넘으면 합격이고, 볼 때마다 문제가 바뀝니다.</p>${e?`<p class="res">최고 ${e.p}점, ${e.c}번 응시${e.p>=PASS?". 합격했습니다.":""}</p>`:""}<div class="row">${go("t",e?"다시 보기":"시험 보기",1)}${stepOk(c,"t")&&n?`<button data-go="c-${n.id}">다음 장: ${esc(n.ko)}</button>`:""}</div>`;
   return `<section class="dh"><div class="w"><div class="r"><h2>${c.no}장 ${esc(c.ko)}</h2><button data-go="today">목록으로</button></div><p>${L[0]} · ${esc(c.goal)}</p></div></section>
-  <div class="w talk cp"><div class="seg" role="group" aria-label="학습 순서">${STEPS.map(([x,m],i)=>`<button data-tab="${x}" data-ch="${c.id}" aria-pressed="${k===x}">${stepOk(c,x)?"✓":i+1+"."} ${m}</button>`).join("")}</div>${b}</div>`};
+  <div class="w talk cp">${steps(c,k)}${b}</div>`};
+
+/* ---------- 글자 카드: 획순과 따라 쓰기 ---------- */
+const kBtn=x=>`<button data-say="${esc(x.c)}" aria-label="${esc(x.c)} ${esc(x.h)} 듣기"><b lang="ja">${x.c}</b><small>${x.h}</small></button>`;
+const kChart=f=>{const I=KCH.filter(c=>c.st===101+f).at(-1).items,g=(a,b)=>I.slice(a,b).map(kBtn).join(""),e="<span></span>";
+  return `<p class="note">누르면 소리가 납니다.</p><div class="kc five">${g(0,35)}${g(35,36)}${e}${g(36,37)}${e}${g(37,38)}${g(38,43)}${g(43,44)}${e.repeat(3)}${g(44,45)}${g(45,46)}</div><h3>탁음과 반탁음</h3><div class="kc five">${g(46,71)}</div><h3>작은 ゃ·ゅ·ょ</h3><div class="kc three">${g(71,104)}</div>`};
+const kCard=x=>{const v=KV[x.c]?.split("|"),big=v?`<svg class="pad" id="pad" viewBox="0 0 109 109" role="img" aria-label="${x.c} 획순, ${v.length}획"><path class="gd" d="M54.5 4V105M4 54.5H105"/>${v.map(p=>`<path class="bg" d="${p}"/>`).join("")}<g id="so">${v.map((p,i)=>`<path class="so" pathLength="1" style="--i:${i}" d="${p}"/>`).join("")}</g>${v.map((p,i)=>{const m=/^[Mm]\s*([\d.]+)[ ,]([\d.]+)/.exec(p);return `<text x="${Math.max(2,m[1]-7)}" y="${Math.max(8,m[2]-2)}">${i+1}</text>`}).join("")}<g id="ink"></g></svg><div class="pb"><button data-a="kre">획순 다시</button><button data-a="kcl">지우기</button></div>`:`<div class="lw" lang="ja" style="--n:2">${x.c}</div>`;
+  return `${big}<p class="lk">${esc(x.h)} <small>${x.r}</small></p>${KTIP[x.c]?`<p class="lx">${KTIP[x.c]}</p>`:""}${x.w?`<button class="kw" data-say="${esc(x.w)}"><span lang="ja">${esc(x.w)}</span> ${esc(x.k)}</button>`:""}`};
+let ink=null;const padAt=e=>{const b=$("#pad").getBoundingClientRect();return `${((e.clientX-b.left)/b.width*109).toFixed(1)} ${((e.clientY-b.top)/b.height*109).toFixed(1)}`};
+app.addEventListener("pointerdown",e=>{const p=e.target.closest?.("#pad");if(!p)return;e.preventDefault();try{p.setPointerCapture(e.pointerId)}catch{}ink=document.createElementNS("http://www.w3.org/2000/svg","path");ink.setAttribute("d",`M${padAt(e)}l.1 0`);$("#ink").append(ink)});
+app.addEventListener("pointermove",e=>{if(ink&&$("#pad"))ink.setAttribute("d",ink.getAttribute("d")+"L"+padAt(e))});
+for(const t of ["pointerup","pointercancel"])app.addEventListener(t,()=>ink=null);
+
+/* ---------- 진도 길: 모든 챕터를 구불구불한 길 하나로 ---------- */
+const RW=360,RH=92,rdRows=()=>[...KLV.map((_,k)=>k+101),...LEVELS.map((_,k)=>k+1)].flatMap(s=>{const a=ALLC.filter(c=>c.st===s),o=[],m=a.length>6?6:4;for(let i=0;i<a.length;i+=m)o.push({s,a:a.slice(i,i+m),first:!i});return o});
+const viewRoad=()=>{const now=curC(),sel=chap(S.rd)||now,R=rdRows(),P=[];
+  R.forEach((r,y)=>{const n=r.a.length,l=50,w=RW-2*l;r.a.forEach((c,i)=>{const u=n>1?i/(n-1):.5,x=y%2?RW-l-w*u:l+w*u;P.push({c,x,y:y*RH+58+(i%2?9:-5),row:y})})});
+  // 이웃한 두 역을 잇는 길. 줄이 바뀌는 곳은 바깥으로 크게 돈다
+  const seg=P.slice(1).map((b,i)=>{const a=P[i];if(a.row===b.row){const h=(b.x-a.x)/2;return `M${a.x} ${a.y}C${a.x+h} ${a.y} ${b.x-h} ${b.y} ${b.x} ${b.y}`}const o=a.row%2?-48:48;return `M${a.x} ${a.y}C${a.x+o} ${a.y} ${b.x+o} ${b.y} ${b.x} ${b.y}`});
+  const H=R.length*RH+30,pct=(v,m)=>(100*v/m).toFixed(3)+"%",dn=ALLC.filter(chapOk).length,s=nDone(sel),q=stepsOf(sel);
+  return `<section class="dh"><div class="w"><h2>전체 진도</h2><p>${ALLC.length}장 가운데 <b>${dn}장</b> 완료 · 지금 <b>${cn(now)} ${esc(now.ko)}</b></p></div></section>
+  <div class="road" style="aspect-ratio:${RW}/${H}"><svg viewBox="0 0 ${RW} ${H}" aria-hidden="true">${seg.map(d=>`<path class="r0" d="${d}"/>`).join("")}${seg.map((d,i)=>chapOk(P[i].c)?`<path class="r1" d="${d}"/>`:"").join("")}${seg.map(d=>`<path class="r2" d="${d}"/>`).join("")}</svg>
+  ${R.map((r,y)=>r.first?`<p class="rl" style="top:${pct(y*RH+2,H)}">${r.s===101||r.s===1||r.s===PRST?`<b>${TRK[trk(r.s)]}</b> `:""}${lvl(r.s)[0]} <small>${(a=>a.filter(chapOk).length+"/"+a.length)(ALLC.filter(c=>c.st===r.s))}</small></p>`:"").join("")}
+  ${P.map(({c,x,y})=>{const n=nDone(c),m=stepsOf(c).length;return `<button data-rd="${c.id}" class="${n===m?"ok":""} ${c===now?"now":""}" aria-pressed="${c===sel}" aria-label="${cn(c)} ${esc(c.ko)}, ${n}/${m}" style="left:${pct(x,RW)};top:${pct(y,H)};--p:${100*n/m}%"><span>${n===m?"✓":c.no}</span></button>`}).join("")}</div>
+  <div class="rb"><div><b>${cn(sel)} ${esc(sel.ko)}</b><span>${lvl(sel.st)[0]} · ${s===q.length?"완료":`${s}/${q.length} 완료`}${sel===now?" · 지금 여기":""}</span></div><button class="main" data-go="c-${sel.id}">열기</button></div>`};
 
 /* ---------- 하나씩 보기: 한 화면에 단어나 문장 하나만 크게 ---------- */
 const exs=c=>{const o=[],h={};for(const x of [...c.words.map(w=>({ja:w.ex,ko:w.exko})),...c.gram.flatMap(g=>g.e)])if(x.ja&&!h[x.ja]){h[x.ja]=1;o.push({ja:x.ja,ko:x.ko})}return o};
-const cardsOf=({c,k})=>{const C=chap(c);return k==="g"?C.gram.flatMap((g,i)=>[{t:"g",g,h:`문법 ${i+1}`},...g.e.map((x,j)=>({t:"x",...x,h:`예문 ${j+1}`,sub:g.p}))])
+const ruleW=c=>c.rule.flatMap(g=>g[3].map(([ja,h,ko,x])=>({ja,h,ko,x})));
+const cardsOf=({c,k})=>{const C=chap(c);if(k==="a")return C.rule?C.rule.flatMap(g=>[{t:"g",g:{p:g[0],ko:g[1],ex:g[2]},h:"규칙"},...g[3].map(([ja,h,ko])=>({t:"x",ja,ko:`${h}, ${ko}`,h:"예",sub:g[0]}))]):C.items.map(x=>({t:"k",ja:x.c,ko:x.h,x,h:"글자"}));
+  return k==="g"?C.gram.flatMap((g,i)=>[{t:"g",g,h:`문법 ${i+1}`},...g.e.map((x,j)=>({t:"x",...x,h:`예문 ${j+1}`,sub:g.p}))])
   :k==="e"?exs(C).map(x=>({t:"x",...x,h:"예문"})):wset(C,+k[1]).flatMap(w=>[{t:"w",...w,h:"단어"},...w.ex?[{t:"x",ja:w.ex,ko:w.exko,h:"예문",sub:w.ja}]:[]])};
 const lNow=()=>S.L&&cardsOf(S.L)[S.L.i];
 let lt;const lPlay=async()=>{clearTimeout(lt);const x=lNow(),at=S.L;if(S.view!=="learn"||!x)return;const i=at.i;
   if(!S.auto){if(x.ja&&st.opt.auto)speak(x.ja,true);return}
   const w=x.ja?await speak(x.ja):"";if(!S.auto||S.view!=="learn"||S.L!==at||at.i!==i||w==="stop")return;
   if(w){S.auto=false;draw();return}
-  lt=setTimeout(()=>{if(S.auto&&S.view==="learn"&&S.L===at&&at.i===i)lMove(1)},x.t==="g"?4000+60*(x.g.ko+x.g.ex).length:x.t==="w"?2000:2500)};
+  lt=setTimeout(()=>{if(S.auto&&S.view==="learn"&&S.L===at&&at.i===i)lMove(1)},x.t==="g"?4000+60*(x.g.ko+x.g.ex).length:x.t==="w"?2000:x.t==="k"?4000:2500)};
 const lMove=n=>{const L=S.L,m=cardsOf(L).length,i=Math.max(0,Math.min(m,L.i+n));if(i===L.i)return;clearTimeout(lt);hush();if(n>0){today().n++;save()}L.i=i;L.see=false;draw();scrollTo(0,0);lPlay()};
-const viewLearn=()=>{const L=S.L,c=chap(L.c),a=cardsOf(L),x=a[L.i],q=L.k==="e"?"e":L.k;
-  const top=`<div class="lt"><b>${c.no}장 ${nm(L.k)}</b><span>${x?`${L.i+1} / ${a.length}`:"끝"}</span><button data-a="lauto" aria-pressed="${S.auto}">자동</button><button data-tab="${S.tab}" data-ch="${c.id}">닫기</button></div><div class="lb"><i style="width:${100*Math.min(L.i+1,a.length)/a.length}%"></i></div>`;
-  if(!x)return `<div class="learn">${top}<div class="lc"><p class="lk">${a.length}장을 모두 봤습니다.</p><p class="lx">이제 ${L.k==="e"?"듣고 뜻을 맞혀":"퀴즈로 확인해"} 보세요.</p></div><div class="lf"><button data-a="lfirst">처음부터</button><button class="main" data-go="q-${c.id}-${q}">${L.k==="g"?"문법 연습":L.k==="e"?"예문 듣기":"퀴즈 풀기"}</button></div></div>`;
+const viewLearn=()=>{const L=S.L,c=chap(L.c),a=cardsOf(L),x=a[L.i],q=L.k==="a"?"b":L.k;
+  const top=`<div class="lt"><b>${cn(c)}${c.kana?"":" "+nm(L.k)}</b><span>${x?`${L.i+1} / ${a.length}`:"끝"}</span><button data-a="lauto" aria-pressed="${S.auto}">자동</button><button data-tab="${S.tab}" data-ch="${c.id}">닫기</button></div><div class="lb"><i style="width:${100*Math.min(L.i+1,a.length)/a.length}%"></i></div>`;
+  if(!x)return `<div class="learn">${top}<div class="lc"><p class="lk">${a.length}장을 모두 봤습니다.</p><p class="lx">이제 ${L.k==="e"?"듣고 뜻을 맞혀":"퀴즈로 확인해"} 보세요.</p></div><div class="lf"><button data-a="lfirst">처음부터</button><button class="main" data-go="q-${c.id}-${q}">${L.k==="g"?"문법 연습":L.k==="e"?"예문 듣기":L.k==="a"?"읽기 퀴즈":"퀴즈 풀기"}</button></div></div>`;
   const ko=st.opt.ko||L.see,mean=ko?`<p class="lk">${esc(x.ko)}</p>`:`<button data-a="lsee">뜻 보기</button>`,len=x.ja?plain(x.ja).length:0;
   let b;
   if(x.t==="g")b=`<div class="lg">${ruby(x.g.p)}</div><p class="lk">${esc(x.g.ko)}</p><p class="lx">${esc(x.g.ex)}</p>`;
+  else if(x.t==="k")b=kCard(x.x);
   else if(x.t==="w")b=`<div class="lw" lang="ja" style="--n:${Math.max(2,len)}">${esc(plain(x.ja))}</div>${st.opt.furi&&x.ja.includes("[")?`<div class="lr" lang="ja">${esc(x.ja.replace(RB,"$2").replace(/~/g,""))}</div>`:""}${st.opt.pron?`<div class="lp">${esc(hangul(x.ja))}</div>`:""}${mean}`;
   else b=`${x.sub?`<div class="ls" lang="ja">${esc(plain(x.sub))}</div>`:""}<div class="le ${len>24?"long":len>14?"mid":""}">${ruby(x.ja)}</div>${st.opt.pron?`<div class="lp">${esc(hangul(x.ja))}</div>`:""}${mean}`;
   return `<div class="learn">${top}<div class="lc" id="lc">${b}</div><div class="lf"><button data-a="lprev" ${L.i?"":"disabled"}>이전</button>${x.ja?`<button data-say="${esc(x.ja)}">듣기</button>`:""}<button class="main" id="ln" data-a="lnext">다음</button></div></div>`};
 
 /* ---------- 알람: 안드로이드 앱에서만. 실제 울림은 앱(Alarm.java)이 맡고 여기서는 설정만 바꾼다 ---------- */
-const VER="1.2", BUILD=3; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
+const VER="1.3", BUILD=4; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
 const alm=(c,a="")=>{try{return JSON.parse(window.KaiwaApp.alarm(c,a))}catch{return null}};
 const DAYS=["일","월","화","수","목","금","토"],AGAIN=[0,5,10,15,30],SND=[["alarm","알람음"],["chime","짧은 알림음"],["vib","진동만"]];
 const hm=c=>`${c.h<12?"오전":"오후"} ${c.h%12||12}:${String(c.m).padStart(2,"0")}`;
 const dayTxt=d=>d===127?"매일":d===62?"평일":d===65?"주말":DAYS.filter((_,i)=>d>>i&1).join("·");
 const nextTxt=t=>{if(!t)return "";const d=new Date(t),n=new Date(),k=Math.round((new Date(d).setHours(0,0,0,0)-new Date(n).setHours(0,0,0,0))/864e5);return `다음 알람: ${k===0?"오늘":k===1?"내일":`${d.getMonth()+1}월 ${d.getDate()}일`}(${DAYS[d.getDay()]}) ${hm({h:d.getHours(),m:d.getMinutes()})}`};
+// 설정은 저장하기를 눌러야 확정된다. b: 저장된 보기·음성 설정, a: 고치고 있는 알람, m: 상태 글
+const OK=["furi","ko","pron","auto","rate","fs"],optJ=()=>JSON.stringify(Object.fromEntries(OK.map(k=>[k,st.opt[k]])));
+const setIn=()=>S.set||=({b:optJ(),a:APP?alm("get")?.cfg||null:null,m:""});
+const almOff=()=>!!S.set?.a&&JSON.stringify(S.set.a)!==JSON.stringify(alm("get")?.cfg);
+const dirty=()=>!!S.set&&(S.set.b!==optJ()||almOff());
+const setUndo=()=>{Object.assign(st.opt,JSON.parse(S.set.b));S.set=null;save()};
+const setLeave=()=>{if(!S.set)return;if(dirty()){setUndo();toast("저장하지 않은 설정은 원래대로 되돌렸습니다.")}S.set=null};
+const setSave=()=>{const al=almOff(),a=S.set.a;if(al)alm("set",JSON.stringify(a));S.set=null;save();setIn().m="저장했습니다";const n=alm("get");toast(al?a.on?`저장했습니다. ${nextTxt(n?.next)}`:"저장했습니다. 알람은 꺼져 있습니다.":"저장했습니다.");if(al&&a.on&&!n?.notif)alm("notif");draw()};
+const setBar=()=>bar(dirty()?`<b class="no">저장<br>안 됨</b><button data-a="sundo">취소</button><button class="main" data-a="ssave">저장하기</button>`:`<b>✓ ${S.set.m||"저장됨"}</b><button class="main" disabled>저장하기</button>`);
 const almView=()=>{if(!APP)return `<h3>아침 알람</h3><p class="note">알람은 안드로이드 앱의 설정에서 켭니다. 웹페이지는 닫혀 있을 때 알람을 울릴 수 없습니다.</p>`;
-  const a=alm("get");if(!a)return "";const c=a.cfg,b=(k,v,n,on)=>`<button data-al="${k}" data-v="${v}" aria-pressed="${on}">${n}</button>`;
-  return `<h3 id="almh">아침 알람</h3><div class="alm"><div class="row">${b("on",1,"켜기",c.on)}${b("on",0,"끄기",!c.on)}</div>${c.on?`<p class="cue" role="status">${nextTxt(a.next)}</p>`:`<p class="note">켜면 정한 시각에 울리고, 누르면 오늘 배울 단어가 바로 열립니다.</p>`}
+  const a=alm("get");if(!a)return "";const c=S.set.a,sv=a.cfg,b=(k,v,n,on)=>`<button data-al="${k}" data-v="${v}" aria-pressed="${on}">${n}</button>`;
+  return `<h3 id="almh">아침 알람</h3><div class="alm"><div class="row">${b("on",1,"켜기",c.on)}${b("on",0,"끄기",!c.on)}</div><p class="svd" role="status">${sv.on?`<b>저장된 알람: ${dayTxt(sv.days)} ${hm(sv)}</b><br>${nextTxt(a.next)}`:"<b>저장된 알람: 꺼짐</b>"}</p>
   <label for="at"><b>시각</b></label><input type="time" id="at" value="${String(c.h).padStart(2,"0")}:${String(c.m).padStart(2,"0")}">
   <b>요일</b><div class="row">${b("days",127,"매일",c.days===127)}${b("days",62,"평일",c.days===62)}${b("days",65,"주말",c.days===65)}</div><div class="days">${[1,2,3,4,5,6,0].map(i=>b("day",i,DAYS[i],!!(c.days>>i&1))).join("")}</div>
   <b>학습을 시작하지 않으면 다시 알림 (3번까지)</b><div class="row">${AGAIN.map(v=>b("again",v,v?v+"분마다":"안 함",c.again===v)).join("")}</div>
@@ -3760,35 +3979,34 @@ const almView=()=>{if(!APP)return `<h3>아침 알람</h3><p class="note">알람�
   <b>알람 화면에서 15초 동안 누르지 않으면</b><div class="row">${b("self",0,"기다리기",!c.self)}${b("self",1,"학습 자동 시작",c.self)}</div>
   ${c.on&&!a.notif?`<div class="fix"><b>알림이 꺼져 있어 알람이 보이지 않습니다.</b><div class="row"><button class="main" data-al="cmd" data-v="notif">알림 허용하기</button></div></div>`:""}${c.on&&!a.exact?`<div class="fix"><b>정확한 시각에 울리지 않을 수 있습니다.</b><div class="row"><button class="main" data-al="cmd" data-v="exact">알람 권한 허용하기</button></div></div>`:""}${c.on&&!a.full?`<div class="fix"><b>잠금 화면에서 알람 화면이 바로 뜨지 않습니다.</b><p>알림은 옵니다. 화면까지 켜지게 하려면 허용하세요.</p><div class="row"><button class="main" data-al="cmd" data-v="full">전체 화면 알림 허용하기</button></div></div>`:""}
   <div class="row"><button data-al="cmd" data-v="test">10초 뒤에 시험으로 울리기</button></div></div>`};
-const almSet=o=>{const a=alm("get");if(!a)return;alm("set",JSON.stringify({...a.cfg,...o}))};
+const almSet=o=>{Object.assign(setIn().a,o);S.set.m=""};
 const almDo=(k,v)=>{const a=alm("get");if(!a)return;const y=scrollY;
-  if(k==="day"){const d=a.cfg.days^(1<<+v);if(!d){toast("요일을 하나 이상 골라 주세요. 쉬려면 알람을 끄세요.");return}almSet({days:d})}
-  else if(k==="cmd"){alm(v);if(v==="test")toast("10초 뒤에 울립니다. 화면을 끄고 기다려 보세요.")}
+  if(k==="day"){const d=setIn().a.days^(1<<+v);if(!d){toast("요일을 하나 이상 골라 주세요. 쉬려면 알람을 끄세요.");return}almSet({days:d})}
+  else if(k==="cmd"){if(v==="test"&&almOff()){toast("먼저 저장하기를 누른 다음 시험해 주세요.");return}alm(v);if(v==="test")toast("10초 뒤에 울립니다. 화면을 끄고 기다려 보세요.")}
   else if(k==="wake"){clearTimeout(lt);if(v==="start")location.hash="start";else{alm(v);toast(v==="off"?"오늘 알람을 껐습니다.":"잠시 뒤에 다시 울립니다.");location.hash="today"}return}
   else if(k==="sound")almSet({sound:v});else almSet({[k]:["on","auto","self"].includes(k)?!!+v:+v});
-  if(k==="on"&&+v&&!a.notif)alm("notif");
   draw();scrollTo(0,y);app.querySelector(`[data-al="${k}"][data-v="${v}"]`)?.focus({preventScroll:true})};
 // 알람이 울릴 때 잠금 화면 위에 뜨는 화면
 const viewWake=()=>{const a=alm("get"),c=curC(),n=new Date();return `<section class="wake"><p class="ck">${hm({h:n.getHours(),m:n.getMinutes()}).split(" ")[1]}</p><h2>일본어 공부할 시간입니다</h2><p>${c.no}장 ${esc(c.ko)}</p><button class="main" data-al="wake" data-v="start">학습 시작</button><button data-al="wake" data-v="snooze">${a?.cfg.again||10}분 뒤에 다시</button><button data-al="wake" data-v="off">오늘은 끄기</button></section>`};
 // 알람에서 열었을 때: 다음에 배울 카드로 바로 간다
-const wakeStart=()=>{const a=APP&&alm("start"),c=curC(),t=todo(c)[0];S.auto=!!a?.cfg.auto;location.replace("#"+(S.auto&&t[0]!=="l"?`l-${c.id}-e`:t))};
+const wakeStart=()=>{const a=APP&&alm("start"),c=curC(),t=todo(c)[0];S.auto=!!a?.cfg.auto;location.replace("#"+(S.auto&&t[0]!=="l"&&!c.all?`l-${c.id}-${c.kana?"a":"e"}`:t))};
 if(APP){window.__go=v=>{if(location.hash==="#"+v)route();else location.hash=v};window.__alarm=()=>{if(S.view==="more"){const y=scrollY;draw();scrollTo(0,y)}}}
 
 /* ---------- 앱의 자동 업데이트: 내려받기는 앱(Updater.java)이 하고 여기서는 알맞은 때에 새 내용으로 바꾼다 ---------- */
 const upd=c=>{try{return JSON.parse(window.KaiwaApp.update(c))}catch{return null}};let updNew=false;
 const updView=()=>{const u=APP&&upd("status");if(!u?.on)return "";const d=new Date(u.last);
   return `<p class="note">인터넷에 연결된 상태로 앱을 열면 새 내용을 저절로 받습니다. 기록과 알람 설정은 그대로 남습니다.${u.last?` 마지막 확인: ${d.getMonth()+1}월 ${d.getDate()}일 ${hm({h:d.getHours(),m:d.getMinutes()})}`:""}</p>${u.apk?`<div class="fix"><b>새 앱(${esc(u.apkVer)})이 있습니다.</b><p>알람 같은 앱 기능이 바뀌었습니다. 받은 파일을 지금 앱 위에 그대로 설치하세요.</p><div class="row"><button class="main" data-up="apk">설치 파일 받기</button></div></div>`:""}<div class="row"><button data-up="check">지금 확인하기</button></div>`};
-if(APP)window.__upd=(r,asked)=>{if(r==="new"){updNew=true;if(S.view==="today"||S.view==="more"&&asked){location.reload();return}}
+if(APP)window.__upd=(r,asked)=>{if(r==="new"){updNew=true;if(S.view==="today"||S.view==="more"&&asked&&!dirty()){location.reload();return}}
   if(asked)toast({new:"새 내용을 받았습니다.",same:"최신 내용입니다.",app:"새 앱을 먼저 설치해야 합니다.",fail:"확인하지 못했습니다. 인터넷 연결을 확인하고 잠시 뒤에 다시 눌러 주세요."}[r]||"");if(S.view==="more"){const y=scrollY;draw();scrollTo(0,y)}};
 
 /* ---------- 설정 ---------- */
-const viewMore=()=>`<section class="sec"><div class="w talk"><h2>설정</h2>
+const viewMore=()=>{setIn();return `<section class="sec"><div class="w talk"><h2>설정</h2>
   ${almView()}
   <h3>글자 크기</h3><div class="row fsz">${[[1,"보통"],[1.2,"크게"],[1.4,"아주 크게"]].map(([v,n])=>`<button data-fs="${v}" aria-pressed="${st.opt.fs===v}">${n}</button>`).join("")}</div>
   <h3>보기와 음성</h3>${optRows()}
   <h3>기록 옮기기</h3><p class="note">${APP?"이 앱의 학습 기록은 이 기기에만 저장됩니다. 앱을 지우거나 기기를 바꾸기 전에 기록을 복사해 두세요.":"설치한 앱과 이 페이지는 기록이 따로 저장됩니다. 한쪽에서 복사해 다른 쪽에 붙여 넣으면 합쳐집니다."}</p>
   <div class="row"><button data-a="exp">내 기록 복사</button></div><textarea id="imp" rows="3" aria-label="옮길 기록" placeholder="다른 기기에서 복사한 기록을 붙여 넣으세요"></textarea><div class="row"><button data-a="imp">기록 합치기</button></div>
-  <h3>버전 ${VER}</h3><p class="note">${APP?"":"안드로이드 앱은 1.2부터 새 내용을 저절로 받습니다. 앱의 버전이 이 숫자보다 작으면 인터넷에 연결된 상태로 앱을 열어 주세요."}</p>${updView()}</div></section>`;
+  <h3>버전 ${VER}</h3><p class="note">${APP?"":"안드로이드 앱은 1.2부터 새 내용을 저절로 받습니다. 앱의 버전이 이 숫자보다 작으면 인터넷에 연결된 상태로 앱을 열어 주세요."}</p>${updView()}<p class="note">글자 획순 자료: KanjiVG (Ulrich Apel, CC BY-SA 3.0, kanjivg.tagaini.net)</p>${setBar()}</div></section>`};
 
 /* ---------- 퀴즈: 뜻 고르기, 일본어 고르기, 듣기, 빈칸, 어순, 말하기 ---------- */
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -3801,33 +4019,45 @@ const ordQ=x=>{const n=x.ch.map((_,i)=>i);let m=mix(n);while(m.every((v,i)=>v===
 // 단어 예문의 빈칸 채우기. 예문에 그 단어가 그대로 나올 때만 낸다
 const gapQ=(c,w)=>{if(!w.ex||w.ex.split(w.ja).length!==2||!w.ja.includes("["))return wordQ(c,w,"kj");const q=wordQ(c,w,"kj");return {...q,t:"c",s:w.ex.replace(w.ja,"＿"),ko:w.exko,ja:w.ex}};
 const senQ=(c,x)=>{const o=mix(exs(c).filter(y=>y.ko!==x.ko)).slice(0,2).map(y=>y.ko);return {t:"li",ja:x.ja,ko:x.ko,o:mix([x.ko,...o]),a:x.ko}};
+// 글자 문제. 소리가 같은 글자(お/を, じ/ぢ, ず/づ)는 한 문제에 함께 내지 않고, 듣기로 묻지 않는다
+const kLab=x=>`${x.h} (${x.r})`,kDup=x=>/[をぢづヲヂヅ]/.test(x.c);
+const kanaQ=(c,x,t)=>{const all=KCH.filter(y=>y.st===c.st&&!y.all).flatMap(y=>y.items),sm=KSIM.filter(g=>g.includes(x.c)).join(""),o=[x];
+  for(const y of [...mix(all.filter(y=>sm.includes(y.c))).slice(0,2),...mix(c.items),...mix(all)]){if(o.length>3)break;if(o.every(z=>z.h!==y.h&&z.r!==y.r))o.push(y)}
+  const f=t==="jk"?kLab:y=>y.c;return {t,kn:1,ja:x.c,ko:kLab(x),o:mix(o.map(f)),a:f(x)}};
+const ruleQ=(c,x,t)=>{if(t==="lk")return {t,ja:x.ja,ko:`${x.h}, ${x.ko}`,o:mix([x.ja,x.x]),a:x.ja};const o=mix(ruleW(c).filter(y=>y.h!==x.h)).slice(0,2).map(y=>y.h);return {t:"jk",kn:1,ja:x.ja,ko:x.h,o:mix([x.h,...o]),a:x.h}};
+const kwQ=(c,x)=>{const p=c.items.filter(y=>y.w&&!/[ぁぃぅぇぉっをッ]/.test(y.w)&&y.w!==x.w),h=y=>hangul(y.w).trim(),o=[...new Set(mix(p).map(h))].filter(v=>v!==h(x)).slice(0,3);return {t:"jk",kn:1,ja:x.w,ko:h(x),o:mix([h(x),...o]),a:h(x)}};
+const kQuiz=(c,k)=>{const n=dk(c,k)?.c||0;if(c.rule){const W=mix(ruleW(c));return k==="t"?[...W.map(x=>ruleQ(c,x,"jk")),...mix(W).map(x=>ruleQ(c,x,"lk"))].slice(0,15).sort(()=>Math.random()-.5):W.map(x=>ruleQ(c,x,k==="b"?"jk":"lk"))}
+  const I=mix(c.items),L=mix(c.items.filter(x=>!kDup(x)));if(k==="b")return I.slice(0,c.all?20:18).map((x,i)=>kanaQ(c,x,(i+n)%3===2&&!kDup(x)?"kj":"jk"));if(k==="c")return L.slice(0,c.all?20:18).map(x=>kanaQ(c,x,"lk"));
+  const w=mix(c.items.filter(x=>x.w&&!/[ぁぃぅぇぉっをッ]/.test(x.w))).slice(0,4).map(x=>kwQ(c,x)),r=mix(L).slice(0,5).map(x=>kanaQ(c,x,"lk")),g=[];while(g.length+w.length+r.length<15)for(const x of mix(c.items)){if(g.length+w.length+r.length>14)break;g.push(kanaQ(c,x,g.length%2&&!kDup(x)?"kj":"jk"))}return mix([...w,...r,...g])};
 const quiz=(c,k)=>{const T=["jk","kj","li","gap"],n=dk(c,k)?.c||0;let q;const wq=(w,i)=>{const t=T[(i+n)%4];return t==="gap"?gapQ(c,w):wordQ(c,w,t)};
-  if(k[0]==="w")q=mix(wset(c,+k[1]).flatMap((w,i)=>[wq(w,i),wq(w,i+2)]));
+  if(c.kana)q=kQuiz(c,k);
+  else if(k[0]==="w")q=mix(wset(c,+k[1]).flatMap((w,i)=>[wq(w,i),wq(w,i+2)]));
   else if(k==="g")q=c.gram.flatMap(g=>[...g.q.map(fillQ),...g.e.map(ordQ)]);
   else if(k==="s")q=c.gram.flatMap(g=>g.e.map(e=>({t:"s",ja:e.ja,ko:e.ko})));
   else if(k==="p")q=mix(c.words.filter(w=>w.ex)).slice(0,10).map(w=>({t:"s",ja:w.ex,ko:w.exko}));
   else if(k==="e")q=mix(exs(c)).slice(0,10).map(x=>senQ(c,x));
   else q=[...mix(c.words).slice(0,8).map(wq),...mix(c.gram.flatMap(g=>g.q)).slice(0,4).map(fillQ),...mix(c.gram.flatMap(g=>g.e)).slice(0,3).map(ordQ)];
   return {c:c.id,k,q,i:0,n:q.length,ok:0,miss:[],sel:null,r:null,put:[],see:false}};
-const kPlay=()=>{const q=kq();if(S.view==="quiz"&&q?.t==="li"&&!S.K.r)speak(q.ja,true).then(w=>{if(w&&w!=="stop"&&S.view==="quiz"&&kq()===q){S.K.see=true;draw()}})};
+const kPlay=()=>{const q=kq();if(S.view==="quiz"&&(q?.t==="li"||q?.t==="lk")&&!S.K.r)speak(q.ja,true).then(w=>{if(w&&w!=="stop"&&S.view==="quiz"&&kq()===q){S.K.see=true;draw()}})};
 const kAns=(ok,sel)=>{const K=S.K,q=kq();if(K.r)return;K.sel=sel;K.r={ok};today().n++;
   if(ok){if(!q.re)K.ok++}else{if(!q.re)K.miss.push({ja:q.ja,ko:q.ko});if(K.k!=="t")K.q.push({...q,o:mix(q.o),re:true})}
-  save();draw();$("#nx")?.focus({preventScroll:true});if(st.opt.auto&&q.t!=="li")speak(q.ja,true)};
+  save();draw();$("#nx")?.focus({preventScroll:true});if(st.opt.auto&&q.t!=="li"&&q.t!=="lk")speak(q.ja,true)};
 const kNext=()=>{const K=S.K;hush();stopMic(true);clearTimeout(kt);if(kq().t==="s")today().n++;K.i++;Object.assign(K,{sel:null,r:null,put:[],see:false});S.res=null;S.draft="";S.show=false;
-  if(K.i>=K.q.length){const c=chap(K.c),d=`c:${K.c}:${K.k}`,p=/[sp]/.test(K.k)?100:Math.round(100*K.ok/K.n),o=st.done[d];st.done[d]={t:Date.now(),c:(o?.c||0)+1,p:Math.max(p,o?.p||0)};K.p=p;
+  if(K.i>=K.q.length){const c=chap(K.c),d=`c:${K.c}:${K.k}`,p=/[sp]/.test(K.k)&&!c.kana?100:Math.round(100*K.ok/K.n),o=st.done[d];st.done[d]={t:Date.now(),c:(o?.c||0)+1,p:Math.max(p,o?.p||0)};K.p=p;
     if(K.k[0]==="w")wset(c,+K.k[1]).forEach(w=>{const id="w:"+plain(w.ja);if(!st.cards[id])st.cards[id]={b:0,d:dayKey(1),t:Date.now()}});
-    if(chapOk(c))st.opt.stg=(CHAPS.find(x=>x.no>c.no&&!chapOk(x))||CHAPS.find(x=>!chapOk(x))||c).st}
+    if(chapOk(c)){const i=ALLC.indexOf(c);st.opt.stg=(ALLC.find((x,j)=>j>i&&!chapOk(x))||ALLC.find(x=>!chapOk(x))||c).st}}
   save();draw();scrollTo(0,0);kPlay()};
 const viewQuiz=()=>{const K=S.K,c=chap(K.c),q=kq(),end=!q,tab=/[spe]/.test(K.k)?"k":K.k[0];
-  const head=`<section class="dh"><div class="w"><div class="r"><h2>${nm(K.k)}${end?" 결과":""}</h2><button data-tab="${tab}" data-ch="${c.id}">${end?"챕터로":"그만하기"}</button></div><p>${c.no}장 ${esc(c.ko)}${end?"":` · ${K.i+1} / ${K.q.length}`}</p><div class="tb"><i style="width:${100*Math.min(K.i,K.q.length)/K.q.length}%"></i></div></div></section>`;
-  if(end){const pass=K.k!=="t"||K.p>=PASS,nx={w:["g","문법"],g:["k","회화"],s:["k","상황 대화"],p:["k","회화"],e:["k","회화"],t:[]}[K.k[0]],nc=CHAPS[c.no],ns=K.k[0]==="w"&&setNow(c);
-    return `${head}<div class="w talk xb"><p class="cue">${/[sp]/.test(K.k)?`문장 ${K.n}개를 모두 말했습니다.`:K.k==="t"?`${K.p}점. ${pass?"합격했습니다.":`${PASS}점부터 합격입니다. 틀린 부분을 보고 다시 도전하세요.`}`:`${K.n}문제 중 ${K.ok}문제를 한 번에 맞혔습니다.`}</p>${K.k==="t"&&pass&&!chapOk(c)?`<p class="note">아직 남은 순서: ${STEPS.filter(([x])=>!stepOk(c,x)).map(x=>x[1]).join(", ")}</p>`:""}
+  const head=`<section class="dh"><div class="w"><div class="r"><h2>${nm(K.k)}${end?" 결과":""}</h2><button data-tab="${tab}" data-ch="${c.id}">${end?"챕터로":"그만하기"}</button></div><p>${cn(c)} ${esc(c.ko)}${end?"":` · ${K.i+1} / ${K.q.length}`}</p><div class="tb"><i style="width:${100*Math.min(K.i,K.q.length)/K.q.length}%"></i></div></div></section>`;
+  if(end){const pass=K.k!=="t"||K.p>=PASS,nx={w:["g","문법"],g:["k","회화"],s:["k","상황 대화"],p:["k","회화"],e:["k","회화"],b:["c","듣기"],c:["t","확인 시험"],t:[]}[K.k[0]],nc=nextC(c),ns=K.k[0]==="w"&&setNow(c);
+    return `${head}<div class="w talk xb"><p class="cue">${/[sp]/.test(K.k)?`문장 ${K.n}개를 모두 말했습니다.`:K.k==="t"?`${K.p}점. ${pass?"합격했습니다.":`${PASS}점부터 합격입니다. 틀린 부분을 보고 다시 도전하세요.`}`:`${K.n}문제 중 ${K.ok}문제를 한 번에 맞혔습니다.`}</p>${K.k==="t"&&pass&&!chapOk(c)?`<p class="note">아직 남은 순서: ${stepsOf(c).filter(([x])=>!stepOk(c,x)).map(x=>x[1]).join(", ")}</p>`:""}
     <div class="row">${K.k==="t"?pass&&nc?`<button class="main" data-go="c-${nc.id}">다음 장: ${esc(nc.ko)}</button>`:"":ns?`<button class="main" data-go="l-${c.id}-w${ns}">다음: 단어 ${ns}묶음 하나씩 보기</button>`:`<button class="main" data-tab="${nx[0]}" data-ch="${c.id}">다음: ${nx[1]}</button>`}<button data-again="${K.k}">${K.k==="t"?"다시 시험 보기":"한 번 더"}</button></div>
     ${K.miss.length?`<h3>틀린 문제 ${K.miss.length}개</h3><ul class="list">${K.miss.map(m=>`<li>${jaBlock(m.ja)}<span>${esc(m.ko)}</span>${sayBtn(m.ja)}</li>`).join("")}</ul>`:""}</div>`}
   const r=K.r;let b="";
-  const pick=ja=>`<div class="pick">${q.o.map((x,i)=>`<button data-ans="${i}" ${r?"disabled":""} class="${r&&x===q.a?"good":r&&K.sel===i?"bad":""}">${ja?ruby(x):esc(x)}</button>`).join("")}</div>`;
-  if(q.t==="jk")b=`<p class="note">뜻을 고르세요.</p><div class="q">${ruby(q.ja)}</div>${pick()}`;
+  const pick=ja=>`<div class="pick ${ja&&(q.kn||q.t==="lk")?"kp":""}">${q.o.map((x,i)=>`<button data-ans="${i}" ${r?"disabled":""} class="${r&&x===q.a?"good":r&&K.sel===i?"bad":""}">${ja?ruby(x):esc(x)}</button>`).join("")}</div>`;
+  if(q.t==="jk")b=`<p class="note">${q.kn?"소리를":"뜻을"} 고르세요.</p><div class="q ${q.kn?"kq":""}">${ruby(q.ja)}</div>${pick()}`;
   else if(q.t==="kj")b=`<p class="note">일본어를 고르세요.</p><div class="q">${esc(q.ko)}</div>${pick(1)}`;
+  else if(q.t==="lk")b=`<p class="note">듣고 맞는 글자를 고르세요.</p><div class="q">${K.see||r?esc(q.ko):"소리를 들어 보세요"}</div><div class="row"><button data-say="${esc(q.ja)}">다시 듣기</button></div>${pick(1)}`;
   else if(q.t==="li")b=`<p class="note">듣고 뜻을 고르세요.</p><div class="q">${K.see||r?ruby(q.ja):"소리를 들어 보세요"}</div><div class="row"><button data-say="${esc(q.ja)}">다시 듣기</button>${K.see||r?"":`<button data-a="ksee">글자 보기</button>`}</div>${pick()}`;
   else if(q.t==="c")b=`<p class="note">빈칸에 알맞은 것을 고르세요.</p><div class="q">${ruby(q.s).replace("＿",'<span class="gap">　　</span>')}</div><p>${esc(q.ko)}</p>${pick(1)}`;
   else if(q.t==="o"){const left=q.o.filter(i=>!K.put.includes(i));b=`<p class="note">조각을 눌러 문장을 만드세요.</p><p class="cue">${esc(q.ko)}</p><div class="line">${K.put.map(i=>`<button data-out="${i}" ${r?"disabled":""}>${ruby(q.ch[i])}</button>`).join("")}</div><div class="row">${left.map(i=>`<button data-put="${i}">${ruby(q.ch[i])}</button>`).join("")}</div>${r?"":bar(`<button class="main" data-a="kchk" ${left.length?"disabled":""}>확인</button>`)}`}
@@ -3852,9 +4082,9 @@ const viewWords=()=>`<section class="sec"><div class="w"><h2>단어장</h2><p cl
 const draw=()=>{const f=document.activeElement?.id==="say";
   document.body.classList.toggle("nofuri",!st.opt.furi);document.body.classList.toggle("focus",["learn","quiz","talk","wake"].includes(S.view)||S.view==="sjpt"&&!!X);document.documentElement.style.setProperty("--fs",st.opt.fs);
   if(S.view==="talk"&&S.mode==="pick")choices();
-  app.innerHTML={today:viewToday,talks:viewTalks,chap:viewChap,quiz:viewQuiz,learn:viewLearn,more:viewMore,wake:viewWake,talk:viewTalk,review:viewReview,words:viewWords,sjpt:viewX}[S.view]();
+  app.innerHTML={today:viewToday,talks:viewTalks,chap:viewChap,quiz:viewQuiz,learn:viewLearn,more:viewMore,wake:viewWake,talk:viewTalk,road:viewRoad,review:viewReview,words:viewWords,sjpt:viewX}[S.view]();
   document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+({chap:"today",quiz:"today",learn:"today"}[S.view]||S.view)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
-  if(f||S.kbv&&!engine())$("#say")?.focus();paint();if(APP)window.KaiwaApp.awake?.(S.view==="learn"&&S.auto)};
+  rMark();if(f||S.kbv&&!engine())$("#say")?.focus();paint();if(APP)window.KaiwaApp.awake?.(S.view==="learn"&&S.auto)};
 const choices=()=>{const l=lesson(),k=l.lines[S.i]?S.i:-1;if(k<0||S.pickFor===l.id+k)return;S.pickFor=l.id+k;
   const o=l.lines.map((x,j)=>j).filter(j=>l.lines[j].me&&j!==k).sort(()=>Math.random()-.5).slice(0,2);S.pick=[k,...o].sort(()=>Math.random()-.5)};
 const down=()=>requestAnimationFrame(()=>scrollTo({top:$(".one .msg")?$(".one .msg").getBoundingClientRect().top+scrollY-12:document.body.scrollHeight,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"}));
@@ -3986,8 +4216,11 @@ const viewX=()=>{if(!X){const c=k=>st.done["x:"+k]?.c,ks=[...Array(NEX)].map((_,
 /* ---------- 이벤트 ---------- */
 app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
   if(d.say!=null){hush();speak(d.say)}
-  else if(d.tab){S.c=+d.ch;S.tab=d.tab;if(S.view==="chap"&&location.hash==="#c-"+d.ch){hush();draw();app.querySelector(`.seg [data-tab="${d.tab}"]`)?.focus({preventScroll:true})}else go("c-"+d.ch)}
-  else if(d.trk){const a=CHAPS.filter(c=>+d.trk===PRST?c.st>=PRST:c.st<PRST);st.opt.stg=(a.find(c=>!chapOk(c))||a[0]).st;save();draw();app.querySelector(`[data-trk="${d.trk}"]`)?.focus({preventScroll:true})}
+  else if(d.rd){S.rd=+d.rd;draw();app.querySelector(`[data-rd="${d.rd}"]`)?.focus({preventScroll:true})}
+  else if(d.a==="kcl")$("#ink").replaceChildren();
+  else if(d.a==="kre"){$("#ink").replaceChildren();const g=$("#so");g.replaceWith(g.cloneNode(true))}
+  else if(d.tab){S.c=+d.ch;S.tab=d.tab;if(S.view==="chap"&&location.hash==="#c-"+d.ch){hush();draw();app.querySelector(`.steps [data-tab="${d.tab}"]`)?.focus({preventScroll:true})}else go("c-"+d.ch)}
+  else if(d.trk){const a=inTrk(+d.trk);st.opt.stg=(a.find(c=>!chapOk(c))||a[0]).st;save();draw();app.querySelector(`[data-trk="${d.trk}"]`)?.focus({preventScroll:true})}
   else if(d.fs){st.opt.fs=+d.fs;save();draw();app.querySelector(`[data-fs="${d.fs}"]`)?.focus({preventScroll:true})}
   else if(d.a==="lnext"){lMove(1);$("#ln")?.focus({preventScroll:true})}
   else if(d.a==="lprev")lMove(-1);
@@ -3996,6 +4229,10 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return
   else if(d.up){if(d.up==="check")toast("확인하고 있습니다.");upd(d.up)}
   else if(d.a==="lfirst"){S.L.i=0;draw();lPlay()}
   else if(d.a==="lsee"){S.L.see=true;draw()}
+  else if(d.a==="cont"){if(rHere()){if(RS.L)S.L={...RS.L};if(RS.K)S.K=RS.K;S.re=true;go(RS.h)}else go(todo(curC())[0])}
+  else if(d.a==="ssave")setSave();
+  else if(d.a==="sundo"){setUndo();draw();toast("바꾸기 전으로 되돌렸습니다.")}
+  else if(d.lnew){S.L=null;go(d.lnew)}
   else if(d.a==="op"){S.op=!S.op;draw()}
   else if(d.a==="one"){st.opt.one=!st.opt.one;save();draw()}
   else if(d.a==="exp"){const t=JSON.stringify(st),show=()=>{const x=$("#imp");x.value=t;x.focus();x.select();toast("아래 글을 길게 눌러 모두 복사하세요.")},ok=()=>toast("기록을 복사했습니다. 다른 기기의 설정 화면에 붙여 넣으세요.");APP?(window.KaiwaApp.copy(t),ok()):navigator.clipboard?.writeText?navigator.clipboard.writeText(t).then(ok,show):show()}
@@ -4051,7 +4288,7 @@ app.addEventListener("submit",e=>{e.preventDefault();const id=e.target.id;
   if(id==="ft"){clearTimeout(kt);const t=$("#say").value.trim();if(t&&!S.wait){S.draft="";heard(t)}}
   else if(id==="own"){const t=$("#topic").value.trim();if(t)free({id:"own",st:+$("#lv").value,ja:"",ko:t,who:"상대방",role:"이 상황에 맞는 상대역",sit:"내가 정한 상황입니다.",lines:[],words:[]})}});
 app.addEventListener("input",e=>{if(e.target.id==="say"){S.draft=e.target.value;kbInput()}if(e.target.id==="q"){S.q=e.target.value;$("#wr").innerHTML=wordRows()}});
-app.addEventListener("change",e=>{const o=e.target.dataset.opt;if(o){st.opt[o]=e.target.checked;save();draw()}if(e.target.id==="rate"){st.opt.rate=+e.target.value;save()}});
+app.addEventListener("change",e=>{const o=e.target.dataset.opt;if(o){st.opt[o]=e.target.checked;if(S.set)S.set.m="";save();draw();app.querySelector(`[data-opt="${o}"]`)?.focus({preventScroll:true})}if(e.target.id==="rate"){st.opt.rate=+e.target.value;save();if(S.view==="more"){draw();$("#rate")?.focus({preventScroll:true})}}});
 addEventListener("change",e=>{if(e.target.id==="at"&&/^\d\d:\d\d$/.test(e.target.value)){const[h,m]=e.target.value.split(":").map(Number);almSet({h,m});const y=scrollY;draw();scrollTo(0,y)}});
 addEventListener("visibilitychange",()=>{if(document.hidden){S.auto=false;clearTimeout(lt);hush()}});
 /* 하나씩 보기: 옆으로 밀거나 방향키로 넘긴다 */
@@ -4067,6 +4304,7 @@ addEventListener("hashchange",route);addEventListener("pagehide",()=>{clearTimeo
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({S:{...S,wait:false,err:S.wait?"연결이 끊겼습니다. 다시 시도하세요.":S.err,pickFor:""},topic:$("#topic")?.value||"",X:X&&{...X,iv:0,fb:X.fb==="wait"?null:X.fb,phase:["done","end","guide"].includes(X.phase)?X.phase:"ready"}}));
 const start=d=>{if(d?.S&&d.S.view){Object.assign(S,d.S);if(S.view==="sjpt")X=d.X||null;if(S.view==="talk"&&!lesson()||S.view==="quiz"&&!S.K||S.view==="learn"&&!lNow()&&!S.L||S.view==="chap"&&!chap(S.c))S.view="today";draw();if(d.topic&&$("#topic"))$("#topic").value=d.topic}else route()};
+try{if(rText()){if(RS.L)S.L=RS.L;if(RS.K)S.K=RS.K}}catch{}
 hot?.ready?hot.ready(start):start(hot?.data);
 if(APP)window.KaiwaApp.ready?.();
 }
