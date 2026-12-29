@@ -20,3 +20,12 @@
    같은 열쇠로 서명해야 기존 앱 위에 설치됩니다. **열쇠는 저장소에 올리지 않습니다.**
 
 빌드에 필요한 것(우분투): JDK, `apt-get install aapt apksigner zipalign dalvik-exchange android-sdk-platform-23`. 처음 빌드할 때 컴파일용 파일(약 140MB)을 Maven Central에서 받습니다.
+
+## 일본어 실시간 통역 (별도 아티팩트)
+
+`tongyeok/index.html` 은 claude.ai 아티팩트 [일본어 실시간 통역](https://claude.ai/artifact/3qtqpXEVoPqVTC7sqXkgYH)의 원본 사본입니다. 안드로이드 앱에는 들어가지 않습니다.
+
+1. 고치기 전에 아티팩트의 최신 버전을 다시 읽어 이 파일과 비교합니다. 다른 곳에서 고친 내용이 있으면 먼저 옮겨 옵니다.
+2. `tongyeok/index.html` 을 고치고 스크립트 문법을 검사합니다.
+3. 같은 아티팩트(slug `1705ed47-6305-49c1-a138-1d8dd32438aa`)에 새 버전으로 게시합니다. 저장소에 올리는 것만으로는 페이지가 바뀌지 않습니다.
+4. 마이크·번역·공유는 claude.ai 안에서만 동작하므로, 게시한 뒤 실제 페이지에서 확인합니다.

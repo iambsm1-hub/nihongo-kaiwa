@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ko">
+<!--
+[개발 메모: 이 페이지를 수정하는 Claude 세션용]
+- 용도: 일본 공급사·고객사 회의용 일본어→한국어 실시간 통역.
+- 단일 HTML 파일. 기능 코드는 맨 아래 <script> 안에 "// ---------- 구역명 ----------" 주석으로 나뉨:
+  번역 프롬프트(BASE·용어집) / 자막 공유(room + db live/state) / 화면 그리기 / 번역(한국어 발언 판별 isKorean)
+  / 회의 종료(전문 저장) / 회의 요약(summarize, db live/summary) / 버튼들 / 마이크+자동 재시작 / 플랫폼 기능 연결(문장 자르기 PAUSE_*_MS 포함)
+- 플랫폼 기능(claude.use): dictation(마이크, 주인·같은 조직만), sample(번역·요약), room, db, downloads, user.
+  선언된 capabilities를 지우거나 바꾸지 말 것. 새 기능을 쓰면 declare_capabilities 먼저, 그다음 게시.
+- db 경로: live/state(진행자 자막), live/cfg(주제·용어집), live/summary(공유 요약). 규칙: live 읽기 view, 쓰기 admin.
+- 이 페이지는 공개(public) 상태: 게시할 때 shared_live "public"과 artifact_title "일본어 실시간 통역" 필요.
+- 수정 전 반드시 최신 버전을 다시 읽을 것(페이지에서 직접 고친 내용이 있을 수 있음). 고친 뒤 스크립트 문법 검사 후 게시.
+- UI 문구는 한국어 존댓말. 디자인은 흰 바탕·검정 단색의 미니멀 스타일 유지.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>일본어 실시간 통역</title>
+<meta name="claude:search" content="A minimal Japanese-to-Korean live interpreter page. The host taps one microphone button; a live Korean subtitle updates while the speaker talks, finished phrases are kept below with the Japanese original, and others who open the shared page see the host's subtitles live. It has a meeting topic and editable glossary, a large-caption mode for screens, and saves the meeting log as a text file. When the meeting ends it drafts a Korean summary the host can edit and share to everyone viewing the page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Noto+Sans+JP:wght@400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161616);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#8a8a8a,#8f8f8f);--line:light-dark(#ececec,#2a2a2a);--soft:light-dark(#f5f5f4,#202020);--acc:#111;--accInk:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--acc:#f2f2f2;--accInk:#111}}
+:root[data-theme=dark]{--acc:#f2f2f2;--accInk:#111}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:24px 0 4px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:15px;font-weight:700;margin:0}
+.hbtn{font-size:13px;color:var(--mute);padding:10px 8px;min-height:44px}
+.hbtn:hover{color:var(--ink)}
+.topic{font-size:13px;color:var(--mute);min-height:20px}
+.stage{min-height:36vh;display:flex;flex-direction:column;justify-content:flex-end;padding:20px 0}
+.ja-live{font-family:"Noto Sans JP",sans-serif;color:var(--mute);font-size:16px;min-height:26px}
+.ko-live{font-size:clamp(21px,5.2vw,29px);font-weight:700;line-height:1.35;letter-spacing:-.02em;min-height:46px;margin-top:6px}
+.ko-live .old{color:var(--mute)}
+.ko-live:empty::before{content:attr(data-ph);color:var(--mute);font-weight:400;font-size:18px}
+.ctrl{display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 0 24px;border-bottom:1px solid var(--line)}
+#mic{width:72px;height:72px;border-radius:50%;background:var(--acc);color:var(--accInk);display:grid;place-items:center;transition:transform .15s}
+#mic:active{transform:scale(.95)}
+#mic svg{width:28px;height:28px}
+#mic[data-on="1"]{background:#e5484d;color:#fff;animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(229,72,77,.45)}100%{box-shadow:0 0 0 18px rgba(229,72,77,0)}}
+#state{font-size:13px;color:var(--mute);text-align:center}
+.hint{font-size:13px;color:var(--mute);text-align:center;max-width:420px;margin:0;line-height:1.55}
+.hint b{color:var(--ink)}
+#resume{background:#e5484d;color:#fff;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:700;min-height:44px}
+#endBtn{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:40px;color:var(--ink)}
+</style>
+<div class="wrap" id="top">
+<header>
+<h1>실시간 통역 <span style="color:var(--mute);font-weight:400">日本語 → 한국어</span></h1>
+<div><button class="hbtn" id="bigBtn" type="button">큰 자막</button><button class="hbtn" id="setBtn" type="button" hidden>설정</button></div>
+</header>
+<div class="topic" id="topicView"></div>
+<section class="stage" aria-live="polite">
+<div class="ja-live" id="live" lang="ja"></div>
+<div class="ko-live" id="liveKo" data-ph="마이크를 누르면 번역이 여기에 나타납니다"></div>
+</section>
+<div class="ctrl" id="ctrl">
+<button id="mic" type="button" aria-label="듣기 시작" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+<div id="state">준비 중…</div>
+<button id="resume" type="button" hidden>눌러서 듣기 이어가기</button>
+<p class="hint" id="hint" hidden></p>
+<button id="endBtn" type="button" hidden>회의 종료 · 기록 저장</button>
+</div>
+</div>
+
+<style>
+.sum{border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0;display:grid;gap:10px}
+.sum-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sum-top b{font-size:15px}
+.sum-top span{font-size:12px;color:var(--mute)}
+#sumText{width:100%;min-height:320px;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);font-size:15px;line-height:1.65;resize:vertical}
+#sumView{white-space:pre-wrap;font-size:15px;line-height:1.7}
+.srow{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center}
+.srow span{font-size:13px;color:var(--mute);margin-right:auto}
+.sbtn{border:1px solid var(--line);border-radius:10px;padding:0 14px;min-height:44px;font-size:14px}
+.sbtn.main{background:var(--acc);color:var(--accInk);border-color:var(--acc);font-weight:700}
+.sbtn:disabled{opacity:.45;cursor:default}
+body.big .sum{display:none!important}
+</style>
+<div class="wrap"><section class="sum" id="sum" hidden>
+<div class="sum-top"><b>회의 요약</b><span id="sumMeta"></span></div>
+<textarea id="sumText" hidden aria-label="회의 요약 (수정 가능)"></textarea>
+<div id="sumView" hidden></div>
+<div class="srow" id="sumBtns" hidden><span id="sumMsg"></span>
+<button class="sbtn" id="sumRegen" type="button">다시 요약</button>
+<button class="sbtn" id="sumCopy" type="button">복사</button>
+<button class="sbtn" id="sumSave" type="button">파일 저장</button>
+<button class="sbtn" id="sumUnshare" type="button" hidden>공유 내리기</button>
+<button class="sbtn main" id="sumShare" type="button">공유하기</button>
+</div>
+<div class="srow" id="sumViewBtns" hidden><button class="sbtn" id="sumCopyV" type="button">요약 복사</button></div>
+</section></div>
+
+<style>
+.panel{background:var(--soft);border-radius:14px;padding:16px;margin:16px 0;display:grid;gap:12px}
+.panel label{font-size:13px;font-weight:700;display:grid;gap:6px}
+.panel small{font-weight:400;color:var(--mute)}
+.panel input,.panel textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);font-size:16px}
+.panel textarea{min-height:120px;resize:vertical;font-family:"Noto Sans JP","Noto Sans KR",sans-serif}
+.prow{display:flex;gap:8px;justify-content:flex-end;align-items:center}
+.prow span{font-size:13px;color:var(--mute);margin-right:auto}
+.pbtn{background:var(--acc);color:var(--accInk);border-radius:10px;padding:0 16px;min-height:44px;font-weight:700}
+</style>
+<div class="wrap"><section class="panel" id="panel" hidden>
+<label>회의 주제 <small>예: 872GP 필터 스케일업 협의</small><input id="topicIn" maxlength="120"></label>
+<label>용어집 <small>한 줄에 하나씩 "원문=번역". 자주 틀리는 제품 코드나 단어를 넣으세요.</small>
+<textarea id="glossIn" lang="ja" placeholder="現地化品=현지화품&#10;872GP=872GP&#10;飛んでいる=(분석값이) 튄다"></textarea></label>
+<div class="prow"><span id="saveMsg"></span><button class="pbtn" id="saveCfg" type="button">저장</button></div>
+</section></div>
+
+<style>
+.hist{padding:16px 0 48px}
+.hist-top{display:flex;justify-content:space-between;align-items:center}
+.hist-top span{font-size:13px;color:var(--mute)}
+#list{list-style:none;margin:0;padding:0}
+#list li{padding:14px 0;border-bottom:1px solid var(--line)}
+.ja{font-family:"Noto Sans JP",sans-serif;color:var(--mute);font-size:14px}
+.ko{font-size:17px;margin-top:2px}
+.kr .ko{font-size:15px;color:var(--mute)}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-right:6px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:4px}
+.t{font-size:12px;color:var(--mute);margin-top:4px}
+.err{color:#e5484d}
+.empty{color:var(--mute);font-size:14px;padding:14px 0}
+/* 큰 자막 모드 */
+body.big .hist,body.big .panel,body.big #ctrl>*:not(#state):not(#resume),body.big #setBtn{display:none!important}
+body.big .wrap{max-width:none;padding:0 4vw}
+body.big .stage{min-height:78vh}
+body.big .ja-live{font-size:clamp(18px,2.6vw,30px)}
+body.big .ko-live{font-size:clamp(32px,6vw,72px)}
+body.big .ctrl{border:0}
+</style>
+<div class="wrap"><section class="hist" id="hist">
+<div class="hist-top"><span id="histTitle">기록</span><div><button class="hbtn" id="copy" type="button">복사</button><button class="hbtn" id="clear" type="button" hidden>지우기</button></div></div>
+<ol id="list"><li class="empty">아직 기록이 없습니다.</li></ol>
+</section></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const list=$('list'),live=$('live'),liveKo=$('liveKo'),stateEl=$('state'),mic=$('mic'),hint=$('hint');
+let items=[],log=[],sample=null,dict=null,queue=Promise.resolve(),history=[];
+let partial='',lastLive='',liveBusy=false,liveCtl=null;
+let room=null,db=null,user=null,downloads=null,isOwner=false,hosting=false;
+let bTimer=null,dbBusy=false,dbDirty=false,lastTs=0;
+let cfg={topic:'',glossary:''},meetingStart=null;
+let wantListen=false; // 사용자가 듣기를 켜 둔 상태인지 (자동 재시작용)
+
+const STALE_MS=6*60*60*1000; // 6시간 지난 자막은 보는 화면에서 무시
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now=()=>new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const S=(v,n=2000)=>typeof v==='string'?v.slice(0,n):'';
+// 한글이 일정 비율 이상이면 한국어 발언으로 판단
+function isKorean(t){
+  const hangul=(t.match(/[\uAC00-\uD7A3]/g)||[]).length;
+  const letters=(t.match(/[\uAC00-\uD7A3\u3040-\u30FF\u4E00-\u9FFFa-zA-Z]/g)||[]).length;
+  return letters>0&&hangul/letters>=0.3;
+}
+
+// ---------- 번역 프롬프트 (회의 주제 + 용어집 반영) ----------
+function context(){
+  const g=cfg.glossary.split('\n').map(l=>l.trim()).filter(l=>l.includes('=')).slice(0,80).join(', ');
+  return (cfg.topic?`회의 주제: ${cfg.topic}\n`:'')+(g?`사용자 용어집(반드시 따를 것): ${g}\n`:'');
+}
+const BASE=`당신은 반도체 포토레지스트(PR) 공급사와 고객사 간 일본어 회의를 통역하는 전문 통역사입니다.
+입력은 음성 인식으로 받아 적은 일본어라 오인식(동음이의어 오류, 군말)이 있을 수 있습니다. 문맥으로 바로잡아 자연스러운 한국어 존댓말로 번역하세요.
+- 군말(あの, えーと, まあ 등)은 번역에서 뺍니다.
+- 숫자, 단위, 수량, 조건, 제품 코드는 절대 바꾸지 말고 그대로 옮깁니다.
+- 기본 용어: フィルター=필터, バッチ=배치, スケールアップ=스케일업, 歩留まり=수율, 純度=순도, 金属不純物=금속 불순물, パーティクル=파티클, ロット=로트, 出荷=출하, 受入=입고, 成績書=성적서(CoA), 現地化=현지화, 製造委託=제조 위탁, 現像=현상, 露光=노광, 塗布=도포, 膜厚=막두께.`;
+const PROMPT=()=>`${BASE}
+${context()}- 음성 인식 오류로 보이는 단어를 고쳤다면 note에 짧게 알려 주세요(예: "初回の制度 → 初回の製造로 보고 번역"). 없으면 빈 문자열.
+- 문장이 중간에 끊겼으면 끊긴 그대로 번역하고 끝에 "…"을 붙입니다.
+JSON으로만 답하세요: {"ko":"번역","note":"메모"}`;
+const LIVE_PROMPT=()=>`반도체 포토레지스트 공급사 회의의 일본어를 실시간 자막처럼 한국어로 번역하세요. 음성 인식 중간 결과라 문장이 덜 끝났거나 오인식이 있을 수 있습니다. 문맥으로 보정하고, 군말은 빼고, 숫자·단위·제품 코드는 그대로 두세요. 덜 끝난 문장은 끝에 "…"을 붙이세요. 번역문 한 줄만 출력하세요.
+${context()}
+일본어:
+`;
+
+// ---------- 자막 공유 (진행자 → 보는 사람) ----------
+const pack=x=>({ja:x.ja,ko:x.ko,note:x.note,t:x.t,err:!!x.err,kr:!!x.kr});
+const snapState=()=>({live:live.textContent,liveKo:liveKo.textContent,topic:cfg.topic,items:items.slice(-30).map(pack),ts:Date.now()});
+function dbPush(){
+  if(!db||!hosting) return;
+  if(dbBusy){dbDirty=true;return}
+  dbBusy=true;
+  db.doc('live/state').set(snapState()).catch(()=>{}).finally(()=>{
+    setTimeout(()=>{dbBusy=false;if(dbDirty){dbDirty=false;dbPush()}},500);
+  });
+}
+function broadcast(){
+  if(!hosting) return;
+  clearTimeout(bTimer);
+  bTimer=setTimeout(()=>{
+    if(room) room.emit('cap',snapState()).catch(()=>{});
+    dbPush();
+  },250);
+}
+setInterval(()=>{if(hosting&&wantListen) broadcast()},3000);
+function applyRemote(d){
+  if(hosting||!d||typeof d!=='object') return;
+  const ts=typeof d.ts==='number'?d.ts:0;
+  if(ts&&ts<=lastTs) return;
+  lastTs=ts;
+  if(!ts||Date.now()-ts>STALE_MS){items=[];live.textContent='';liveKo.textContent='';render();return}
+  live.textContent=S(d.live);
+  liveKo.textContent=S(d.liveKo);
+  showTopic(S(d.topic,120));
+  items=Array.isArray(d.items)?d.items.slice(-30).map(x=>({ja:S(x&&x.ja),ko:S(x&&x.ko),note:S(x&&x.note),t:S(x&&x.t),err:!!(x&&x.err),kr:!!(x&&x.kr)})):[];
+  if(!log.length) log=items.slice();
+  render();
+  if(!dict) stateEl.textContent=items.length||live.textContent?'진행자의 자막을 실시간으로 보는 중':'진행자가 통역을 시작하면 자막이 나타납니다';
+}
+function showTopic(t){$('topicView').textContent=t?`주제: ${t}`:''}
+
+// ---------- 화면 그리기 ----------
+function render(){
+  broadcast();
+  $('histTitle').textContent=log.length>items.length?`기록 (화면 ${items.length} / 전체 ${log.length})`:'기록';
+  if(!items.length){list.innerHTML='<li class="empty">아직 기록이 없습니다.</li>';return}
+  list.innerHTML=items.slice().reverse().map(it=>it.kr
+    ?`<li class="kr"><div class="ko"><span class="tag">한국어 발언</span>${esc(it.ja)}</div><div class="t">${esc(it.t)}</div></li>`
+    :`<li><div class="ja" lang="ja">${esc(it.ja)}</div><div class="ko${it.err?' err':''}">${esc(it.ko)}</div>${it.note?`<div class="note">${esc(it.note)}</div>`:''}<div class="t">${esc(it.t)}</div></li>`).join('');
+}
+function setLive(t,done){
+  const cur=liveKo.textContent;
+  if(t===cur) return;
+  if(!done&&cur.startsWith(t)) return;
+  const tail=!done&&cur.length>t.length?cur.slice(t.length):'';
+  liveKo.innerHTML=esc(t)+(tail?`<span class="old">${esc(tail)}</span>`:'');
+  broadcast();
+}
+
+// ---------- 번역 ----------
+function addItem(it){items.push(it);log.push(it);if(items.length>200) items=items.slice(-200);render()}
+function translate(text){
+  text=text.trim(); if(!text) return;
+  if(!meetingStart) meetingStart=new Date();
+  if(isKorean(text)){addItem({ja:text,ko:'',note:'',t:now(),kr:true});return} // 한국어 발언: 번역 요청 안 함
+  const it={ja:text,ko:'번역 중…',note:'',t:now()}; addItem(it);
+  queue=queue.then(async()=>{
+    if(!sample){it.ko='번역 기능을 쓸 수 없습니다.';it.err=1;render();return}
+    const ctx=history.slice(-6).map(h=>`- ${h}`).join('\n');
+    try{
+      const r=await sample.json(`${PROMPT()}\n\n앞선 대화(문맥 참고용):\n${ctx||'- 없음'}\n\n번역할 일본어:\n${text}`,{modelTier:'quick'});
+      it.ko=S(r&&r.ko)||'(번역 결과 없음)'; it.note=S(r&&r.note); it.err=0; history.push(text);
+    }catch(e){
+      it.err=1;
+      it.ko=e&&e.code==='not_granted'?'번역 권한이 허용되지 않았습니다.':e&&e.code==='rate_limited'?'요청이 많아 잠시 막혔습니다. 조금 뒤 다시 시도해 주세요.':'번역에 실패했습니다.';
+    }
+    render();
+  });
+}
+function liveTick(){
+  if(liveBusy||!sample) return;
+  const t=partial.trim();
+  if(t.length<4||t===lastLive) return;
+  if(isKorean(t)){liveKo.textContent='';broadcast();return} // 한국어 말하는 중에는 실시간 번역 생략
+  liveBusy=true; lastLive=t;
+  const ctl=new AbortController(); liveCtl=ctl;
+  sample(LIVE_PROMPT()+t,{modelTier:'quick',cache:false,signal:ctl.signal,
+    onText:({text})=>{if(ctl===liveCtl&&text&&!text.startsWith('Thinking')) setLive(text,false)}})
+  .then(r=>{if(ctl===liveCtl&&r&&r.text) setLive(r.text,true)})
+  .catch(()=>{})
+  .finally(()=>{if(ctl===liveCtl){liveBusy=false;setTimeout(liveTick,250)}});
+}
+
+// ---------- 회의 종료: 전체 기록 저장 + 공유 기록 삭제 ----------
+function pad(n){return String(n).padStart(2,'0')}
+function stamp(d){return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`}
+function logText(){
+  const end=new Date();
+  const head=[`[일본어 실시간 통역 회의록]`,`주제: ${cfg.topic||'(없음)'}`,`시작: ${meetingStart?stamp(meetingStart):'-'}`,`종료: ${stamp(end)}`,`발언 수: ${log.length}`,''];
+  const body=log.map(it=>it.kr?`[${it.t}] (한국어 발언) ${it.ja}`:`[${it.t}]\n${it.ja}\n→ ${it.ko}${it.note?`\n(메모: ${it.note})`:''}`);
+  return head.join('\n')+'\n'+body.join('\n\n')+'\n';
+}
+function resetMeeting(){
+  items=[];log=[];history=[];meetingStart=null;
+  live.textContent='';liveKo.textContent='';
+  render();
+  if(db&&hosting) db.doc('live/state').set({live:'',liveKo:'',topic:cfg.topic,items:[],ts:Date.now()}).catch(()=>{});
+}
+$('endBtn').addEventListener('click',()=>{
+  if(wantListen&&dict){wantListen=false;dict.stop().catch(()=>{})}
+  if(!log.length){resetMeeting();stateEl.textContent='저장할 기록이 없어 화면만 비웠습니다.';return}
+  const d=meetingStart||new Date();
+  const name=`통역 회의록 ${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}.txt`;
+  const txt=logText();
+  const ended=log.slice(),meta={topic:cfg.topic,start:meetingStart?stamp(meetingStart):stamp(new Date()),end:stamp(new Date())};
+  const done=ok=>{resetMeeting();stateEl.textContent=ok?'전문을 저장했습니다. 아래에서 요약을 확인하고 수정하세요.':'파일 저장이 안 되어 전문을 복사했습니다. 아래에서 요약을 확인하세요.';summarize(ended,meta)};
+  if(downloads){
+    downloads.save({filename:name,data:txt}).then(()=>done(true)).catch(()=>{navigator.clipboard.writeText(txt).then(()=>done(false)).catch(()=>{stateEl.textContent='저장이 취소되었습니다. 기록은 그대로 남아 있습니다.'})});
+  }else{
+    navigator.clipboard.writeText(txt).then(()=>done(false)).catch(()=>{stateEl.textContent='저장할 수 없습니다. 기록은 그대로 남아 있습니다.'});
+  }
+});
+
+// ---------- 회의 요약: 자동 작성 → 수정 → 공유 ----------
+let sumMeta=null,sumSource=null,sumShared=false;
+const SUM_STALE=24*60*60*1000; // 공유된 요약은 24시간 동안 보는 화면에 표시
+function sumBusy(b){['sumRegen','sumCopy','sumSave','sumShare'].forEach(id=>$(id).disabled=b);$('sumText').readOnly=b}
+function showSumEditor(){$('sum').hidden=false;$('sumText').hidden=false;$('sumBtns').hidden=false;$('sumView').hidden=true;$('sumViewBtns').hidden=true}
+function metaLine(m){return m?`${m.topic?m.topic+' · ':''}${m.start||''}${m.end?' ~ '+m.end.slice(11):''}`:''}
+function summarize(src,meta){
+  sumSource=src;sumMeta=meta;
+  showSumEditor();
+  $('sumMeta').textContent=metaLine(meta);
+  const ta=$('sumText');
+  const lines=src.map(it=>it.kr?`[${it.t}] (한국어 발언) ${it.ja}`:`[${it.t}] 일본어: ${it.ja} / 번역: ${it.ko}${it.note?` (메모: ${it.note})`:''}`).join('\n');
+  const body=lines.length>30000?lines.slice(-30000):lines;
+  if(!sample){ta.value='요약 기능을 쓸 수 없습니다. 직접 작성해 주세요.';return}
+  ta.value='요약을 작성하는 중입니다…';sumBusy(true);$('sumMsg').textContent='';
+  const prompt=`다음은 반도체 포토레지스트(PR) 품질 담당자가 참석한 일본어 회의의 통역 기록입니다(일본어 원문과 한국어 번역, 한국어 발언 포함). 한국어 회의록 요약을 작성하세요.
+${context()}
+작성 규칙:
+- 기록에 있는 내용만 쓰고, 추측하지 마세요. 숫자·단위·제품 코드·일정은 원문 그대로 옮기세요.
+- 음성 인식 오류가 의심되는 부분은 "확인 필요"에 따로 적으세요.
+- 아래 형식의 일반 텍스트로만 답하세요(마크다운 기호 # * 사용 금지, 항목은 "- "로 시작).
+
+■ 회의 개요
+- 주제 / 일시 / 참석(기록에서 알 수 있는 범위)
+
+■ 주요 논의 내용
+- 
+
+■ 결정 사항
+- 
+
+■ 수치·조건 (수량, 스펙, 일정 등)
+- 
+
+■ 후속 조치 (담당 / 기한이 언급된 경우 함께)
+- 
+
+■ 확인 필요 (오인식 의심, 불명확한 부분)
+- 
+
+회의 정보: 주제=${meta.topic||'(미입력)'}, 시작=${meta.start}, 종료=${meta.end}
+
+통역 기록:
+${body}`;
+  sample(prompt,{modelTier:'default',cache:false,onText:({text})=>{if(text&&!text.startsWith('Thinking')) ta.value=text}})
+  .then(r=>{if(r&&r.text) ta.value=r.text;$('sumMsg').textContent='내용을 직접 고친 뒤 공유하세요.'})
+  .catch(e=>{ta.value=(ta.value.startsWith('요약을 작성')?'':ta.value+'\n\n')+'(요약 작성에 실패했습니다. "다시 요약"을 누르거나 직접 작성해 주세요.)'})
+  .finally(()=>sumBusy(false));
+}
+function sumFull(){return `[회의 요약] ${metaLine(sumMeta)}\n\n${$('sumText').value.trim()}\n`}
+$('sumRegen').addEventListener('click',()=>{if(sumSource&&sumSource.length) summarize(sumSource,sumMeta);else $('sumMsg').textContent='다시 요약할 원본 기록이 없습니다(새로고침 후에는 수정만 가능).'});
+$('sumCopy').addEventListener('click',()=>{navigator.clipboard.writeText(sumFull()).then(()=>{$('sumMsg').textContent='복사했습니다. 메일이나 카톡에 붙여 넣으세요.'}).catch(()=>{$('sumMsg').textContent='복사하지 못했습니다.'})});
+$('sumSave').addEventListener('click',()=>{
+  const d=new Date(),name=`회의 요약 ${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}.txt`;
+  if(!downloads){$('sumMsg').textContent='이 화면에서는 파일 저장이 안 됩니다. 복사를 이용하세요.';return}
+  downloads.save({filename:name,data:sumFull()}).then(()=>{$('sumMsg').textContent='요약 파일을 저장했습니다.'}).catch(()=>{$('sumMsg').textContent='저장이 취소되었습니다.'});
+});
+$('sumShare').addEventListener('click',()=>{
+  const text=$('sumText').value.trim();
+  if(!text){$('sumMsg').textContent='요약 내용이 비어 있습니다.';return}
+  if(!db){$('sumMsg').textContent='공유 기능을 쓸 수 없습니다. 복사를 이용하세요.';return}
+  db.doc('live/summary').set({text:text.slice(0,20000),meta:sumMeta||{},ts:Date.now()})
+    .then(()=>{sumShared=true;$('sumUnshare').hidden=false;$('sumShare').textContent='수정 내용 다시 공유';$('sumMsg').textContent='공유했습니다. 링크를 연 사람들의 화면에 요약이 표시됩니다.'})
+    .catch(()=>{$('sumMsg').textContent='공유하지 못했습니다. 페이지 주인만 공유할 수 있습니다.'});
+});
+$('sumUnshare').addEventListener('click',()=>{
+  if(!db) return;
+  db.doc('live/summary').set({text:'',meta:{},ts:Date.now()}).then(()=>{sumShared=false;$('sumUnshare').hidden=true;$('sumShare').textContent='공유하기';$('sumMsg').textContent='공유 화면에서 요약을 내렸습니다.'}).catch(()=>{});
+});
+$('sumCopyV').addEventListener('click',()=>{
+  const b=$('sumCopyV');
+  navigator.clipboard.writeText(`[회의 요약] ${$('sumMeta').textContent}\n\n${$('sumView').textContent}\n`).then(()=>{b.textContent='복사됨'}).catch(()=>{b.textContent='복사 실패'});
+  setTimeout(()=>b.textContent='요약 복사',1500);
+});
+let sumTs=0;
+function applySummary(d,owner){
+  if(!d||typeof d!=='object') return;
+  const ts=typeof d.ts==='number'?d.ts:0;
+  if(ts<=sumTs) return; sumTs=ts;
+  const text=S(d.text,20000),m=d.meta&&typeof d.meta==='object'?{topic:S(d.meta.topic,120),start:S(d.meta.start,20),end:S(d.meta.end,20)}:null;
+  const fresh=text&&Date.now()-ts<SUM_STALE;
+  if(owner){
+    // 주인: 공유된 요약을 다시 열어 수정 가능 (작성 중인 요약이 없을 때만)
+    if(fresh&&$('sumText').hidden){sumMeta=m;showSumEditor();$('sumMeta').textContent=metaLine(m);$('sumText').value=text;sumShared=true;$('sumUnshare').hidden=false;$('sumShare').textContent='수정 내용 다시 공유';$('sumMsg').textContent='공유 중인 요약입니다.'}
+    return;
+  }
+  if(!fresh){$('sum').hidden=true;return}
+  $('sum').hidden=false;$('sumView').hidden=false;$('sumViewBtns').hidden=false;
+  $('sumMeta').textContent=metaLine(m);$('sumView').textContent=text;
+}
+
+// ---------- 버튼들 ----------
+$('clear').addEventListener('click',resetMeeting);
+$('copy').addEventListener('click',async()=>{
+  const b=$('copy');
+  const src=log.length?log:items;
+  const txt=src.map(it=>it.kr?`[${it.t}] (한국어 발언) ${it.ja}`:`[${it.t}]\n${it.ja}\n→ ${it.ko}${it.note?`\n(${it.note})`:''}`).join('\n\n');
+  try{await navigator.clipboard.writeText(txt);b.textContent='복사됨'}catch(e){b.textContent='복사 실패'}
+  setTimeout(()=>b.textContent='복사',1500);
+});
+$('bigBtn').addEventListener('click',()=>{
+  const on=document.body.classList.toggle('big');
+  $('bigBtn').textContent=on?'기본 화면':'큰 자막';
+  try{localStorage.setItem('big',on?'1':'')}catch(e){}
+});
+try{if(localStorage.getItem('big')==='1'){document.body.classList.add('big');$('bigBtn').textContent='기본 화면'}}catch(e){}
+$('setBtn').addEventListener('click',()=>{$('panel').hidden=!$('panel').hidden});
+function fillCfg(){$('topicIn').value=cfg.topic;$('glossIn').value=cfg.glossary;showTopic(cfg.topic)}
+$('saveCfg').addEventListener('click',()=>{
+  cfg={topic:$('topicIn').value.trim().slice(0,120),glossary:$('glossIn').value.slice(0,4000)};
+  showTopic(cfg.topic);
+  try{localStorage.setItem('cfg',JSON.stringify(cfg))}catch(e){}
+  const msg=$('saveMsg');
+  if(db&&isOwner){db.doc('live/cfg').set(cfg).then(()=>{msg.textContent='저장됨 · 다음 번역부터 반영'}).catch(()=>{msg.textContent='이 기기에만 저장됨'})}
+  else msg.textContent='이 기기에만 저장됨';
+  lastLive='';broadcast();
+});
+try{const c=JSON.parse(localStorage.getItem('cfg')||'null');if(c&&typeof c==='object'){cfg={topic:S(c.topic,120),glossary:S(c.glossary,4000)};fillCfg()}}catch(e){}
+
+// ---------- 마이크 + 자동 재시작 ----------
+function startListen(){
+  if(!dict) return;
+  dict.start({lang:'ja-JP'}).then(()=>{$('resume').hidden=true}).catch(err=>{
+    const r=err&&(err.code||err.message);
+    if(r==='not_granted'){wantListen=false;stateEl.textContent='마이크 사용이 허용되지 않았습니다.';return}
+    if(wantListen){$('resume').hidden=false;stateEl.textContent='듣기가 멈췄습니다.'}
+    else stateEl.textContent='마이크를 시작하지 못했습니다. 다시 눌러 주세요.';
+  });
+}
+mic.addEventListener('click',()=>{
+  if(!dict) return;
+  if(mic.dataset.on==='1'){wantListen=false;dict.stop().catch(()=>{});return}
+  wantListen=true; startListen();
+});
+$('resume').addEventListener('click',()=>{wantListen=true;startListen()});
+// 다른 앱에 다녀오거나 화면이 다시 켜지면 자동으로 다시 듣기
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible'&&wantListen&&dict&&mic.dataset.on!=='1') setTimeout(startListen,300);
+});
+
+// ---------- 플랫폼 기능 연결 ----------
+claude.use('sample').then(s=>{sample=s});
+claude.use('downloads').then(d=>{downloads=d});
+claude.use('room').then(r=>{
+  room=r; if(!r) return;
+  r.on('cap',msg=>{if(msg&&!msg.isMe) applyRemote(msg.data)},()=>{room=null});
+});
+claude.use('db').then(d=>{
+  db=d; if(!d) return;
+  const ref=d.doc('live/state');
+  ref.onSnapshot(snap=>{if(snap&&snap.exists) applyRemote(snap.data())},()=>{});
+  let polling=false;
+  setInterval(()=>{
+    if(hosting||polling||document.hidden) return;
+    polling=true;
+    ref.get().then(snap=>{if(snap&&snap.exists) applyRemote(snap.data())}).catch(()=>{}).finally(()=>{polling=false});
+  },1500);
+  const sref=d.doc('live/summary');
+  ownerP.then(owner=>{
+    sref.onSnapshot(snap=>{if(snap&&snap.exists) applySummary(snap.data(),owner)},()=>{});
+    if(!owner) setInterval(()=>{if(!document.hidden) sref.get().then(snap=>{if(snap&&snap.exists) applySummary(snap.data(),false)}).catch(()=>{})},4000);
+  });
+  // 진행자가 저장한 주제·용어집 불러오기
+  d.doc('live/cfg').get().then(snap=>{
+    if(!snap||!snap.exists) return;
+    const c=snap.data()||{};
+    cfg={topic:S(c.topic,120),glossary:S(c.glossary,4000)};
+    fillCfg();
+  }).catch(()=>{});
+});
+const ownerP=claude.use('user').then(u=>{user=u;return u?u.isOwner():false}).then(v=>{isOwner=!!v;return isOwner}).catch(()=>false);
+claude.use('dictation').then(async d=>{
+  dict=d;
+  const owner=await ownerP;
+  if(owner){$('setBtn').hidden=false;$('clear').hidden=false}
+  if(!d){
+    mic.hidden=true;
+    hint.hidden=false;
+    if(owner){
+      hint.innerHTML='이 화면에서는 마이크를 쓸 수 없습니다. <b>Chrome 브라우저</b>나 <b>Claude 데스크톱 앱</b>에서 이 페이지를 열어 주세요.';
+      stateEl.textContent='';
+    }else{
+      liveKo.dataset.ph='진행자가 통역을 시작하면 자막이 여기에 나타납니다';
+      hint.innerHTML='직접 마이크로 통역하려면 PC 또는 Chrome 브라우저에서 claude.ai에 로그인한 뒤, 이 페이지 위쪽 메뉴에서 <b>Duplicate(복제)</b>를 눌러 내 계정으로 복사하세요.';
+      if(!items.length) stateEl.textContent='보기 전용 화면입니다. 진행자의 자막을 기다리는 중…';
+    }
+    return;
+  }
+  mic.disabled=false;
+  $('setBtn').hidden=false;$('clear').hidden=false;$('endBtn').hidden=false;
+  stateEl.textContent='눌러서 듣기 시작';
+  // 음성 인식이 문장을 끝내 주지 않아도 쉼(말 끊김)이나 길이로 잘라서 번역
+  const PAUSE_END_MS=1300,PAUSE_MID_MS=2800,SOFT_LEN=90,HARD_LEN=160;
+  // 문장이 끝난 모양(です/ます/。 등)이면 짧은 쉼에도 자르고, 말 중간(て/が/けど 등)이면 더 오래 기다림
+  const endsSentence=t=>/(。|？|！|\?|!|です|ます|ました|でした|ません|でしょう|ください|ですね|ますね|ですか|ますか|よね|ですよ|ますよ|だ|た|ね|よ)\s*$/.test(t.trim());
+  let cutStr='',pauseT=null;
+  const pendingOf=t=>t.startsWith(cutStr)?t.slice(cutStr.length):t.length>cutStr.length?t.slice(cutStr.length):'';
+  const clearLive=()=>{
+    partial='';lastLive='';live.textContent='';liveKo.textContent='';
+    if(liveCtl){liveCtl.abort();liveCtl=null}
+    liveBusy=false;broadcast();
+  };
+  function commitSeg(text,at){
+    const p=pendingOf(text),seg=p.slice(0,at);
+    cutStr=text.slice(0,text.length-p.length+at);
+    clearLive();translate(seg);
+  }
+  d.onPartial(({text})=>{
+    clearTimeout(pauseT);
+    let p=pendingOf(text);
+    if(p.length>SOFT_LEN){
+      let at=-1;
+      for(const m of p.matchAll(/[。？！?!]/g)) if(m.index>=8) at=m.index+1;
+      if(at<0&&p.length>HARD_LEN){const c=p.lastIndexOf('、');at=c>=40?c+1:p.length}
+      if(at>0){commitSeg(text,at);p=pendingOf(text)}
+    }
+    partial=p;live.textContent=p;broadcast();liveTick();
+    if(p.trim()) pauseT=setTimeout(()=>{const q=pendingOf(text);if(q.trim()) commitSeg(text,q.length)},endsSentence(p)?PAUSE_END_MS:PAUSE_MID_MS);
+  });
+  d.onFinal(({text})=>{
+    clearTimeout(pauseT);
+    const rest=pendingOf(text);
+    cutStr='';
+    clearLive();
+    translate(rest);
+  });
+  d.onState(({state,reason})=>{
+    const on=state==='listening';
+    if(on){hosting=true;$('resume').hidden=true;broadcast()}
+    mic.dataset.on=on?'1':'0';
+    mic.setAttribute('aria-label',on?'듣기 멈춤':'듣기 시작');
+    if(on) stateEl.textContent='듣는 중 · 누르면 멈춤';
+    else if(wantListen&&reason!=='viewer_stopped'){
+      // 사용자가 끈 게 아니면 다시 켜기 시도 (화면에 보일 때만)
+      stateEl.textContent='듣기가 끊겨 다시 연결하는 중…';
+      if(document.visibilityState==='visible') setTimeout(startListen,400);
+    }else{wantListen=false;stateEl.textContent='눌러서 듣기 시작'}
+  });
+});
+}
+</script>
+</body>
+</html>
