@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <title>일본어 매일 회화</title>
-<meta name="claude:search" content="한국어 사용자를 위한 일본어 학습 페이지. 히라가나·가타카나 22장(획순, 따라 쓰기, 읽기, 듣기)과 12단계 48챕터(반도체 포토레지스트 업무 4단계 포함)를 단어, 문법, 회화, 확인 시험 순서로 배운다. 초급·중급·고급과 일상, 쇼핑, 길찾기, 취미, 여행·음식, 비즈니스, 반도체 포토레지스트 주제로 나뉜 73개 상황에서 골라 상대와 대사를 주고받는다. 따라 말하기, 골라 말하기, 스스로 말하기, Claude와 자유 대화, 간격 반복 복습과 단어장, SJPT 형식의 자체 제작 모의시험 10회와 가이드 답안이 있고, 마이크나 키보드 음성 입력으로 말하면 상대가 답한다. 단어와 문장을 큰 글씨로 한 장씩 넘겨 보며, 글자 크기를 세 단계로 고른다. 전체 진도를 구불구불한 길로 보여 주고 하던 곳에서 이어 간다. 일본 역 표지판 모양의 주황색 화면. Japanese conversation practice, role play, flashcards.">
+<meta name="claude:search" content="한국어 사용자를 위한 일본어 학습 페이지. 히라가나·가타카나 22장(획순, 따라 쓰기, 읽기, 듣기)과 12단계 60챕터(반도체 포토레지스트 업무 4단계 포함)를 단어, 문법, 회화, 확인 시험 순서로 배운다. 초급·중급·고급과 일상, 쇼핑, 길찾기, 취미, 여행·음식, 비즈니스, 반도체 포토레지스트 주제로 나뉜 97개 상황에서 골라 상대와 대사를 주고받는다. 따라 말하기, 골라 말하기, 스스로 말하기, Claude와 자유 대화, 간격 반복 복습과 단어장, SJPT 형식의 자체 제작 모의시험 10회와 가이드 답안이 있고, 마이크나 키보드 음성 입력으로 말하면 상대가 답한다. 단어와 문장을 큰 글씨로 한 장씩 넘겨 보며, 글자 크기를 세 단계로 고른다. 전체 진도를 구불구불한 길로 보여 주고 하던 곳에서 이어 간다. 일본 역 표지판 모양의 주황색 화면. Japanese conversation practice, role play, flashcards.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
 <style>
@@ -72,7 +72,7 @@ select,input[type=text],textarea{background:var(--bg);border:1.5px solid var(--s
 .talk h3{margin-top:24px}#imp{width:100%;margin-top:10px}.ob{border-bottom:1px solid var(--line)}.one .bub [lang=ja]{font-size:25px}.one .msg{max-width:100%}.one .turn{position:static;max-height:none}.one{min-height:100vh}.turn .ans{font-size:25px}.xb .q{font-size:27px}.pick button{font-size:19px;padding-block:8px}.flash b{font-size:28px}.flash [lang=ja]{font-size:32px}rt{font-size:.55em}
 .learn{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;max-width:900px;margin:auto}
 .lt{display:flex;align-items:center;gap:10px;background:var(--or);color:var(--on);padding:8px 14px;font-size:calc(16px*var(--fs))}.lt b{flex:1}.lt button{background:#fff;color:#1b1612;border:0}.lb{height:8px;background:var(--line)}.lb i{display:block;height:100%;background:var(--ink)}
-.lc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:16px 18px}
+.lc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:16px 14px}
 .lw{font-weight:900!important;line-height:1.25!important;font-size:min(calc((100vw - 40px)/var(--n)),calc(90px*var(--fs)));overflow-wrap:normal;white-space:nowrap}.lr{font-size:calc(30px*var(--fs));line-height:1.4!important}.lp{font-size:calc(20px*var(--fs));color:var(--soft)}
 .lk{font-size:calc(25px*var(--fs));font-weight:700;line-height:1.4}.lx{font-size:calc(18px*var(--fs));line-height:1.65;text-align:left;max-width:34em}.lg [lang=ja]{font-size:calc(34px*var(--fs));line-height:1.7}.ls{font-size:calc(20px*var(--fs));line-height:1.4!important;color:var(--bluet)}
 .le [lang=ja]{font-size:calc(40px*var(--fs));line-height:1.8}.le.mid [lang=ja]{font-size:calc(33px*var(--fs))}.le.long [lang=ja]{font-size:calc(28px*var(--fs))}
@@ -266,12 +266,14 @@ const trk=st=>st>100?0:st<PRST?1:2,TRK=["히라가나·가타카나","일본어 
 const cn=c=>`${c.kana?lvl(c.st)[0]+" ":""}${c.no}장`,nextC=c=>ALLC[ALLC.indexOf(c)+1];
 const nDone=c=>stepsOf(c).filter(([k])=>stepOk(c,k)).length;
 const chap=id=>ALLC.find(c=>c.id===+id), dk=(c,k)=>st.done[`c:${c.id}:${k}`];
-const SET=10, sets=c=>Math.ceil(c.words.length/SET); // 단어는 10개씩 묶는다
-const wset=(c,n)=>c.words.slice((n-1)*SET,n*SET);
-const setOk=(c,n)=>!!(dk(c,"w")||dk(c,"w"+n));
+const SET=10, bsets=c=>Math.ceil(c.base/SET),sets=c=>bsets(c)+Math.ceil((c.words.length-c.base)/SET); // 단어는 10개씩 묶고, 나중에 더한 단어는 따로 묶는다
+const wset=(c,n)=>{const b=bsets(c);return n<=b?c.words.slice((n-1)*SET,Math.min(n*SET,c.base)):c.words.slice(c.base+(n-b-1)*SET,c.base+(n-b)*SET)};
+const setOk=(c,n)=>!!(n<=bsets(c)&&dk(c,"w")||dk(c,"w"+n));
 const setNow=c=>{for(let n=1;n<=sets(c);n++)if(!setOk(c,n))return n;return 0};
 const cOf=l=>CHAPS.find(c=>c.les.includes(l?.id));
-const stepOk=(c,k)=>k==="w"?!setNow(c):k==="k"?!!dk(c,"s")&&c.les.every(x=>st.done[x]):k==="t"?dk(c,"t")?.p>=PASS:!!dk(c,k);
+// 기본 단어를 마치고 다음 순서로 넘어간 장은, 단어가 더해져도 단어 순서를 끝낸 것으로 둔다
+const wOk=c=>{const n=setNow(c);return !n||n>bsets(c)&&!!(dk(c,"g")||dk(c,"s")||dk(c,"t")?.p>=PASS)};
+const stepOk=(c,k)=>k==="w"?wOk(c):k==="k"?!!dk(c,"s")&&c.les.every(x=>st.done[x]):k==="t"?dk(c,"t")?.p>=PASS:!!dk(c,k);
 const chapOk=c=>stepsOf(c).every(([k])=>stepOk(c,k));
 const stepOf=c=>stepsOf(c).find(([k])=>!stepOk(c,k))?.[0]||"";
 // 이어하기: 하던 카드, 퀴즈, 대화의 위치를 이 기기에 남긴다
@@ -288,7 +290,9 @@ const rText=()=>{try{const h=RS?.h;if(!h)return null;
   const l=by(h.slice(2));return l?.lines[RS.i]?[`회화 ${l.ko}`,`대화 ${RS.i+1} / ${l.lines.length}`]:null}catch{return null}};
 // 고른 과정과 다른 과정의 기록은 이어하기로 내지 않는다
 const rHere=()=>{const t=rText(),c=chap(RS?.L?.c||RS?.K?.c)||cOf(by(RS?.h?.slice(2)));return t&&c&&trk(c.st)!==trk(curSt())?null:t};
-const curSt=()=>st.opt.stg||(CHAPS.find(c=>!chapOk(c))||CHAPS[0]).st;
+// 이미 뒤 단계를 배우는 사람은 앞 단계에 새로 생긴 장 때문에 되돌아가지 않는다. 그런 장은 홈에 따로 알린다
+const newCh=c=>c.id>48&&!nDone(c)&&CHAPS.some(x=>x.st>c.st&&trk(x.st)===trk(c.st)&&nDone(x));
+const curSt=()=>st.opt.stg||(CHAPS.find(c=>!chapOk(c)&&!newCh(c))||CHAPS.find(c=>!chapOk(c))||CHAPS[0]).st;
 const curC=()=>{const a=ALLC.filter(c=>c.st===curSt());return a.find(c=>!chapOk(c))||a[0]};
 const WMAP={};CHAPS.forEach(c=>c.words.forEach(w=>WMAP[plain(w.ja)]||={...w,l:{ko:`${c.no}장 단어`}}));
 const cardOf=id=>{if(id.startsWith("w:"))return WMAP[id.slice(2)];const[a,b]=id.split(":"),l=by(a);return l?.lines[b]&&{...l.lines[b],l}};
@@ -335,6 +339,8 @@ const viewToday=()=>{const l=nextL(),t=today(),d=due().length,sg=curSt(),c=curC(
   const wk=(new Date().getDay()+6)%7;
   const TS=[...new Set(TC.map(x=>x.st))],dn=TC.filter(chapOk).length,pct=a=>100*a.reduce((n,x)=>n+nDone(x),0)/a.reduce((n,x)=>n+stepsOf(x).length,0),pc=Math.floor(pct(TC));
   const R=rHere(),same=R&&RS.h===go[0],al=APP&&alm("get")?.cfg,fresh=!R&&!Object.keys(st.done).length;
+  const more=CHAPS.filter(x=>setNow(x)&&wOk(x)).sort((a,b)=>(trk(b.st)===T)-(trk(a.st)===T)||a.no-b.no);
+  const add=CHAPS.filter(x=>newCh(x)&&x.st!==sg);
   const link=(to,b,t,x="")=>`<button class="ln" ${to} ${x}><b>${b}</b><span>${t}</span></button>`;
   return `<section class="plat"><div class="w home"><div class="trk" role="group" aria-label="과정">${["글자","일본어","반도체 PR"].map((n,k)=>`<button data-trk="${k}" aria-pressed="${T===k}">${n}</button>`).join("")}</div>
   <div class="hc"><p>${L[0]} · ${c.no}장</p><h2>${esc(c.ko)}</h2>${steps(c)}</div>
@@ -346,7 +352,7 @@ const viewToday=()=>{const l=nextL(),t=today(),d=due().length,sg=curSt(),c=curC(
   <div class="chl">${ALLC.filter(x=>x.st===sg).map(x=>{const n=nDone(x),q=stepsOf(x);return `<button data-go="c-${x.id}" class="${x===c?"now":""}"><span class="no">${x.no}</span><b>${esc(x.ko)}</b><span class="dt" aria-hidden="true">${q.map(([k])=>`<i class="${stepOk(x,k)?"on":""}"></i>`).join("")}</span><small>${n===q.length?"완료":x===c?`지금 ${n}/${q.length}`:n?`${n}/${q.length}`:"아직"}</small></button>`}).join("")}</div>
   <details class="all"><summary>다른 단계 고르기</summary><h3>글자</h3><div class="lv">${KLV.map((x,k)=>stBtn(x,k+100)).join("")}</div><h3>일본어 과정</h3><div class="lv">${LEVELS.slice(0,PRST-1).map(stBtn).join("")}</div><h3>반도체 PR 업무</h3><div class="lv">${LEVELS.slice(PRST-1).map((x,k)=>stBtn(x,k+PRST-1)).join("")}</div></details>${T?"":`<details class="all"><summary>${L[0]} 표 보기</summary>${kChart(sg-101)}</details>`}</div></section>
   <section class="sec"><div class="w"><h2>${streak?`${streak}일째 이어 가는 중`:"이번 주"}</h2><div class="dots">${[..."월화수목금토일"].map((c,k)=>`<i class="${act(dayKey(k-wk))?"on":""} ${k===wk?"now":""}">${c}</i>`).join("")}</div>
-  <div class="lnk">${link('data-go="review"',"복습",d?`${d}개 남음`:"오늘은 없음",d?"":"disabled")}${link('data-go="talks"',"주제별 회화",`${LESSONS.length}개 상황`)}${al?link('data-go="more"',"아침 알람",al.on?`${dayTxt(al.days)} ${hm(al)}`:"꺼짐"):""}<span class="noapp">${link(`data-free="${l.id}"`,"Claude와 자유 대화","대본 없이 말하기")}</span></div>
+  <div class="lnk">${link('data-go="review"',"복습",d?`${d}개 남음`:"오늘은 없음",d?"":"disabled")}${add.length?link(`data-go="c-${add[0].id}"`,"새로 추가된 장",`${add.length}개, ${add[0].no}장부터`):""}${more.length?link(`data-go="l-${more[0].id}-w${setNow(more[0])}"`,"새로 추가된 단어",`${more.length}개 장, ${more[0].no}장부터`):""}${link('data-go="talks"',"주제별 회화",`${LESSONS.length}개 상황`)}${al?link('data-go="more"',"아침 알람",al.on?`${dayTxt(al.days)} ${hm(al)}`:"꺼짐"):""}<span class="noapp">${link(`data-free="${l.id}"`,"Claude와 자유 대화","대본 없이 말하기")}</span></div>
   <details class="all noapp"><summary>내 상황으로 연습하기</summary><p class="note">내일 있을 회의나 전화를 적으면 Claude가 상대역을 맡습니다. 회사 기밀은 적지 마세요.</p>
   <form id="own" class="row"><input type="text" id="topic" maxlength="300" required placeholder="예: 고객사에 감도 평가 일정이 늦어진다고 설명하기" aria-label="연습할 상황"><select id="lv" aria-label="난이도">${STAGES.map((s,k)=>`<option value="${k+1}" ${st.opt.lv===k+1?"selected":""}>${s[0]} (${s[2]})</option>`).join("")}</select><button class="main">대화 시작</button></form></details></div></section>`};
 const act=k=>{const d=st.days[k];return !!d&&d.n+d.s+d.r+d.f>0};
@@ -403,7 +409,7 @@ const viewChap=()=>{const c=chap(S.c),k=S.tab,L=lvl(c.st),e=dk(c,k),n=nextC(c),r
     b=k==="a"?`<h3>${c.rule?"규칙과 단어 카드":`글자 카드 ${W}`}</h3><p class="note">${c.rule?"설명을 읽고 소리의 길이를 비교하며 따라 읽으세요.":"획순을 보고 손가락으로 따라 쓰면서 소리를 익힙니다."}</p>`:k==="b"?`<h3>읽기 퀴즈</h3><p class="note">${c.rule?"단어를 보고 알맞은 소리를":"글자를 보고 소리를"} 고릅니다.${e?` 최고 정답률은 ${e.p}%입니다.`:""}</p>`:`<h3>듣기 퀴즈</h3><p class="note">소리를 듣고 ${c.rule?"맞는 표기를":"글자를"} 고릅니다.${e?` 최고 정답률은 ${e.p}%입니다.`:""}</p>`;
     b+=`<div class="row">${k==="a"?ln("a","하나씩 보기",1):go(k,"시작하기",1)}${nx(m[0],m[1])}</div>`+(c.items.length?`<h3>눌러서 소리 듣기</h3><div class="kc">${c.items.map(kBtn).join("")}</div>`:`<ul class="list">${ruleW(c).map(x=>`<li>${jaBlock(x.ja)}<span>${esc(x.h)}, ${esc(x.ko)}</span>${sayBtn(x.ja)}</li>`).join("")}</ul>`)}
   else if(k==="w")b=`<h3>단어 ${c.words.length}개</h3><p class="note">카드를 한 장씩 넘기며 소리 내어 읽고, 퀴즈로 확인하세요. 퀴즈를 마친 단어는 내일부터 복습에 나옵니다.</p>
-    <ul class="list xp">${[...Array(sets(c))].map((_,i)=>{const N=i+1,d=dk(c,"w"+N);return row(`${setOk(c,N)?"✓ ":""}${N}묶음`,`단어 ${wset(c,N).length}개${d?`, 최고 정답률 ${d.p}%`:""}`,`${ln("w"+N,"하나씩 보기",1)}${go("w"+N,"퀴즈")}`)}).join("")}</ul><div class="row">${nx("g","문법")}</div>
+    <ul class="list xp">${[...Array(sets(c))].map((_,i)=>{const N=i+1,d=dk(c,"w"+N);return row(`${setOk(c,N)?"✓ ":""}${N}묶음${N>bsets(c)?" <small>추가 단어</small>":""}`,`단어 ${wset(c,N).length}개${d?`, 최고 정답률 ${d.p}%`:""}`,`${ln("w"+N,"하나씩 보기",1)}${go("w"+N,"퀴즈")}`)}).join("")}</ul><div class="row">${nx("g","문법")}</div>
     ${all("단어 전체 목록",`<ul class="list">${c.words.map(w=>`<li>${jaBlock(w.ja)}<span>${esc(w.ko)}</span>${sayBtn(w.ja)}</li>`).join("")}</ul>`)}`;
   else if(k==="g")b=`<h3>문법 ${c.gram.length}개</h3><p class="note">설명과 예문을 한 장씩 본 다음, 빈칸 채우기와 어순 맞추기 ${c.gram.length*5}문제를 풉니다.${e?` 최고 정답률은 ${e.p}%입니다.`:""}</p><div class="row">${ln("g","하나씩 보기",1)}${go("g","문법 연습")}${nx("k","회화")}</div>
     ${c.gram.map((g,i)=>all(`${i+1}. ${ruby(g.p)} <small>${esc(g.ko)}</small>`,`<p>${esc(g.ex)}</p><ul class="list">${g.e.map(x=>`<li>${jaBlock(x.ja)}<span>${esc(x.ko)}</span>${sayBtn(x.ja)}</li>`).join("")}</ul>`)).join("")}`;
@@ -425,7 +431,7 @@ app.addEventListener("pointermove",e=>{if(ink&&$("#pad"))ink.setAttribute("d",in
 for(const t of ["pointerup","pointercancel"])app.addEventListener(t,()=>ink=null);
 
 /* ---------- 진도 길: 모든 챕터를 구불구불한 길 하나로 ---------- */
-const RW=360,RH=92,rdRows=()=>[...KLV.map((_,k)=>k+101),...LEVELS.map((_,k)=>k+1)].flatMap(s=>{const a=ALLC.filter(c=>c.st===s),o=[],m=a.length>6?6:4;for(let i=0;i<a.length;i+=m)o.push({s,a:a.slice(i,i+m),first:!i});return o});
+const RW=360,RH=92,rdRows=()=>[...KLV.map((_,k)=>k+101),...LEVELS.map((_,k)=>k+1)].flatMap(s=>{const a=ALLC.filter(c=>c.st===s),o=[],m=a.length>6?6:a.length;for(let i=0;i<a.length;i+=m)o.push({s,a:a.slice(i,i+m),first:!i});return o});
 const viewRoad=()=>{const now=curC(),sel=chap(S.rd)||now,R=rdRows(),P=[];
   R.forEach((r,y)=>{const n=r.a.length,l=50,w=RW-2*l;r.a.forEach((c,i)=>{const u=n>1?i/(n-1):.5,x=y%2?RW-l-w*u:l+w*u;P.push({c,x,y:y*RH+58+(i%2?9:-5),row:y})})});
   // 이웃한 두 역을 잇는 길. 줄이 바뀌는 곳은 바깥으로 크게 돈다
@@ -462,7 +468,7 @@ const viewLearn=()=>{const L=S.L,c=chap(L.c),a=cardsOf(L),x=a[L.i],q=L.k==="a"?"
   return `<div class="learn">${top}<div class="lc" id="lc">${b}</div><div class="lf"><button data-a="lprev" ${L.i?"":"disabled"}>이전</button>${x.ja?`<button data-say="${esc(x.ja)}">듣기</button>`:""}<button class="main" id="ln" data-a="lnext">다음</button></div></div>`};
 
 /* ---------- 알람: 안드로이드 앱에서만. 실제 울림은 앱(Alarm.java)이 맡고 여기서는 설정만 바꾼다 ---------- */
-const VER="1.3", BUILD=4; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
+const VER="1.4", BUILD=5; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
 const alm=(c,a="")=>{try{return JSON.parse(window.KaiwaApp.alarm(c,a))}catch{return null}};
 const DAYS=["일","월","화","수","목","금","토"],AGAIN=[0,5,10,15,30],SND=[["alarm","알람음"],["chime","짧은 알림음"],["vib","진동만"]];
 const hm=c=>`${c.h<12?"오전":"오후"} ${c.h%12||12}:${String(c.m).padStart(2,"0")}`;
