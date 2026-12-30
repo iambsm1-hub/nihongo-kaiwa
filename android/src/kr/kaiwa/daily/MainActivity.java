@@ -171,7 +171,57 @@ public class MainActivity extends Activity {
     send("sr", "permission", r.length > 0 && r[0] == PackageManager.PERMISSION_GRANTED ? "yes" : "no");
   }
 
+  private android.media.MediaRecorder mic;
+  private android.media.MediaPlayer play;
+  private java.io.File voice() { return new java.io.File(getCacheDir(), "mine.m4a"); }
+
+  /** 섀도잉에서 내 목소리를 녹음하고 다시 튼다. 파일은 하나만 두고 덮어쓰며 기기 밖으로 보내지 않는다. */
+  private synchronized String record(String cmd) {
+    if (cmd.equals("start")) {
+      if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+        ui.post(new Runnable() { @Override public void run() { requestPermissions(new String[] {Manifest.permission.RECORD_AUDIO}, 1); } });
+        return "ask";
+      }
+      stopMine(); stopMic();
+      android.media.MediaRecorder m = new android.media.MediaRecorder();
+      try {
+        m.setAudioSource(android.media.MediaRecorder.AudioSource.VOICE_COMMUNICATION); // 스피커로 나온 원음을 줄여 준다
+        m.setOutputFormat(android.media.MediaRecorder.OutputFormat.MPEG_4);
+        m.setAudioEncoder(android.media.MediaRecorder.AudioEncoder.AAC);
+        m.setAudioSamplingRate(44100);
+        m.setAudioEncodingBitRate(96000);
+        m.setOutputFile(voice().getPath());
+        m.prepare();
+        m.start();
+        mic = m;
+        return "ok";
+      } catch (java.io.IOException | RuntimeException e) { m.release(); return "fail"; }
+    }
+    if (cmd.equals("stop")) return stopMic() ? "ok" : "fail";
+    stopMine();
+    if (!cmd.equals("play")) return "ok";
+    final android.media.MediaPlayer p = new android.media.MediaPlayer();
+    try {
+      p.setDataSource(voice().getPath());
+      p.setOnCompletionListener(new android.media.MediaPlayer.OnCompletionListener() { @Override public void onCompletion(android.media.MediaPlayer x) { send("rec", "done", ""); } });
+      p.setOnErrorListener(new android.media.MediaPlayer.OnErrorListener() { @Override public boolean onError(android.media.MediaPlayer x, int a, int b) { send("rec", "done", ""); return true; } });
+      p.prepare();
+      p.start();
+      play = p;
+      return "ok";
+    } catch (java.io.IOException | RuntimeException e) { p.release(); return "fail"; }
+  }
+  private synchronized boolean stopMic() {
+    if (mic == null) return false;
+    boolean ok = true;
+    try { mic.stop(); } catch (RuntimeException e) { ok = false; } // 너무 짧으면 파일이 만들어지지 않는다
+    mic.release(); mic = null;
+    return ok;
+  }
+  private synchronized void stopMine() { if (play != null) { play.release(); play = null; } }
+
   private class Bridge {
+    @JavascriptInterface public String record(String cmd) { return MainActivity.this.record(cmd); }
     /** 화면에 펼칠 내용: 내려받은 새 내용 또는 앱에 든 내용. */
     @JavascriptInterface public String page() throws java.io.IOException {
       String h = updater.page();
@@ -221,7 +271,7 @@ public class MainActivity extends Activity {
 
   @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); web.saveState(b); }
   @Override public void onBackPressed() { if (web.canGoBack()) web.goBack(); else super.onBackPressed(); }
-  @Override protected void onPause() { super.onPause(); if (tts != null) tts.stop(); if (sr != null) sr.cancel(); send("sr", "error", "quiet"); }
+  @Override protected void onPause() { super.onPause(); stopMic(); stopMine(); if (tts != null) tts.stop(); if (sr != null) sr.cancel(); send("sr", "error", "quiet"); }
   @Override protected void onDestroy() {
     if (tts != null) { tts.shutdown(); tts = null; }
     if (sr != null) { sr.destroy(); sr = null; }
