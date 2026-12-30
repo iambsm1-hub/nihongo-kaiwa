@@ -309,20 +309,21 @@ let kt;const kbTalk=()=>{S.kbv=true;S.voice=true;hush();const e=$("#say");if(e){
 const kbInput=()=>{hearT=Date.now();clearTimeout(kt);if(!S.kbv||engine())return;const at=spot();kt=setTimeout(()=>{const t=$("#say")?.value.trim();if(t&&S.kbv&&!S.wait&&at===spot()){S.draft="";heard(t)}},5000)};
 const MIC='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 const paint=()=>{if(rec&&rec.live!==hearL){hearL=rec.live;if(hearL)hearT=Date.now()}document.querySelectorAll("[data-a=mic]").forEach(b=>{const lab=rec?"듣는 중… 손을 떼면 끝":engine()?"누르고 있는 동안 말하기":"키보드로 말하기";b.innerHTML=MIC;b.setAttribute("aria-label",lab);b.title=lab;b.classList.toggle("rec",!!rec)});$("#ft")?.classList.toggle("on",S.kbv&&!engine());const l=$("#live");if(l){l.className=!rec&&!(S.kbv&&!engine()&&$("#say"))?"gd":"note";l.textContent=rec?rec.live||"일본어로 말하세요.":S.kbv&&!engine()&&$("#say")?KB:engine()&&$("[data-a=mic]:not(:disabled)")?"마이크 버튼을 누르고 있는 동안 말하세요.":!engine()&&$("#say")?"마이크 버튼을 누르면 키보드가 열립니다. 키보드의 마이크로 말하세요.":""}};
-const finish=r=>{if(rec!==r)return;clearTimeout(r.t);rec=null;paint();const g=(r.got||r.live).trim();if(r.dead)return;if(g)r.cb(g);else{S.voice=false;if(!r.auto&&!r.why)toast("소리가 들리지 않았습니다. 다시 눌러 말해 보세요.")}if(r.why)toast(r.why);if($("#vs")||!engine())draw();r.end?.()};
+const finish=r=>{if(rec!==r)return;clearTimeout(r.t);rec=null;paint();const g=(r.got||r.live).trim();if(r.dead)return;if(g)r.cb(g);else{S.voice=false;if(!r.auto&&!r.why)toast(r.hold&&Date.now()-r.t0<900?"버튼을 누르고 있는 동안 말하세요. 손을 떼면 끝납니다.":"소리가 들리지 않았습니다. 다시 눌러 말해 보세요.")}if(r.why)toast(r.why);if($("#vs")||!engine())draw();r.end?.()};
 const stopMic=dead=>{const r=rec;if(!r)return;if(dead){r.dead=true;rec=null;paint()}try{r.stop()}catch{}};
 const listen=(cb,auto,hold)=>{if(rec)return stopMic();npHush();hush();const k=engine();if(!k){toast(NOMIC);return}
-  const r=rec={cb,auto,hold,got:"",live:"",why:"",kind:k};
-  if(k==="sr"){const x=new SR();x.lang="ja-JP";x.interimResults=true;x.continuous=true;r.stop=()=>x.stop();
+  const r=rec={cb,auto,hold,got:"",live:"",why:"",kind:k,t0:Date.now()};
+  const dic=()=>{r.kind="dict";r.stop=()=>dict.stop().then(()=>finish(r),()=>finish(r));
+    dict.start({language:"ja"}).catch(e=>{const c=e?.code;if(c==="unavailable"||c==="not_granted"){dOff=true;r.why=c==="unavailable"?"받아쓰기가 이 계정이나 일본어를 지원하지 않습니다. "+(engine()?"‘말하기’를 다시 눌러 주세요.":NOMIC):APP?"마이크 사용이 거절되어 있습니다. 휴대전화 설정의 앱 권한에서 마이크를 허용해 주세요.":"마이크 사용이 거절되어 있습니다. 아티팩트의 권한(Permissions) 메뉴에서 허용해 주세요.";micWhy=r.why}
+      else if(c!=="stopped"&&c!=="dismissed")r.why=c==="ask"?"처음 한 번만 마이크 허용이 필요합니다. ‘허용’을 고른 뒤 버튼을 다시 누르세요.":c==="network"?"음성 인식 서버에 연결하지 못했습니다. 인터넷 연결을 확인하세요.":c==="language"?"휴대전화에 일본어 음성 인식이 없습니다. 음성 인식 설정에서 일본어를 추가하세요.":"마이크를 시작하지 못했습니다 ("+c+"). 잠시 후 다시 눌러 주세요.";finish(r)})};
+  if(k==="sr"){const x=new SR();let up=false;x.lang="ja-JP";x.interimResults=true;x.continuous=true;r.stop=()=>{up=true;x.stop()};
     x.onresult=e=>{let g="",p="";for(const v of e.results){const t=v[0].transcript.trim();if(!t)continue;if(v.isFinal){if(g&&t.startsWith(g))g=t;else if(!g.endsWith(t))g+=t}else p=t}
       r.got=g;r.live=p.startsWith(g)?p:g+p;clearTimeout(r.t);if(!r.hold)r.t=setTimeout(()=>{if(rec===r)r.stop()},GAP);paint()};
-    x.onerror=e=>{const c=e.error;if(/not-allowed|service-not/.test(c)){srOff=true;micWhy="브라우저가 마이크를 막았습니다 ("+c+").";r.why=engine()?"다른 마이크 방식으로 바꿨습니다. ‘말하기’를 다시 눌러 주세요.":NOMIC}
+    x.onerror=e=>{const c=e.error;if(/not-allowed|service-not/.test(c)){srOff=true;micWhy="브라우저가 마이크를 막았습니다 ("+c+").";if(engine())r.sw=true;else r.why=NOMIC}
       else if(c==="audio-capture")r.why=micWhy="연결된 마이크를 찾지 못했습니다.";else if(c==="network")r.why=micWhy="브라우저의 음성 인식 서버에 연결하지 못했습니다. 회사망이 막고 있을 수 있습니다.";
       else if(c==="language-not-supported"){srOff=true;r.why=micWhy="이 브라우저는 일본어 인식을 지원하지 않습니다."}};
-    x.onend=()=>finish(r);try{x.start()}catch(e){r.why="마이크를 시작하지 못했습니다.";finish(r)}}
-  else{r.stop=()=>dict.stop().then(()=>finish(r),()=>finish(r));
-    dict.start({language:"ja"}).catch(e=>{const c=e?.code;if(c==="unavailable"||c==="not_granted"){dOff=true;r.why=c==="unavailable"?"받아쓰기가 이 계정이나 일본어를 지원하지 않습니다. "+(engine()?"‘말하기’를 다시 눌러 주세요.":NOMIC):APP?"마이크 사용이 거절되어 있습니다. 휴대전화 설정의 앱 권한에서 마이크를 허용해 주세요.":"마이크 사용이 거절되어 있습니다. 아티팩트의 권한(Permissions) 메뉴에서 허용해 주세요.";micWhy=r.why}
-      else if(c!=="stopped"&&c!=="dismissed")r.why=c==="ask"?"마이크 사용을 허용한 다음 버튼을 다시 누르고 말하세요.":c==="network"?"음성 인식 서버에 연결하지 못했습니다. 인터넷 연결을 확인하세요.":c==="language"?"휴대전화에 일본어 음성 인식이 없습니다. 음성 인식 설정에서 일본어를 추가하세요.":"마이크를 시작하지 못했습니다 ("+c+"). 잠시 후 다시 눌러 주세요.";finish(r)})}
+    x.onend=()=>{if(!r.sw||rec!==r)return finish(r);r.sw=false;if(!up)return dic();finish(r)};try{x.start()}catch(e){r.why="마이크를 시작하지 못했습니다.";finish(r)}}
+  else dic();
   paint()};
 use("dictation").then(d=>{if(!d)return;dict=d;
   const quiet=r=>{clearTimeout(r.t);if(!r.hold)r.t=setTimeout(()=>{if(rec===r)r.stop()},GAP)}; // 말이 4초 멈추면 끝낸다
@@ -656,7 +657,7 @@ const viewLearn=()=>{const L=S.L,c=chap(L.c),a=cardsOf(L),x=a[L.i],q=L.k==="a"?"
   return `<div class="learn">${top}<div class="lc" id="lc">${b}</div><div class="lf"><button data-a="lprev" ${L.i?"":"disabled"}>이전</button>${x.ja?`<button data-say="${esc(x.ja)}">듣기</button>`:""}<button class="main" id="ln" data-a="lnext">다음</button></div></div>`};
 
 /* ---------- 알람: 안드로이드 앱에서만. 실제 울림은 앱(Alarm.java)이 맡고 여기서는 설정만 바꾼다 ---------- */
-const VER="1.12", BUILD=14; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
+const VER="1.12.1", BUILD=15; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
 const alm=(c,a="")=>{try{return JSON.parse(window.KaiwaApp.alarm(c,a))}catch{return null}};
 const DAYS=["일","월","화","수","목","금","토"],AGAIN=[0,5,10,15,30],SND=[["alarm","알람음"],["chime","짧은 알림음"],["vib","진동만"]];
 const hm=c=>`${c.h<12?"오전":"오후"} ${c.h%12||12}:${String(c.m).padStart(2,"0")}`;
@@ -881,7 +882,7 @@ const shCmp=async only=>{const l=lesson().lines[S.i];if(!l||!S.mine)return;hush(
   if(!only){const w=await speak(l.ja,true);if(my!==shq)return;if(w==="stop")return shKill();await nap(350)}if(my!==shq)return;await minePlay();if(my===shq){S.sh="";draw()}};
 const shEnd=async()=>{if(S.sh!=="rec")return;const my=++shq;S.sh="";let ok=false;try{ok=await recStop()}catch{}if(my!==shq)return;S.mine=ok;if(!ok)toast("녹음된 소리가 없습니다. 다시 눌러 말해 보세요.");draw();if(ok)shCmp()};
 const shRec=async()=>{if(S.sh==="rec"){shEnd();return}const l=lesson().lines[S.i];if(!l)return;hush();await stopP;await nap(120);const my=shq;
-  try{await recStart()}catch(e){if(e==="stop")return;toast(e==="ask"?"마이크 사용을 허용한 다음 녹음 버튼을 다시 누르세요.":e?.name==="NotFoundError"?"연결된 마이크를 찾지 못했습니다.":APP?"녹음을 시작하지 못했습니다. 잠시 뒤 다시 눌러 주세요.":"이 화면에서는 녹음할 수 없습니다. 마이크를 허용했는지 확인하세요. 소리를 들으며 따라 말하는 연습은 그대로 할 수 있습니다.");return}
+  try{await recStart()}catch(e){if(e==="stop")return;toast(e==="ask"?"처음 한 번만 마이크 허용이 필요합니다. ‘허용’을 고른 뒤 녹음 버튼을 다시 누르세요.":e?.name==="NotFoundError"?"연결된 마이크를 찾지 못했습니다.":APP?"녹음을 시작하지 못했습니다. 잠시 뒤 다시 눌러 주세요.":"이 화면에서는 녹음할 수 없습니다. 마이크를 허용했는지 확인하세요. 소리를 들으며 따라 말하는 연습은 그대로 할 수 있습니다.");return}
   S.sh="rec";S.mine=false;draw();const lim=setTimeout(()=>my===shq&&shEnd(),25000);
   if(st.opt.ov!==false){await nap(250);if(my!==shq)return clearTimeout(lim);const w=await speak(l.ja,true);if(my!==shq)return clearTimeout(lim);if(w!=="stop")setTimeout(()=>{if(my===shq)shEnd()},1500)}};
 const shView=l=>{const c=l.lines[S.i],n=l.lines.length;if(!c)return `<p class="cue">섀도잉을 마쳤습니다</p><p class="note">문장 ${n}개를 따라 말했습니다. 이제 대본 없이 말해 보세요.</p><div class="row"><button class="main" data-m="self">스스로 말하기</button><button data-m="shadow">처음부터 다시</button></div>`;
@@ -1052,7 +1053,7 @@ const pStop=()=>{if(S.P){clearInterval(S.P.iv);S.P.run++;if(S.P.ph==="talk"||S.P
 const pGo=()=>{const P=S.P;hush();clearInterval(P.iv);Object.assign(P,{ph:"talk",text:"",fails:0,t0:Date.now(),r:null});P.run++;draw();scrollTo(0,0);P.iv=setInterval(()=>{if(S.P!==P||P.ph!=="talk")return clearInterval(P.iv);const l=PT-(Date.now()-P.t0)/1000,a=$("#pct"),b=$("#pcb");if(a)a.textContent=Math.max(0,Math.ceil(l))+"초";if(b)b.style.width=Math.max(0,100*l/PT)+"%";if(l<=0)pEnd()},300);if(engine())pRec()};
 const pRec=()=>{const P=S.P;if(rec||P?.ph!=="talk"||S.view!=="pres")return;const my=P.run,t0=Date.now();
   listen(t=>{if(S.P===P&&P.run===my){P.text+=t;const e=$("#ptx");if(e)e.textContent=P.text}},true,true);if(!rec)return pMic();rec.exam=true;
-  rec.end=()=>{if(S.P!==P||P.run!==my||P.ph!=="talk")return;if(Date.now()-t0<700&&++P.fails>3)return pMic();if(APP||engine()==="sr")setTimeout(pRec,200);else pMic()};pMic()};
+  const r=rec;rec.end=()=>{if(S.P!==P||P.run!==my||P.ph!=="talk")return;if(r.why)return pMic();if(Date.now()-t0<700&&++P.fails>3)return pMic();if(APP||engine()==="sr")setTimeout(pRec,200);else pMic()};pMic()};
 const pMic=()=>{const b=$("[data-a=pmic]");if(b)b.hidden=!!rec};
 const pEnd=()=>{const P=S.P;if(P?.ph!=="talk")return;clearInterval(P.iv);P.ph="fin";P.used=Math.min(PT,Math.round((Date.now()-P.t0)/1000));P.text+=$("#psay")?.value.trim()||"";let once=false;const my=P.run;
   const go=()=>{if(once||S.P!==P||P.run!==my)return;once=true;P.ph="end";P.r=pOf().p.map(x=>inc(P.text,x[0]));today().n++;if(P.text){const n=P.r.filter(x=>x>=60).length;P.r.forEach((x,i)=>{if(x<60)missId(`t:${P.id}:${i}`)});doneP("t:"+P.id,n*25);runMark("t-"+P.id)}else save();draw();scrollTo(0,0)};
