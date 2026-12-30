@@ -224,5 +224,5 @@ const NUMQ = (() => {
     ["pr", "ばらつき~は{}です。", "산포는 {}입니다.", [["%", "%"]], () => [pc()]],
     ["pr", "回転数[かいてんすう]~は{}です。", "회전수는 {}입니다.", [["rpm", "rpm"]], () => [r(1000, 3500, 100)]]
   ].map(([k, ja, ko, u, f]) => ({ k, make: () => { const v = f().map(String), y = v.map((x, i) => NUMK(+x === 0 || x.includes(".") ? x : +x, u[i][0])).join("");
-    return { u, v, ja: ja.replace("{}", y), y, w: ja.replace("{}", v.map((x, i) => x + u[i][0]).join("")), ko: ko.replace("{}", v.map((x, i) => x + u[i][1]).join(" ")), ask: ko }; } }));
+    return { k, u, v, ja: ja.replace("{}", y), y, w: ja.replace("{}", v.map((x, i) => x + u[i][0]).join("")), ko: ko.replace("{}", v.map((x, i) => x + u[i][1]).join(" ")), ask: ko }; } }));
 })();

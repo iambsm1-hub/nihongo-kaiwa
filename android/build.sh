@@ -12,11 +12,11 @@ N=$(sed -nE 's/.*const VER="[^"]+", BUILD=([0-9]+);.*/\1/p' ../index.html); [ -n
 cp -r res out/res
 # 업데이트 주소는 update-url.txt에 적는다(끝에 / 포함). 비어 있으면 자동 업데이트를 하지 않는다
 echo "<?xml version=\"1.0\" encoding=\"utf-8\"?><resources><string name=\"update_url\">$(cat update-url.txt)</string><integer name=\"content\">$N</integer></resources>" > out/res/values/update.xml
-mkdir -p out/gen; aapt package -f -m -J out/gen -M AndroidManifest.xml -S out/res -I $J
+mkdir -p out/gen; aapt package -f -m -J out/gen -M AndroidManifest.xml -S out/res -I $A34
 javac -nowarn -source 8 -target 8 -bootclasspath "$A34:$J" -d out/classes src/kr/kaiwa/daily/*.java out/gen/kr/kaiwa/daily/R.java 2>&1 | { grep -v -i "picked\|warning" || true; }
 [ -f out/classes/kr/kaiwa/daily/Alarm.class ]
 dalvik-exchange --dex --min-sdk-version=24 --output=out/dex/classes.dex out/classes
-aapt package -f -M AndroidManifest.xml -S out/res -A out/assets -I $J -F out/raw.apk
+aapt package -f -M AndroidManifest.xml -S out/res -A out/assets -I $A34 -F out/raw.apk
 (cd out/dex && aapt add ../raw.apk classes.dex >/dev/null)
 zipalign -f 4 out/raw.apk out/aligned.apk
 apksigner sign --ks key/kaiwa.jks --ks-pass file:key/password.txt --out kaiwa.apk out/aligned.apk

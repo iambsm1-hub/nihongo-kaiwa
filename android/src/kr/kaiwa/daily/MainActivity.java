@@ -262,6 +262,12 @@ public class MainActivity extends Activity {
 
   private class Bridge {
     @JavascriptInterface public String backup(String cmd, String data) { return MainActivity.this.backup(cmd, data); }
+    /** 화면을 끄고 듣기: start, stop, status. 늘 현재 상태를 돌려준다. */
+    @JavascriptInterface public String player(String cmd, String data) {
+      if (cmd.equals("start")) Player.start(getApplicationContext(), data);
+      else if (cmd.equals("stop")) Player.stop();
+      return Player.status();
+    }
     @JavascriptInterface public void widget(String json) { Widget.set(getApplicationContext(), json); }
     @JavascriptInterface public String record(String cmd) { return MainActivity.this.record(cmd); }
     /** 화면에 펼칠 내용: 내려받은 새 내용 또는 앱에 든 내용. */
