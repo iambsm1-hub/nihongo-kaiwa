@@ -5632,13 +5632,13 @@ let hearT=0,hearL="";
 const exPlay=async()=>{const e=S.ex,at=spot();e.t0=0;e.see=false;let w="";for(const x of e.say){w=await speak(x,true);if(w||at!==spot())break}
   if(S.ex!==e||at!==spot()||w==="stop")return;e.t0=Date.now();hearT=0;if(w){e.see=true;draw()}live(at)};
 const exAns=t=>{const e=S.ex,c=lesson().lines[S.i];if(!e||!c)return;e.log.push({i:S.i,t,s:t?score(t,c.ja):0,ms:e.t0?Math.max(0,(t&&hearT||Date.now())-e.t0):0});next()};
-const heard=t=>{if(S.view==="quiz"&&kq()?.t==="s"){S.res={t,s:score(t,kq().ja)};S.draft="";draw();return}
+const heard=t=>{if(S.view==="quiz"&&kq()?.t==="s"){S.res={t,...matchOf(t,kq().ja)};S.draft="";draw();return}
   if(S.view!=="talk")return;S.voice=true;
   if(S.mode==="free")return send(t);
   if(S.mode==="exam")return exAns(t);
   if(S.sq){S.res={t,s:Math.max(...S.sq.a.map(x=>score(t,x.ja)))};draw();down();return}
-  const c=lesson().lines[S.i];if(!c)return;const r=S.res={t,s:score(t,c.ja)};draw();down();
-  if(r.s>=100)setTimeout(()=>{if(S.view==="talk"&&S.res===r)next()},1600);else judge()};
+  const c=lesson().lines[S.i];if(!c)return;const r=S.res={t,...matchOf(t,c.ja)};draw();down();
+  if(r.s>=100)setTimeout(()=>{if(S.view==="talk"&&S.res===r)next()},r.v?3500:1600);else judge()};
 
 /* ---------- 채점: 글자 유사도(편집 거리) ---------- */
 const norm=s=>hira(s.normalize("NFKC")).toLowerCase().replace(/[\s。、！？!?,.・「」~]/g,"");
@@ -5649,10 +5649,29 @@ const sim=(a,b)=>{a=norm(a);b=norm(b);if(!a||!b)return 0;const P=[[...Array(b.le
 // 음성 인식은 三十二ナノメートル을 32nm처럼 적기도 해서, 한자 숫자와 단위를 같은 표기로 바꿔서도 견준다
 const kNum=w=>{if(!/[十百千]/.test(w))return [...w].map(c=>"〇一二三四五六七八九".indexOf(c)).join("");let n=0,d=0;for(const c of w){const u={十:10,百:100,千:1000}[c];if(u){n+=(d||1)*u;d=0}else d=d*10+"〇一二三四五六七八九".indexOf(c)}return String(n+d)};
 const uni=s=>s.normalize("NFKC").replace(/[〇一二三四五六七八九十百千]+/g,kNum).replace(/ナノメートル|ナノメーター/g,"nm").replace(/ミリジュール/g,"mj").replace(/パーセント/g,"%").replace(/プラスマイナス/g,"±");
-const score=(t,src)=>{src=WILD.get(src)||src;return Math.max(sim(t,plain(src)),sim(t,src.replace(RB,"$2")),sim(uni(t),uni(plain(src))))};
+// 뜻이 같은 표현을 한 가지 꼴로 맞춘다. 두 문장에 똑같이 적용해 견주기만 하므로 결과가 바른 일본어일 필요는 없다
+// SAME: 격식이 비슷한 표현, KEI: 뜻은 같고 정중한 정도가 다른 표현. 긍정과 부정, 현재와 과거는 섞지 않는다
+const rules=a=>a.map(([p,r])=>[new RegExp(p,"g"),r]);
+const SAME=rules([["下さ","くださ"],["致し","いたし"],["頂","いただ"],["出来","でき"],["[分解判]か(?=[らりるっ])","わか"],["無([いかく])","な$1"],["良([いかく])","よ$1"],["よい","いい"],["知れ","しれ"],
+  ["では","じゃ"],["ありませんでした","なかったです"],["ありません","ないです"],["([てで])い(?=ます|ました|ません|る|た(?!だ)|て|な)","$1"],
+  ["([っし])とき(?=ます|ました|ましょう)","$1ておき"],["ちゃい(?=ます|ました)","てしまい"],["ちゃ(?=いけ|だめ)","ては"],
+  ...["かき","がぎ","さし","たち","なに","ばび","まみ","らり","わい"].flatMap(([a,b])=>[[a+"ないです",b+"ません"],[a+"なかったです",b+"ませんでした"]]),
+  ["([えけげせてでねべめれいきぎじちにびみりし見出来寝着])ないです","$1ません"],["([えけげせてでねべめれいきぎじちにびみりし見出来寝着])なかったです","$1ませんでした"],
+  ["な(?:ければ|くては|くちゃ|きゃ|いと)(?:なりません|いけません|だめです)","なければなりません"],["([てじ][はゃ])(?:なりません|だめです)","$1いけません"],
+  ["(です|ます|ました|でした|ません|でしょう)(?:けれども|けれど|けども|けど)","$1が"],["けれども|けれど|けども","けど"],["のです","んです"],
+  ["すいません","すみません"],["とっても|すごく","とても"],["やっぱり","やはり"],["っていう","という"],["ちょっと|少し","すこし"],["私|わたくし","わたし"]]);
+const KEI=rules([["本日","今日"],["でしょうか","ですか"],["ませんですか","ませんか"],["でございます","です"],["ございません","ありません"],["いたし(?=ます|ました|ません)","し"],["おります","います"],["おりました","いました"],["おりません","いません"],["よろしいですか","いいですか"],["いただ([けきくい])",(_,c)=>"もら"+({い:"っ"}[c]||{け:"え",き:"い",く:"う"}[c])]]);
+const fold=(s,...R)=>R.flat().reduce((x,[p,r])=>x.replace(p,r),norm(s));
+const forms=(t,src)=>[[t,plain(src)],[t,src.replace(RB,"$2")],[uni(t),uni(plain(src))]];
+// v: 글자는 다르지만 뜻이 같은 말이면 1, 정중한 정도도 다르면 2
+const matchOf=(t,src)=>{src=WILD.get(src)||src;const F=forms(t,src),a=Math.max(...F.map(([x,y])=>sim(x,y)));if(a>=100||!t)return {s:a,v:0};
+  const f=(...R)=>Math.max(...F.map(([x,y])=>sim(fold(x,...R),fold(y,...R)))),b=f(SAME);if(b>=100)return {s:b,v:1};
+  const c=f(KEI,SAME);return c>Math.max(a,b)?{s:c,v:2}:{s:Math.max(a,b),v:b>a?1:0}};
+const score=(t,src)=>matchOf(t,src).s;
+const resT=(r,miss)=>r.s>=100&&r.v?r.v>1?"정답입니다. 예문과 뜻이 같고, 정중한 정도만 다릅니다":"정답입니다. 예문과 뜻이 같은 표현입니다":`${r.s>=85?"정확합니다":r.s>=60?"거의 맞습니다":miss} (일치 ${r.s}%)`;
 // 긴 말 가운데 그 문장이 얼마나 들어 있는지(0~100). 앞뒤에 다른 말이 붙어도 깎지 않는다
 const inc1=(a,b)=>{a=norm(a);b=norm(b);if(!a||!b)return 0;let P=Array(a.length+1).fill(0);for(let i=1;i<=b.length;i++){const q=[i];for(let j=1;j<=a.length;j++)q[j]=Math.min(q[j-1]+1,P[j]+1,P[j-1]+(b[i-1]!==a[j-1]));P=q}return Math.round(100*(1-Math.min(...P)/b.length))};
-const inc=(t,src)=>Math.max(inc1(t,plain(src)),inc1(t,src.replace(RB,"$2")),inc1(uni(t),uni(plain(src))));
+const inc=(t,src)=>Math.max(...forms(t,src).flatMap(([x,y])=>[inc1(x,y),inc1(fold(x,SAME),fold(y,SAME)),inc1(fold(x,KEI,SAME),fold(y,KEI,SAME))]));
 
 let X=null; // 진행 중인 SJPT 연습
 /* ---------- 상태와 이동 ---------- */
@@ -5838,7 +5857,7 @@ const exView=l=>{const e=S.ex,c=l.lines[S.i],me=l.lines.filter(x=>x.me).length;
   if(!e)return `<p class="cue">힌트 없이 대화해 보세요</p><p class="note">${esc(l.who)}의 말을 듣고 모두 ${me}번 대답합니다.</p><p class="gd">정답과 상대의 말은 끝난 뒤에 볼 수 있습니다. 걸린 시간은 상대의 말이 끝난 때부터 내 말이 끝날 때까지입니다.</p><div class="row"><button class="main" data-a="exgo">시험 시작</button></div>`;
   if(c)return `<p class="note">${e.log.length+1} / ${me}번째 대답</p><p class="cue">${esc(c.ko)}</p>${e.see?`<p class="note">소리가 나오지 않아 글로 보여 드립니다.</p>${e.say.map(x=>jaBlock(x)).join("")}`:""}<p class="gd">상대의 말을 듣고, 화면에 적힌 뜻으로 대답하세요. 생각나지 않으면 ‘넘어가기’를 누르세요.</p>${hearBox()}<div class="row"><button data-a="exre">다시 듣기</button><button data-a="mic">말하기</button><button data-a="exskip">넘어가기</button></div>`;
   const G=e.log,ok=G.filter(x=>x.s>=60).length,T=G.filter(x=>x.t&&x.ms),av=T.length?(T.reduce((n,x)=>n+x.ms,0)/T.length/1000).toFixed(1):"";
-  return `<p class="cue">${G.length}번 중 ${ok}번 대답했습니다.</p>${av?`<p class="note">한 번 대답하는 데 평균 ${av}초 걸렸습니다.</p>`:""}<p class="gd">내 말과 대본을 글자로 비교한 결과입니다. 다른 표현으로 맞게 말했거나 음성이 잘못 인식되면 ‘막힘’으로 나올 수 있습니다. 막힌 문장은 오늘 복습에 들어갔습니다.</p>
+  return `<p class="cue">${G.length}번 중 ${ok}번 대답했습니다.</p>${av?`<p class="note">한 번 대답하는 데 평균 ${av}초 걸렸습니다.</p>`:""}<p class="gd">내 말과 대본을 글자로 비교한 결과입니다. じゃないです와 ではありません처럼 뜻이 같은 말은 정답으로 봅니다. 아주 다른 표현으로 말했거나 음성이 잘못 인식되면 ‘막힘’으로 나올 수 있습니다. 막힌 문장은 오늘 복습에 들어갔습니다.</p>
   <div class="row">${runBtn("x-"+l.id)||`<button class="main" data-m="exam">시험 다시 보기</button>`}${ok<G.length?`<button data-m="follow">따라 말하기로 연습</button>`:""}</div>
   <h3>대화 전체</h3>${l.lines.map((x,i)=>{const g=G.find(y=>y.i===i);return `<div class="xl ${g?g.s>=60?"ok":"no":""}"><small>${x.me?`나 · ${g?.s>=85?"정확함":g?.s>=60?"거의 맞음":"막힘"}${g?.t&&g.ms?` · ${(g.ms/1000).toFixed(1)}초`:""}`:esc(l.who)}</small>${jaBlock(x.ja)}<p>${esc(x.ko)}</p>${g?.t&&g.s<100?`<p class="note">내 답: <span lang="ja">${esc(g.t)}</span></p>`:""}${sayBtn(x.ja)}</div>`}).join("")}`};
 const viewTalk=()=>{const l=lesson(),free=S.mode==="free";
@@ -5858,7 +5877,7 @@ const viewTalk=()=>{const l=lesson(),free=S.mode==="free";
     const c=l.lines[S.i];
     if(!c){const n=nextL(),ch=cOf(l);turn=`<p class="cue">${esc(l.ko)} 완료</p><p class="note"><b>포인트</b> ${esc(l.tip)}</p><ul class="list">${l.words.map(w=>`<li>${ruby(w.ja)}<span>${esc(w.ko)}</span>${sayBtn(w.ja)}</li>`).join("")}</ul><div class="row">${runBtn("s-"+l.id)||(ch?`<button class="main" data-tab="k" data-ch="${ch.id}">${ch.no}장 이어서 하기</button>`:"")}<button data-go="s-${n.id}">다음: ${esc(n.ko)}</button><button data-m="self">스스로 말하기로 다시</button><button data-m="shadow">섀도잉</button><button data-m="exam">실전 시험</button><button data-m="free">같은 상황 자유 대화</button></div>`}
     else{const r=S.res,mic=`<button data-a="mic">말하기</button>`;
-      const msg=r&&r.s!=null?`<p class="res">${r.s>=85?"정확합니다":r.s>=60?"거의 맞습니다":"모범 답안과 많이 다릅니다"} (일치 ${r.s}%)</p><p class="note">내 답: <span lang="ja">${esc(r.t)}</span></p>`:"";
+      const msg=r&&r.s!=null?`<p class="res">${resT(r,"모범 답안과 많이 다릅니다")}</p><p class="note">내 답: <span lang="ja">${esc(r.t)}</span></p>`:"";
       const ai=r?.ai?`<div class="fix">${r.ai==="wait"?"Claude가 살펴보고 있습니다…":r.ai.err?esc(r.ai.err):`<b>${r.ai.ok?"이 상황에서 써도 됩니다":"고치는 편이 좋습니다"}</b>${r.ai.better?`<div>${jaBlock(r.ai.better)}</div>`:""}<div>${esc(r.ai.why)}</div>`}</div>`:"";
       const ans=`<div class="ans">${jaBlock(c.ja)}</div>`;
       turn=`<p class="note">내 차례</p><p class="cue">${esc(c.ko)}</p>`;
@@ -5946,7 +5965,7 @@ const viewLearn=()=>{const L=S.L,c=chap(L.c),a=cardsOf(L),x=a[L.i],q=L.k==="a"?"
   return `<div class="learn">${top}<div class="lc" id="lc">${b}</div><div class="lf"><button data-a="lprev" ${L.i?"":"disabled"}>이전</button>${x.ja?`<button data-say="${esc(x.ja)}">듣기</button>`:""}<button class="main" id="ln" data-a="lnext">다음</button></div></div>`};
 
 /* ---------- 알람: 안드로이드 앱에서만. 실제 울림은 앱(Alarm.java)이 맡고 여기서는 설정만 바꾼다 ---------- */
-const VER="1.12.1", BUILD=15; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
+const VER="1.12.2", BUILD=16; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
 const alm=(c,a="")=>{try{return JSON.parse(window.KaiwaApp.alarm(c,a))}catch{return null}};
 const DAYS=["일","월","화","수","목","금","토"],AGAIN=[0,5,10,15,30],SND=[["alarm","알람음"],["chime","짧은 알림음"],["vib","진동만"]];
 const hm=c=>`${c.h<12?"오전":"오후"} ${c.h%12||12}:${String(c.m).padStart(2,"0")}`;
@@ -6070,7 +6089,7 @@ const viewQuiz=()=>{const K=S.K,c=chap(K.c),q=kq(),end=!q,tab=/[spe]/.test(K.k)?
   else if(q.t==="li")b=`<p class="note">듣고 뜻을 고르세요.</p><div class="q">${K.see||r?ruby(q.ja):"소리를 들어 보세요"}</div><div class="row"><button data-say="${esc(q.ja)}">다시 듣기</button>${K.see||r?"":`<button data-a="ksee">글자 보기</button>`}</div>${pick()}`;
   else if(q.t==="c")b=`<p class="note">빈칸에 알맞은 것을 고르세요.</p><div class="q">${ruby(q.s).replace("＿",'<span class="gap">　　</span>')}</div><p>${esc(q.ko)}</p>${pick(1)}`;
   else if(q.t==="o"){const left=q.o.filter(i=>!K.put.includes(i));b=`<p class="note">조각을 눌러 문장을 만드세요.</p><p class="cue">${esc(q.ko)}</p><div class="line">${K.put.map(i=>`<button data-out="${i}" ${r?"disabled":""}>${ruby(q.ch[i])}</button>`).join("")}</div><div class="row">${left.map(i=>`<button data-put="${i}">${ruby(q.ch[i])}</button>`).join("")}</div>${r?"":bar(`<button class="main" data-a="kchk" ${left.length?"disabled":""}>확인</button>`)}`}
-  else{const a=S.res,ai=a?.ai;b=`<p class="note">일본어로 말하세요.</p><p class="cue">${esc(q.ko)}</p>${a?`<div class="ans">${jaBlock(q.ja)}</div>${a.s!=null?`<p class="res">${a.s>=85?"정확합니다":a.s>=60?"거의 맞습니다":"예문과 많이 다릅니다"} (일치 ${a.s}%)</p><p class="note">내 답: <span lang="ja">${esc(a.t)}</span></p>`:""}${ai?`<div class="fix">${ai==="wait"?"Claude가 살펴보고 있습니다…":ai.err?esc(ai.err):`<b>${ai.ok?"이렇게 말해도 됩니다":"고치는 편이 좋습니다"}</b>${ai.better?`<div>${jaBlock(ai.better)}</div>`:""}<div>${esc(ai.why)}</div>`}</div>`:""}
+  else{const a=S.res,ai=a?.ai;b=`<p class="note">일본어로 말하세요.</p><p class="cue">${esc(q.ko)}</p>${a?`<div class="ans">${jaBlock(q.ja)}</div>${a.s!=null?`<p class="res">${resT(a,"예문과 많이 다릅니다")}</p><p class="note">내 답: <span lang="ja">${esc(a.t)}</span></p>`:""}${ai?`<div class="fix">${ai==="wait"?"Claude가 살펴보고 있습니다…":ai.err?esc(ai.err):`<b>${ai.ok?"이렇게 말해도 됩니다":"고치는 편이 좋습니다"}</b>${ai.better?`<div>${jaBlock(ai.better)}</div>`:""}<div>${esc(ai.why)}</div>`}</div>`:""}
     ${a.t&&a.s<85&&!ai?`<div class="row"><button data-a="ai">내 답도 괜찮은지 묻기</button></div>`:""}${bar(`<button data-say="${esc(q.ja)}">듣기</button><button data-a="kredo">다시</button><button class="main" data-a="knext">다음</button>`)}`
     :`${hearBox()}${bar(`<button data-a="mic">말하기</button><button data-a="kgive">정답 보기</button>`)}`}<p id="live" class="gd" aria-live="polite"></p>`}
   if(r)b+=`<div class="fix" role="status"><b>${r.ok?"맞았습니다":q.t==="o"?"기본 어순은 이렇습니다":"정답을 확인하세요"}</b><div>${jaBlock(q.ja)}${sayBtn(q.ja)}</div><div>${esc(q.ko)}</div></div>${bar(`<b class="${r.ok?"":"no"}">${r.ok?"정답":"오답"}</b><button class="main" id="nx" data-a="knext">다음</button>`)}`;
@@ -6361,7 +6380,7 @@ const viewPres=()=>{const P=S.P,t=pOf(),h="t-"+t.id,hd=`<section class="dh"><div
   if(P.ph!=="end")return `${hd}<div class="w talk xb"><div class="tm ans"><div class="r"><b>남은 시간</b><b id="pct">${PT}초</b></div><div class="tb"><i id="pcb"></i></div></div>${chart(t)}<ol class="kp4">${t.p.map((x,i)=>`<li><b>${PART[i]}</b><span>${esc(x[2])}</span></li>`).join("")}</ol><p class="gd">네 가지를 순서대로 말하세요. 문장이 조금 달라도 괜찮습니다. 다 말했으면 ‘발표 마치기’를 누르세요.</p>
     ${engine()?"":`<div class="hear on"><label for="psay">들린 말 (키보드의 마이크로 말하세요)</label><input type="text" id="psay" lang="ja" autocomplete="off"></div>`}<p class="ans" lang="ja" id="ptx">${esc(P.text)}</p><p id="live" class="gd" lang="ja" aria-live="polite"></p>${bar(`${engine()?`<button data-a="pmic" ${rec?"hidden":""}>이어서 녹음</button>`:""}<button class="main" data-a="pend">발표 마치기</button>`)}</div>`;
   const n=P.r.filter(x=>x>=60).length;
-  return `${hd}<div class="w talk xb"><p class="cue">${P.text?`네 가지 중 ${n}가지를 말했습니다.`:"인식된 말이 없습니다."}</p><p class="note">${P.text?`${P.used}초 동안 말했습니다.`:"마이크를 허용했는지 확인하고 다시 해 보세요."}</p><p class="gd">예시 문장과 글자를 비교한 결과입니다. 다른 표현으로 맞게 말했거나 음성이 잘못 인식되면 빠진 것으로 나올 수 있습니다. 빠진 문장은 오늘 복습에 들어갔습니다.</p>${P.text?`<h3>내 발표</h3><p class="ans" lang="ja">${esc(P.text)}</p>`:""}
+  return `${hd}<div class="w talk xb"><p class="cue">${P.text?`네 가지 중 ${n}가지를 말했습니다.`:"인식된 말이 없습니다."}</p><p class="note">${P.text?`${P.used}초 동안 말했습니다.`:"마이크를 허용했는지 확인하고 다시 해 보세요."}</p><p class="gd">예시 문장과 글자를 비교한 결과입니다. じゃないです와 ではありません처럼 뜻이 같은 말은 정답으로 봅니다. 아주 다른 표현으로 말했거나 음성이 잘못 인식되면 빠진 것으로 나올 수 있습니다. 빠진 문장은 오늘 복습에 들어갔습니다.</p>${P.text?`<h3>내 발표</h3><p class="ans" lang="ja">${esc(P.text)}</p>`:""}
   <h3>예시 문장</h3>${t.p.map((x,i)=>`<div class="xl ${P.text?P.r[i]>=60?"ok":"no":""}"><small>${PART[i]}${P.text?P.r[i]>=60?" · 말함":" · 빠짐":""}</small>${jaBlock(x[0])}<p>${esc(x[1])}</p>${sayBtn(x[0])}</div>`).join("")}${bar(`<button data-a="pread">문장 다시 보기</button>${runBtn(h)||`<button class="main" data-a="pgo">다시 발표</button>`}`)}</div>`};
 const cxTap=e=>{const r=e.target.closest?.(".hit");if(!r)return;const l=$("#cx"),t=$("#cxt");l.removeAttribute("hidden");l.setAttribute("x1",r.dataset.cx);l.setAttribute("x2",r.dataset.cx);t.textContent=r.dataset.ct};
 app.addEventListener("pointerdown",cxTap);app.addEventListener("pointermove",cxTap);
