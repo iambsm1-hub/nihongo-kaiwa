@@ -5867,7 +5867,7 @@ const contGo=()=>{if(rHere()){if(RS.L)S.L={...RS.L};if(RS.K)S.K=RS.K;S.re=true;g
 
 const reset=()=>{stopMic(true);return Object.assign(S,{voice:false,kbv:false,i:0,draft:"",res:null,bad:[],chat:[],wait:false,err:"",show:false,sq:null,sat:null,mine:false,ex:null})};
 const route=()=>{S.gd=false;const h=location.hash.slice(1);if(S.view==="more"&&h!=="more")setLeave();const m=/^([cql])-(\d+)(?:-(w\d?|[gstpeabc]))?$/.exec(h),c=m&&chap(m[2]);if(c&&m[3]?.[0]==="w"&&!(m[3][1]>0&&m[3][1]<=sets(c)))m[3]="w1";if(c&&m[3]&&m[3]!=="t"&&(!!c.kana!==/[abc]/.test(m[3])||m[3]==="a"&&c.all))m[1]="c";xStop();X=null;pStop();hush();stopMic(true);clearTimeout(kt);clearTimeout(lt);clearInterval(npt);
-  if(["talks","today"].includes(S.view))S.back=S.view;else if(S.view==="chap")S.back="c-"+S.c;
+  if(["talks","today"].includes(S.view))S.back=S.view;else if(S.view==="chap"||S.view==="quiz"&&!chap(S.c)?.biz)S.back="c-"+S.c;
   if(c?.biz&&(m[1]==="c"||!/^(w1|s)$/.test(m[3])||c.id===299&&!(m[3]==="s"&&myAll().length))){location.replace("#b-"+c.biz.id);return}
   const g=/^([bmnht])-(\w+)$/.exec(h);S.r10=false;
   if(g)S.wt={b:"b",n:"h",h:"h",t:"t",m:"m"}[g[1]];
@@ -5891,7 +5891,7 @@ if(/^[sx]-/.test(h)&&by(h.slice(2))){const id=h.slice(2),ex=h[0]==="x";if(ex||S.
   if(updNew&&S.view==="today"){location.reload();return} // 하던 연습을 끊지 않고, 첫 화면으로 돌아왔을 때 새 내용으로 바꾼다
   S.re=false;if(S.view!=="learn")S.auto=false;
   if(S.view==="road")S.rd=0;draw();scrollTo(0,0);if(S.view==="road"){const b=$(".road .now");if(b)scrollTo(0,b.getBoundingClientRect().top+scrollY-innerHeight*.45)}};
-const go=h=>{if(location.hash==="#"+h)route();else location.hash=h};
+const go=h=>{if(location.hash==="#"+h)route();else if(S.view==="quiz"&&S.K&&!kq())location.replace("#"+h);else location.hash=h}; // 끝난 퀴즈는 방문 기록에 남기지 않는다. 뒤로 가기로 돌아가면 처음부터 다시 시작되기 때문이다
 const lesson=()=>S.topic||by(S.id);
 const begin=()=>{const l=lesson();
   if(S.mode==="shadow"){const c=l.lines[S.i];if(c&&st.opt.auto)speak(c.ja,true);return}
@@ -5975,7 +5975,7 @@ const viewTalk=()=>{const l=lesson(),free=S.mode==="free";
   }else{
     const one=st.opt.one&&l.lines[S.i];body=(S.i>1&&l.lines[S.i]?`<button class="say" data-a="one">${one?"지난 대화 보기":"한 줄씩 보기"}</button>`:"")+l.lines.slice(one?Math.max(0,S.i-1):0,S.i).map(x=>bubble(x.me,x.me?"나":l.who,x.ja,x.ko)).join("");
     const c=l.lines[S.i];
-    if(!c){const n=nextL(),ch=cOf(l);turn=`<p class="cue">${esc(l.ko)} 완료</p><p class="note"><b>포인트</b> ${esc(l.tip)}</p><ul class="list">${l.words.map(w=>`<li>${ruby(w.ja)}<span>${esc(w.ko)}</span>${sayBtn(w.ja)}</li>`).join("")}</ul><div class="row">${runBtn("s-"+l.id)||(ch?`<button class="main" data-tab="k" data-ch="${ch.id}">${ch.no}장 이어서 하기</button>`:"")}<button data-go="s-${n.id}">다음: ${esc(n.ko)}</button><button data-m="self">스스로 말하기로 다시</button><button data-m="shadow">섀도잉</button><button data-m="exam">실전 시험</button><button data-m="free">같은 상황 자유 대화</button></div>`}
+    if(!c){const n=nextL(),ch=cOf(l);turn=`<p class="cue">${esc(l.ko)} 완료</p><p class="note"><b>포인트</b> ${esc(l.tip)}</p><ul class="list">${l.words.map(w=>`<li>${ruby(w.ja)}<span>${esc(w.ko)}</span>${sayBtn(w.ja)}</li>`).join("")}</ul><div class="row">${runBtn("s-"+l.id)||(ch?kStep(ch,l.id):`<button class="main" data-go="s-${n.id}">다음: ${esc(n.ko)}</button>`)}<button data-m="self">스스로 말하기로 다시</button><button data-m="shadow">섀도잉</button><button data-m="exam">실전 시험</button><button data-m="free">같은 상황 자유 대화</button></div>`}
     else{const r=S.res,mic=`<button data-a="mic">말하기</button>`;
       const msg=r&&r.s!=null?`<p class="res">${resT(r,"모범 답안과 많이 다릅니다")}</p><p class="note">내 답: <span lang="ja">${esc(r.t)}</span></p>`:"";
       const ai=r?.ai?`<div class="fix">${r.ai==="wait"?"Claude가 살펴보고 있습니다…":r.ai.err?esc(r.ai.err):`<b>${r.ai.ok?"이 상황에서 써도 됩니다":"고치는 편이 좋습니다"}</b>${r.ai.better?`<div>${jaBlock(r.ai.better)}</div>`:""}<div>${esc(r.ai.why)}</div>`}</div>`:"";
@@ -5989,7 +5989,9 @@ const viewTalk=()=>{const l=lesson(),free=S.mode==="free";
   return `<section class="dh"><div class="w"><div class="r"><h2>${l.ja?ruby(l.ja):esc(l.ko)}</h2><button data-go="${S.topic?"today":S.back}">나가기</button></div>${l.ja?`<p><b>${esc(l.ko)}</b></p>`:""}<p>${esc(l.sit)}</p></div></section>
   <div class="w talk ${st.opt.one&&!free?"one":""}">${S.topic?"":`<div class="seg mt" role="group" aria-label="연습 방식">${MODES.map(([k,n,f])=>`<button data-m="${k}" aria-label="${f}" aria-pressed="${S.mode===k}">${n}</button>`).join("")}</div><p class="gd">${MG[S.mode]}</p>`}${S.op?`<div class="opp">${optRows()}</div>`:""}${!free&&!ME.on&&S.i<2&&hasName(l)&&S.mode!=="exam"?`<p class="gd">대화 속 キム은 예시 이름입니다. <a href="#more">내 이름 넣기</a></p>`:""}${body}<div class="turn ${S.i<(l.lines?.length||0)&&!free?"on":""} ${turn.includes('data-a="mic"')?"mf":""}">${turn}<p id="live" class="gd" lang="ja" aria-live="polite"></p></div></div>`};
 
-const talkRow=(id)=>{const l=by(id);return `<li><div>${ruby(l.ja)}<p>${esc(l.ko)}</p><p class="note">${esc(l.sit)}${st.done[id]?` ${st.done[id].c}번 연습했습니다.`:""}</p></div><div class="row"><button data-go="s-${id}">${st.done[id]?"다시 하기":"대화 시작"}</button></div></li>`};
+// 회화 순서에서 다음에 할 것: 문장 말하기 → 아직 안 한 대화 → 확인 시험. not은 방금 마친 대화
+const kStep=(c,not)=>{if(!dk(c,"s"))return `<button class="main" data-go="q-${c.id}-s">다음: 문장 말하기</button>`;const x=c.les.find(x=>x!==not&&!st.done[x]);return x?`<button class="main" data-go="s-${x}">다음: ${esc(by(x).ko)}</button>`:`<button class="main" data-tab="t" data-ch="${c.id}">다음: 확인 시험</button>`};
+const talkRow=(id,on)=>{const l=by(id);return `<li><div>${ruby(l.ja)}<p>${esc(l.ko)}</p><p class="note">${esc(l.sit)}${st.done[id]?` ${st.done[id].c}번 연습했습니다.`:""}</p></div><div class="row"><button class="${on?"main":""}" data-go="s-${id}">${st.done[id]?"다시 하기":"대화 시작"}</button></div></li>`};
 const all=(t,h)=>`<details class="all"><summary>${t}</summary>${h}</details>`;
 const viewChap=()=>{const c=chap(S.c),k=S.tab,L=lvl(c.st),e=dk(c,k),n=nextC(c),res=S.K&&S.K.c===c.id&&S.K.i<S.K.q.length&&S.K.i>0?S.K:null;
   const go=(kind,name,main)=>`<button class="${main?"main":""}" data-go="q-${c.id}-${kind}">${res?.k===kind?`${name} 이어서 (${res.i}/${res.q.length})`:name}</button>`;
@@ -6006,7 +6008,7 @@ const viewChap=()=>{const c=chap(S.c),k=S.tab,L=lvl(c.st),e=dk(c,k),n=nextC(c),r
     ${all("단어 전체 목록",`<ul class="list">${c.words.map(w=>`<li>${jaBlock(w.ja)}<span>${esc(w.ko)}</span>${sayBtn(w.ja)}</li>`).join("")}</ul>`)}`;
   else if(k==="g")b=`<h3>문법 ${c.gram.length}개</h3>${best}<p class="gd">설명과 예문을 한 장씩 본 다음, 빈칸 채우기와 어순 맞추기 ${c.gram.length*5}문제를 풉니다.</p><div class="row">${ln("g","하나씩 보기",1)}${go("g","문법 연습")}${nx("k","회화")}</div>
     ${c.gram.map((g,i)=>all(`${i+1}. ${ruby(g.p)} <small>${esc(g.ko)}</small>`,`<p>${esc(g.ex)}</p><ul class="list">${g.e.map(x=>`<li>${jaBlock(x.ja)}<span>${esc(x.ko)}</span>${sayBtn(x.ja)}</li>`).join("")}</ul>`)).join("")}`;
-  else if(k==="k")b=`<h3>회화</h3><p class="gd">배운 문장을 먼저 말해 보고, 상황 대화로 이어 갑니다.</p><ul class="list xp">${row(`${dk(c,"s")?"✓ ":""}문장 말하기 ${c.gram.length*3}개`,dk(c,"s")?`${dk(c,"s").c}번 연습`:"",go("s","시작",1),"한국어를 보고 문법 예문을 일본어로 말합니다.")}${c.les.map(talkRow).join("")}</ul><div class="row">${nx("t","확인 시험")}</div>
+  else if(k==="k")b=`<h3>회화</h3><p class="gd">배운 문장을 먼저 말해 보고, 상황 대화로 이어 갑니다.</p><ul class="list xp">${(x=>{const D=dk(c,"s"),y=row(`${D?"✓ ":""}문장 말하기 ${c.gram.length*3}개`,D?`마쳤습니다. ${D.c}번 연습`:"",go("s",D?"다시 하기":"시작",!D),"한국어를 보고 문법 예문을 일본어로 말합니다."),z=c.les.map(i=>talkRow(i,D&&i===x)).join("");return D?z+y:y+z})(c.les.find(i=>!st.done[i]))}</ul><div class="row">${nx("t","확인 시험")}</div>
     <h3>더 연습하기</h3><p class="gd">선택 연습입니다. 할 때마다 다른 문장 10개가 나옵니다.</p><ul class="list xp">${row(`예문 ${exs(c).length}개 하나씩 보기`,"",ln("e","하나씩 보기"),"이 챕터의 모든 예문을 큰 글씨로 봅니다.")}${row("예문 듣기 10문제",dk(c,"e")?`${dk(c,"e").c}번 연습`:"",go("e","시작"),"소리만 듣고 뜻을 고릅니다.")}${row("예문 말하기 10개",dk(c,"p")?`${dk(c,"p").c}번 연습`:"",go("p","시작"),"한국어를 보고 단어 예문을 말합니다.")}</ul>`;
   else b=`<h3>확인 시험</h3><p class="gd">${c.kana?"읽기와 듣기 15문제가":"단어 8문제, 빈칸 4문제, 어순 3문제가"} 무작위로 나옵니다. ${PASS}점을 넘으면 합격이고, 볼 때마다 문제가 바뀝니다.</p>${e?`<p class="res">최고 ${e.p}점, ${e.c}번 응시${e.p>=PASS?". 합격했습니다.":""}</p>`:""}<div class="row">${go("t",e?"다시 보기":"시험 보기",1)}${stepOk(c,"t")&&n?`<button data-go="c-${n.id}">다음 장: ${esc(n.ko)}</button>`:""}</div>`;
   return `<section class="dh"><div class="w"><div class="r"><h2>${c.no}장 ${esc(c.ko)}</h2><button data-go="today">목록으로</button></div><p>${L[0]} · ${esc(c.goal)}</p></div></section>
@@ -6065,7 +6067,7 @@ const viewLearn=()=>{const L=S.L,c=chap(L.c),a=cardsOf(L),x=a[L.i],q=L.k==="a"?"
   return `<div class="learn">${top}<div class="lc" id="lc">${b}</div><div class="lf"><button data-a="lprev" ${L.i?"":"disabled"}>이전</button>${x.ja?`<button data-say="${esc(x.ja)}">듣기</button>`:""}<button class="main" id="ln" data-a="lnext">다음</button></div></div>`};
 
 /* ---------- 알람: 안드로이드 앱에서만. 실제 울림은 앱(Alarm.java)이 맡고 여기서는 설정만 바꾼다 ---------- */
-const VER="1.12.5", BUILD=19; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
+const VER="1.12.6", BUILD=20; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
 const alm=(c,a="")=>{try{return JSON.parse(window.KaiwaApp.alarm(c,a))}catch{return null}};
 const DAYS=["일","월","화","수","목","금","토"],AGAIN=[0,5,10,15,30],SND=[["alarm","알람음"],["chime","짧은 알림음"],["vib","진동만"]];
 const hm=c=>`${c.h<12?"오전":"오후"} ${c.h%12||12}:${String(c.m).padStart(2,"0")}`;
@@ -6177,9 +6179,9 @@ const kNext=()=>{const K=S.K;hush();stopMic(true);clearTimeout(kt);if(kq().t==="
   save();draw();scrollTo(0,0);kPlay()};
 const viewQuiz=()=>{const K=S.K,c=chap(K.c),q=kq(),end=!q,tab=/[spe]/.test(K.k)?"k":K.k[0];
   const head=`<section class="dh"><div class="w"><div class="r"><h2>${c.biz?NAME[K.k[0]]:nm(K.k)}${end?" 결과":""}</h2><button data-tab="${tab}" data-ch="${c.id}">${end?c.biz?"코스로":"챕터로":"그만하기"}</button></div><p>${cn(c)} ${esc(c.ko)}${end?"":` · ${K.i+1} / ${K.q.length}`}</p><div class="tb"><i style="width:${100*Math.min(K.i,K.q.length)/K.q.length}%"></i></div></div></section>`;
-  if(end){const pass=K.k!=="t"||K.p>=PASS,nx={w:["g","문법"],g:["k","회화"],s:["k","상황 대화"],p:["k","회화"],e:["k","회화"],b:["c","듣기"],c:["t","확인 시험"],t:[]}[K.k[0]],nc=nextC(c),ns=K.k[0]==="w"&&setNow(c);
+  if(end){const pass=K.k!=="t"||K.p>=PASS,nx={w:["g","문법"],g:["k","회화"],b:["c","듣기"],c:["t","확인 시험"],t:[]}[K.k[0]],nc=nextC(c),ns=K.k[0]==="w"&&setNow(c);
     return `${head}<div class="w talk xb"><p class="cue">${/[sp]/.test(K.k)?`문장 ${K.n}개를 모두 말했습니다.`:K.k==="t"?`${K.p}점. ${pass?"합격했습니다.":`${PASS}점부터 합격입니다. 틀린 부분을 보고 다시 도전하세요.`}`:`${K.n}문제 중 ${K.ok}문제를 한 번에 맞혔습니다.`}</p>${K.k==="t"&&pass&&!chapOk(c)?`<p class="note">아직 남은 순서: ${stepsOf(c).filter(([x])=>!stepOk(c,x)).map(x=>x[1]).join(", ")}</p>`:""}
-    <div class="row">${runBtn(`q-${c.id}-${K.k}`)||(c.biz?`<button class="main" data-go="b-${c.biz.id}">코스로 돌아가기</button>`:"")||(K.k==="t"?pass&&nc?`<button class="main" data-go="c-${nc.id}">다음 장: ${esc(nc.ko)}</button>`:"":ns?`<button class="main" data-go="l-${c.id}-w${ns}">다음: 단어 ${ns}묶음 하나씩 보기</button>`:`<button class="main" data-tab="${nx[0]}" data-ch="${c.id}">다음: ${nx[1]}</button>`)}<button data-again="${K.k}">${K.k==="t"?"다시 시험 보기":"한 번 더"}</button></div>
+    <div class="row">${runBtn(`q-${c.id}-${K.k}`)||(c.biz?`<button class="main" data-go="b-${c.biz.id}">코스로 돌아가기</button>`:"")||(K.k==="t"?pass&&nc?`<button class="main" data-go="c-${nc.id}">다음 장: ${esc(nc.ko)}</button>`:"":ns?`<button class="main" data-go="l-${c.id}-w${ns}">다음: 단어 ${ns}묶음 하나씩 보기</button>`:/[spe]/.test(K.k)?kStep(c):`<button class="main" data-tab="${nx[0]}" data-ch="${c.id}">다음: ${nx[1]}</button>`)}<button data-again="${K.k}">${K.k==="t"?"다시 시험 보기":"한 번 더"}</button></div>
     ${K.miss.length?`<h3>틀린 문제 ${K.miss.length}개</h3><ul class="list">${K.miss.map(m=>`<li>${jaBlock(m.ja)}<span>${esc(m.ko)}</span>${sayBtn(m.ja)}</li>`).join("")}</ul>`:""}</div>`}
   const r=K.r;let b="";
   const pick=ja=>`<div class="pick ${ja&&(q.kn||q.t==="lk")?"kp":""}">${q.o.map((x,i)=>`<button data-ans="${i}" ${r?"disabled":""} class="${r&&x===q.a?"good":r&&K.sel===i?"bad":""}">${ja?ruby(x):esc(x)}</button>`).join("")}</div>`;
