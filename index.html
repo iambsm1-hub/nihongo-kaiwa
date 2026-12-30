@@ -111,14 +111,14 @@ select,input[type=text],textarea{background:var(--sf);border:1.5px solid transpa
 /* 아래에 붙는 버튼 줄 */
 .rb{position:sticky;bottom:calc(var(--nb)/var(--fs));display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--bg);border-top:1px solid var(--line);padding:10px 18px;z-index:3}.rb b{display:block;font-size:17px;line-height:1.4}.rb span{font-size:14px;color:var(--soft)}.rb button{flex:none;min-width:84px;min-height:46px}
 .act>b{white-space:nowrap}.svd{background:var(--sf);border-radius:14px;padding:12px 16px}
-.act,.one .turn.on>.row{position:fixed;left:0;right:0;bottom:calc(var(--nb)/var(--fs));z-index:5;margin:0;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:8px;padding:10px max(14px,calc((100% - 720px)/2)) 12px;background:var(--bg);border-top:1px solid var(--line)}.focus .act,.focus .one .turn.on>.row{padding-bottom:calc(12px + var(--sa))}
-.act:empty,.xb .pick button:disabled:not(.good,.bad){display:none}.act button,.act b,.one .turn.on>.row button{flex:1;min-height:48px;font-size:16px;padding-inline:6px;border-radius:14px}.act b{display:grid;place-items:center;color:var(--ok)}.act b.no{color:var(--ac)}.act [data-a=mic],.one .turn.on>.row [data-a=mic]{flex:none;border-radius:50%}.act .main,.one .turn.on>.row .main{flex:1.6}
-.w:has(>.act),.one:has(.turn.on){padding-bottom:130px}
+.act,:is(.one .turn.on,.turn.mf)>.row{position:fixed;left:0;right:0;bottom:calc(var(--nb)/var(--fs));z-index:5;margin:0;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:8px;padding:10px max(14px,calc((100% - 720px)/2)) 12px;background:var(--bg);border-top:1px solid var(--line)}.focus .act,.focus :is(.one .turn.on,.turn.mf)>.row{padding-bottom:calc(12px + var(--sa))}
+.act:empty,.xb .pick button:disabled:not(.good,.bad){display:none}.act button,.act b,:is(.one .turn.on,.turn.mf)>.row button{flex:1;min-height:48px;font-size:16px;padding-inline:6px;border-radius:14px}.act b{display:grid;place-items:center;color:var(--ok)}.act b.no{color:var(--ac)}.act [data-a=mic],:is(.one .turn.on,.turn.mf)>.row [data-a=mic]{flex:none;border-radius:50%}.act .main,:is(.one .turn.on,.turn.mf)>.row .main{flex:1.6}
+.turn.mf{position:static;max-height:none;overflow:visible}.w:has(>.act),.w:has(>.turn.mf),.one:has(.turn.on){padding-bottom:130px}
 /* 알람 */
 .alm{display:grid;gap:12px;margin-top:10px}.alm input[type=time]{font-size:34px;font-weight:700;padding:10px 16px;width:100%;max-width:300px;border:0;border-radius:16px;background:var(--sf);color:var(--ink)}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.days button{padding:0;min-height:46px}
 .wake{min-height:calc(100dvh/var(--fs));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px 18px;background:var(--or);color:#fff}.wake .ck{font-size:80px;font-weight:700;letter-spacing:-.04em;line-height:1}.wake button{width:100%;max-width:420px;min-height:62px;font-size:19px;background:#ffffff2e;color:#fff;border-radius:18px}.wake .main{min-height:78px;font-size:23px;background:#fff;color:#1a1817}
 .nmf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 10px}.nmf label{display:grid;gap:6px;font-size:14px;color:var(--soft)}.nmf input{width:100%;min-width:0;min-height:48px;padding:10px 14px;border:0;border-radius:14px;background:var(--sf);color:var(--ink);font-size:17px}.nmf input::placeholder{color:var(--soft);opacity:.7}.list.nmp li{display:flex;justify-content:space-between;align-items:center;gap:12px}.nmp .say{white-space:nowrap;flex:none}.nmf input:focus{background:var(--sf)}
-.shs{margin:10px 0 6px}.shs [lang=ja]{font-size:27px;font-weight:700;line-height:1.9}.shc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}.shc:empty{display:none}[data-a=shrec]{background:var(--tint);color:var(--ac);display:grid;place-items:center}.one .turn.on>.row [data-a=shrec]{flex:none;width:62px;height:62px;padding:0;border-radius:50%}[data-a=shrec].rec{background:var(--or);color:#fff}
+.shs{margin:10px 0 6px}.shs [lang=ja]{font-size:27px;font-weight:700;line-height:1.9}.shc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}.shc:empty{display:none}[data-a=shrec]{background:var(--tint);color:var(--ac);display:grid;place-items:center}:is(.one .turn.on,.turn.mf)>.row [data-a=shrec]{flex:none;width:62px;height:62px;padding:0;border-radius:50%}[data-a=shrec].rec{background:var(--or);color:#fff}
 /* 위쪽 고정: 제목과 가이드·설정·나가기 버튼. --hb는 그 높이 */
 html{scroll-padding-top:var(--hb,0px)}.top,.hd{position:sticky;top:0;z-index:7;background:var(--bg);border-bottom:1px solid transparent}.scr .top,.scr .hd{border-color:var(--line)}.hd .w{padding-block:10px 8px}.hd+.dh .w{padding-top:4px}.hd h2 [lang=ja]{font-size:21px;line-height:1.55}.hd.lh{padding-bottom:6px}.hd:not(.lh){zoom:calc(min(1.2,var(--fs))/var(--fs))}
 /* 가이드 말풍선: 평소에는 숨기고 가이드 버튼을 누르면 보인다. 꼬리는 바로 위의 설명 대상을 가리킨다 */
@@ -303,12 +303,14 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let srOff=!SR,dict=null,dOff=false,rec=null,micWhy="";
 const engine=()=>dict&&!dOff&&(srOff||/Electron|Claude\//.test(navigator.userAgent))?"dict":!srOff?"sr":dict&&!dOff?"dict":"";
 const NOMIC="이 화면에서는 마이크를 바로 쓸 수 없어 키보드 마이크로 말합니다. 마이크 버튼을 누르세요.";
-const KB="키보드의 마이크를 누르고 일본어로 말하세요. 말을 멈추면 자동으로 확인합니다.";
+const KB="키보드의 마이크를 누르고 일본어로 말하세요. 다 말한 뒤 마이크 버튼을 한 번 더 누르면 바로 확인합니다.";
 // 키보드 음성 입력: 글자가 5초 동안 늘지 않으면 말이 끝난 것으로 본다
-let kt;const kbTalk=()=>{S.kbv=true;S.voice=true;hush();const e=$("#say");if(e){e.value=S.draft="";e.focus()}paint()};
+let kt;const kbTalk=()=>{const e=$("#say"),t=e?.value.trim();if(S.kbv&&t&&!S.wait){clearTimeout(kt);S.draft="";return heard(t)} // 이미 말한 것이 있으면 지우지 않고 바로 확인한다
+  S.kbv=true;S.voice=true;hush();if(e){e.value=S.draft="";e.focus()}paint()};
 const kbInput=()=>{hearT=Date.now();clearTimeout(kt);if(!S.kbv||engine())return;const at=spot();kt=setTimeout(()=>{const t=$("#say")?.value.trim();if(t&&S.kbv&&!S.wait&&at===spot()){S.draft="";heard(t)}},5000)};
 const MIC='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
-const paint=()=>{if(rec&&rec.live!==hearL){hearL=rec.live;if(hearL)hearT=Date.now()}document.querySelectorAll("[data-a=mic]").forEach(b=>{const lab=rec?"듣는 중… 손을 떼면 끝":engine()?"누르고 있는 동안 말하기":"키보드로 말하기";b.innerHTML=MIC;b.setAttribute("aria-label",lab);b.title=lab;b.classList.toggle("rec",!!rec)});$("#ft")?.classList.toggle("on",S.kbv&&!engine());const l=$("#live");if(l){l.className=!rec&&!(S.kbv&&!engine()&&$("#say"))?"gd":"note";l.textContent=rec?rec.live||"일본어로 말하세요.":S.kbv&&!engine()&&$("#say")?KB:engine()&&$("[data-a=mic]:not(:disabled)")?"마이크 버튼을 누르고 있는 동안 말하세요.":!engine()&&$("#say")?"마이크 버튼을 누르면 키보드가 열립니다. 키보드의 마이크로 말하세요.":""}};
+const paint=()=>{if(rec&&rec.live!==hearL){hearL=rec.live;if(hearL)hearT=Date.now()}document.querySelectorAll("[data-a=mic]").forEach(b=>{const lab=rec?"듣는 중… 손을 떼면 끝":engine()?"누르고 있는 동안 말하기":"키보드로 말하기";if(!b.querySelector("svg"))b.innerHTML=MIC;b.setAttribute("aria-label",lab);b.title=lab;b.classList.toggle("rec",!!rec)});$("#ft")?.classList.toggle("on",S.kbv&&!engine());const l=$("#live");if(l){l.className=!rec&&!(S.kbv&&!engine()&&$("#say"))?"gd":"note";l.textContent=rec?rec.live||"일본어로 말하세요.":S.kbv&&!engine()&&$("#say")?KB:engine()&&$("[data-a=mic]:not(:disabled)")?"마이크 버튼을 누르고 있는 동안 말하세요.":!engine()&&$("#say")?"마이크 버튼을 누르면 키보드가 열립니다. 키보드의 마이크로 말하세요.":"";
+  if(rec){const m=$("[data-a=mic]")?.closest(".row,.act"),d=m&&getComputedStyle(m).position==="fixed"?l.getBoundingClientRect().bottom+10-m.getBoundingClientRect().top:0;if(d>0)scrollBy(0,d)}}}; // 들린 말이 길어져도 버튼은 그대로 두고 글만 올린다
 const finish=r=>{if(rec!==r)return;clearTimeout(r.t);rec=null;paint();const g=(r.got||r.live).trim();if(r.dead)return;if(g)r.cb(g);else{S.voice=false;if(!r.auto&&!r.why)toast(r.hold&&Date.now()-r.t0<900?"버튼을 누르고 있는 동안 말하세요. 손을 떼면 끝납니다.":"소리가 들리지 않았습니다. 다시 눌러 말해 보세요.")}if(r.why)toast(r.why);if($("#vs")||!engine())draw();r.end?.()};
 const stopMic=dead=>{const r=rec;if(!r)return;if(dead){r.dead=true;rec=null;paint()}try{r.stop()}catch{}};
 const listen=(cb,auto,hold)=>{if(rec)return stopMic();npHush();hush();const k=engine();if(!k){toast(NOMIC);return}
@@ -390,15 +392,93 @@ const opp1=(a,b)=>{for(const m of a.matchAll(/ません(?!か)|な(?=い(?!か|�
     if(cnt(a,st+k)>cnt(b,st+k)&&posOf(st,k).some(x=>cnt(b,x)>cnt(a,x)))return true}
   return false};
 const MOD=[[/[てじ][はゃ]いけません/,/[てで]もいい/],[/なければなりません/,/なくてもいい/]];
-const opp=(t,src)=>forms(t,src).some(([x,y])=>{const a=fold(x,KEI,SAME),b=fold(y,KEI,SAME);
+// 뜻이 반대인 단어. 한쪽 문장에는 앞의 말이, 다른 쪽에는 뒤의 말이 더 많을 때 반대로 본다
+const ANT=`増[えやし]|増加|増大/減[りらっるれ]|減少
+上[がげ]|上昇|向上/下[がげ]|低下|下降
+高[いくかけ]/低[いくかけ]|安[いくかけ]
+良好|良品/不良
+(?<!不)合格/不合格
+開[けきい]/閉[めまじ]
+大き/小さ
+多[いくかけ]/少な
+[早速][いくかけ]/遅[いくかけれ]
+長[いくかけ]/短[いくかけ]
+新し/古[いくかけ]
+暑[いくかけ]|熱[いくかけ]/寒[いくかけ]|冷た|涼し
+[暖温]か/寒[いくかけ]|涼し|冷た
+強[いくかけめ]/弱[いくかけめ]
+[厚濃][いくかけ]/薄[いくかけ]
+重[いくかけ]/軽[いくかけ]
+明る/暗[いくかけ]
+広[いくかけ]/狭[いくかけ]
+太[いくかけ]/細[いくかけ]
+深[いくかけ]/浅[いくかけ]
+[硬固堅][いくかけ]/柔らか|軟らか
+近[いくかけ]/遠[いくかけ]
+好き/嫌い
+上手/下手
+得意/苦手
+簡単|易し/難し
+入[りれっる]/出(?=[てたまるさしな])
+行[かきくけっ]/来(?=[るたてまな])
+始[めま]|開始/終[わえ]|終了
+買[いっうわ]/売[っりるれ]
+貸[しすさ]/借[りる]
+成功/失敗
+(?<!不)可能/不可能
+改善|良く|よくな/悪化|悪く
+良[いか]|いいで|いいと/悪[いか]
+以上/以下|未満
+以下|以内/以上|超え
+右/左
+正常/異常
+賛成/反対
+便利/不便
+(?<!不)必要/不要|不必要
+[付点着つ]け(?=[てたまるな])/消[しすさ]
+押[しすさ]/引[いきく]
+覚え/忘れ
+勝[ちっつ]/負け
+起き/寝(?=[てたまるな])
+立[ちっつ]/座[りっるら]
+乗[りっるら]/降り
+午前/午後
+[のるた]前|以前/[のた]後|以後|以降
+の上/の下
+の中/の外
+最初/最後
+安全/危険|危な
+安心/心配|不安
+最[大高]/最[小低]
+有効/無効
+輸出/輸入
+入社/退社
+出席/欠席
+出発/到着
+許可/禁止
+承認/却下
+継続/中止|中断
+過剰/不足
+忙し/暇
+きれい|綺麗/汚[いくかけれ]
+静か/うるさ|賑やか|にぎやか
+ぽじ/ねが(?!い)
+ぷらす/まいなす
+同じ/違[いうっ]`.split("\n").map(l=>l.split("/").map(x=>new RegExp(x,"g")));
+// 말 바로 뒤에 부정이 붙었는지. 高い와 低くない처럼 반대말을 부정한 것은 반대로 보지 않는다
+const negAt=(s,m)=>/^[ぁ-ん]{0,4}?(?:な[いかけ]|なく|ません)/.test(s.slice(m.index+m[0].length));
+const antOf=(t,src)=>{const a=norm(t),b=norm(plain(src)),L=(s,r)=>[...s.matchAll(r)];
+  for(const [p,q] of ANT)for(const [x,y] of [[p,q],[q,p]]){const bx=L(b,x),ay=L(a,y);if(bx.length<=L(a,x).length||ay.length<=L(b,y).length)continue;for(const m of bx){const n=ay.find(n=>negAt(a,n)===negAt(b,m));if(n)return [m[0],n[0]]}}
+  return null};
+const opp=(t,src)=>antOf(t,src)||forms(t,src).some(([x,y])=>{const a=fold(x,KEI,SAME),b=fold(y,KEI,SAME);
   if(MOD.some(([p,q])=>p.test(a)&&!q.test(a)&&q.test(b)&&!p.test(b)||p.test(b)&&!q.test(b)&&q.test(a)&&!p.test(a)))return true;
   const n=z=>z.replace(/なければなりません/g,"ねばならぬ").replace(/なくてもいい/g,"ずともよし");return [[n(a),n(b)],[n(fold(x)),n(fold(y))]].some(([p,q])=>opp1(p,q)||opp1(q,p))});
-const matchOf=(t,src)=>{const r=match0(t,src);return r.s<100&&r.s>30&&opp(t,WILD.get(src)||src)?{s:30,v:0,no:true}:r};
+const matchOf=(t,src)=>{const r=match0(t,src);const o=r.s<100&&r.s>30&&opp(t,WILD.get(src)||src);return o?{s:30,v:0,no:true,w:Array.isArray(o)?o:null}:r};
 const match0=(t,src)=>{src=WILD.get(src)||src;const F=forms(t,src),a=Math.max(...F.map(([x,y])=>sim(x,y)));if(a>=100||!t)return {s:a,v:0};
   const f=(...R)=>Math.max(...F.map(([x,y])=>sim(fold(x,...R),fold(y,...R)))),b=f(SAME);if(b>=100)return {s:b,v:1};
   const c=f(KEI,SAME);return c>Math.max(a,b)?{s:c,v:2}:{s:Math.max(a,b),v:b>a?1:0}};
 const score=(t,src)=>matchOf(t,src).s;
-const resT=(r,miss)=>r.no?"오답입니다. 긍정과 부정이 예문과 반대입니다":r.s>=100&&r.v?r.v>1?"정답입니다. 예문과 뜻이 같고, 정중한 정도만 다릅니다":"정답입니다. 예문과 뜻이 같은 표현입니다":`${r.s>=85?"정확합니다":r.s>=60?"거의 맞습니다":miss} (일치 ${r.s}%)`;
+const resT=(r,miss)=>r.no?r.w?`오답입니다. 뜻이 반대인 단어입니다 (예문 <span lang="ja">${esc(r.w[0])}…</span> ↔ 내 말 <span lang="ja">${esc(r.w[1])}…</span>)`:"오답입니다. 긍정과 부정이 예문과 반대입니다":r.s>=100&&r.v?r.v>1?"정답입니다. 예문과 뜻이 같고, 정중한 정도만 다릅니다":"정답입니다. 예문과 뜻이 같은 표현입니다":`${r.s>=85?"정확합니다":r.s>=60?"거의 맞습니다":miss} (일치 ${r.s}%)`;
 // 긴 말 가운데 그 문장이 얼마나 들어 있는지(0~100). 앞뒤에 다른 말이 붙어도 깎지 않는다
 const inc1=(a,b)=>{a=norm(a);b=norm(b);if(!a||!b)return 0;let P=Array(a.length+1).fill(0);for(let i=1;i<=b.length;i++){const q=[i];for(let j=1;j<=a.length;j++)q[j]=Math.min(q[j-1]+1,P[j]+1,P[j-1]+(b[i-1]!==a[j-1]));P=q}return Math.round(100*(1-Math.min(...P)/b.length))};
 const inc0=(t,src)=>Math.max(...forms(t,src).flatMap(([x,y])=>[inc1(x,y),inc1(fold(x,SAME),fold(y,SAME)),inc1(fold(x,KEI,SAME),fold(y,KEI,SAME))]));
@@ -618,7 +698,7 @@ const viewTalk=()=>{const l=lesson(),free=S.mode==="free";
       `${hearBox()}<div class="row">${mic}<button data-a="give">정답 보기</button></div>`;
     }}
   return `<section class="dh"><div class="w"><div class="r"><h2>${l.ja?ruby(l.ja):esc(l.ko)}</h2><button data-go="${S.topic?"today":S.back}">나가기</button></div>${l.ja?`<p><b>${esc(l.ko)}</b></p>`:""}<p>${esc(l.sit)}</p></div></section>
-  <div class="w talk ${st.opt.one&&!free?"one":""}">${S.topic?"":`<div class="seg mt" role="group" aria-label="연습 방식">${MODES.map(([k,n,f])=>`<button data-m="${k}" aria-label="${f}" aria-pressed="${S.mode===k}">${n}</button>`).join("")}</div><p class="gd">${MG[S.mode]}</p>`}${S.op?`<div class="opp">${optRows()}</div>`:""}${!free&&!ME.on&&S.i<2&&hasName(l)&&S.mode!=="exam"?`<p class="gd">대화 속 キム은 예시 이름입니다. <a href="#more">내 이름 넣기</a></p>`:""}${body}<div class="turn ${S.i<(l.lines?.length||0)&&!free?"on":""}">${turn}<p id="live" class="gd" lang="ja" aria-live="polite"></p></div></div>`};
+  <div class="w talk ${st.opt.one&&!free?"one":""}">${S.topic?"":`<div class="seg mt" role="group" aria-label="연습 방식">${MODES.map(([k,n,f])=>`<button data-m="${k}" aria-label="${f}" aria-pressed="${S.mode===k}">${n}</button>`).join("")}</div><p class="gd">${MG[S.mode]}</p>`}${S.op?`<div class="opp">${optRows()}</div>`:""}${!free&&!ME.on&&S.i<2&&hasName(l)&&S.mode!=="exam"?`<p class="gd">대화 속 キム은 예시 이름입니다. <a href="#more">내 이름 넣기</a></p>`:""}${body}<div class="turn ${S.i<(l.lines?.length||0)&&!free?"on":""} ${turn.includes('data-a="mic"')?"mf":""}">${turn}<p id="live" class="gd" lang="ja" aria-live="polite"></p></div></div>`};
 
 const talkRow=(id)=>{const l=by(id);return `<li><div>${ruby(l.ja)}<p>${esc(l.ko)}</p><p class="note">${esc(l.sit)}${st.done[id]?` ${st.done[id].c}번 연습했습니다.`:""}</p></div><div class="row"><button data-go="s-${id}">${st.done[id]?"다시 하기":"대화 시작"}</button></div></li>`};
 const all=(t,h)=>`<details class="all"><summary>${t}</summary>${h}</details>`;
@@ -696,7 +776,7 @@ const viewLearn=()=>{const L=S.L,c=chap(L.c),a=cardsOf(L),x=a[L.i],q=L.k==="a"?"
   return `<div class="learn">${top}<div class="lc" id="lc">${b}</div><div class="lf"><button data-a="lprev" ${L.i?"":"disabled"}>이전</button>${x.ja?`<button data-say="${esc(x.ja)}">듣기</button>`:""}<button class="main" id="ln" data-a="lnext">다음</button></div></div>`};
 
 /* ---------- 알람: 안드로이드 앱에서만. 실제 울림은 앱(Alarm.java)이 맡고 여기서는 설정만 바꾼다 ---------- */
-const VER="1.12.3", BUILD=17; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
+const VER="1.12.4", BUILD=18; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
 const alm=(c,a="")=>{try{return JSON.parse(window.KaiwaApp.alarm(c,a))}catch{return null}};
 const DAYS=["일","월","화","수","목","금","토"],AGAIN=[0,5,10,15,30],SND=[["alarm","알람음"],["chime","짧은 알림음"],["vib","진동만"]];
 const hm=c=>`${c.h<12?"오전":"오후"} ${c.h%12||12}:${String(c.m).padStart(2,"0")}`;
@@ -1294,7 +1374,9 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return
 const held=e=>!st.opt.hands&&engine()&&e.target.closest?.("[data-a=mic]");
 const letGo=()=>{if(rec?.hold&&!rec.exam)stopMic()};
 app.addEventListener("pointerdown",e=>{const b=held(e);if(!b||b.disabled||e.button>0)return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch{}if(!rec)listen(heard,false,true)});
-app.addEventListener("pointerup",letGo);app.addEventListener("pointercancel",letGo);
+addEventListener("pointerup",letGo);addEventListener("pointercancel",letGo); // 녹음 중에 화면이 새로 그려져도 손을 뗀 것을 놓치지 않게 창 전체에서 받는다
+// 키보드로 말하는 중에 마이크를 다시 눌러도 키보드가 닫히지 않게 한다
+app.addEventListener("mousedown",e=>{if(!engine()&&e.target.closest?.("[data-a=mic]")&&document.activeElement?.id==="say")e.preventDefault()});
 app.addEventListener("contextmenu",e=>{if(held(e))e.preventDefault()});
 app.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&held(e)){e.preventDefault();if(!e.repeat&&!rec)listen(heard,false,true)}});
 app.addEventListener("keyup",e=>{if((e.key===" "||e.key==="Enter")&&held(e))letGo()});
