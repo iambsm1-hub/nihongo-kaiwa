@@ -778,7 +778,7 @@ const viewLearn=()=>{const L=S.L,c=chap(L.c),a=cardsOf(L),x=a[L.i],q=L.k==="a"?"
   return `<div class="learn">${top}<div class="lc" id="lc">${b}</div><div class="lf"><button data-a="lprev" ${L.i?"":"disabled"}>이전</button>${x.ja?`<button data-say="${esc(x.ja)}">듣기</button>`:""}<button class="main" id="ln" data-a="lnext">다음</button></div></div>`};
 
 /* ---------- 알람: 안드로이드 앱에서만. 실제 울림은 앱(Alarm.java)이 맡고 여기서는 설정만 바꾼다 ---------- */
-const VER="1.12.6", BUILD=20; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
+const VER="1.12.7", BUILD=21; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
 const alm=(c,a="")=>{try{return JSON.parse(window.KaiwaApp.alarm(c,a))}catch{return null}};
 const DAYS=["일","월","화","수","목","금","토"],AGAIN=[0,5,10,15,30],SND=[["alarm","알람음"],["chime","짧은 알림음"],["vib","진동만"]];
 const hm=c=>`${c.h<12?"오전":"오후"} ${c.h%12||12}:${String(c.m).padStart(2,"0")}`;
@@ -1128,7 +1128,13 @@ const viewX=()=>{if(!X){const c=k=>st.done["x:"+k]?.c,ks=[...Array(NEX)].map((_,
     <div class="act">${ph==="ask"||ph==="prep"?`<button class="main" data-x="ans">바로 답하기</button>`:""}${ph==="ans"?`${engine()?`<button class="main" data-x="mic" ${rec?"hidden":""}>녹음 시작</button>`:""}<button data-x="stop">답변 마치기</button>`:""}</div>`;
   return `${head}<div class="w talk xb">${b}</div>`};
 
-const impT=t=>{try{const v=JSON.parse(String(t).replace(/[<>]/g,""));if(!v?.done||!v.opt)throw 0;v.opt={...st.opt,nm:st.opt.nm||v.opt.nm};if(S.set&&!st.opt.nm&&v.opt.nm){st.opt.nm=v.opt.nm;const o=JSON.parse(S.set.b);S.set.b=JSON.stringify({...o,nm:v.opt.nm})}st=merge(st,v);applyName();save();draw();toast("기록을 합쳤습니다.")}catch{toast("기록을 읽지 못했습니다. 기록 전체인지 확인하세요.")}};
+// 파일이 상했거나 손으로 고친 것이어도 화면이 깨지지 않게, 꼴이 맞는 항목만 받는다
+const okRec=v=>{const O=x=>!!x&&typeof x==="object"&&!Array.isArray(x),N=Number.isFinite,F=(o,f)=>Object.fromEntries(Object.entries(O(o)?o:{}).filter(([,x])=>O(x)&&f(x)));if(!O(v)||!O(v.done)||!O(v.opt))throw 0;
+  return {...v,days:F(v.days,()=>1),done:F(v.done,x=>N(x.t)),cards:F(v.cards,x=>N(x.b)&&typeof x.d==="string"),ex:F(v.ex,x=>N(x.t)),my:F(v.my,x=>N(x.t)&&(x.ja==null||typeof x.ja==="string"&&typeof x.ko==="string"))}};
+const recN=()=>[Object.keys(st.done).length,Object.keys(st.cards).length,myAll().length];
+const impT=t=>{try{const v=okRec(JSON.parse(String(t).replace(/^\uFEFF/,"").replace(/[<>]/g,""))),n0=recN(),j0=JSON.stringify([st.days,st.done,st.cards,st.ex,st.my]);v.opt={...st.opt,nm:st.opt.nm||v.opt.nm};if(S.set&&!st.opt.nm&&v.opt.nm){st.opt.nm=v.opt.nm;const o=JSON.parse(S.set.b);S.set.b=JSON.stringify({...o,nm:v.opt.nm})}const y=scrollY;st=merge(st,v);applyName();save();draw();scrollTo(0,y);
+  const d=recN().map((x,i)=>x-n0[i]),W=["마친 연습","복습 카드","내 문장"].map((w,i)=>d[i]>0?`${w} ${d[i]}개`:"").filter(Boolean).join(", ");
+  toast(W?`기록을 합쳤습니다. ${W}가 더해졌습니다.`:JSON.stringify([st.days,st.done,st.cards,st.ex,st.my])===j0?"이미 모두 들어 있는 기록입니다.":"기록을 합쳤습니다. 더 최근 기록으로 바꿨습니다.")}catch{toast("기록을 읽지 못했습니다. 기록 전체인지 확인하세요.")}};
 /* ---------- 업무 실전: 상황 코스, 메일, 숫자 듣기 ---------- */
 const NKS=[["date","날짜·시간"],["qty","수량·금액"],["pr","공정 수치"],["mix","섞어서"]];
 const WT=[["b","코스"],["h","듣기"],["t","발표"],["m","메일"],["u","내 문장"]];
@@ -1263,7 +1269,10 @@ addEventListener("keydown",e=>{if(S.view!=="num"||!nq()||S.N.r||e.ctrlKey||e.met
 /* ---------- 기록 백업과 홈 화면 위젯: 앱 1.5부터. 파일과 위젯은 앱이 맡는다 ---------- */
 const BK=APP&&typeof window.KaiwaApp.backup==="function",WG=APP&&typeof window.KaiwaApp.widget==="function";
 const bkApp=(c,a="")=>{try{return JSON.parse(window.KaiwaApp.backup(c,a))}catch{return null}};
-const bkView=()=>{if(!APP)return "";if(!BK)return `<h3>기록 백업과 위젯</h3><p class="note">앱 1.5부터 쓸 수 있습니다. 아래 ‘버전’에서 새 앱을 받으세요.</p>`;
+// 웹: 앱이 만든 백업 파일을 골라 합친다
+const webPick=()=>{$("#bkf")?.remove();const f=document.createElement("input");f.type="file";f.id="bkf";f.hidden=true;f.accept=".json,application/json,text/plain,application/octet-stream";document.body.append(f);
+  f.onchange=async()=>{const x=f.files[0];f.remove();if(!x)return;if(x.size>2e7){toast("파일이 너무 큽니다. 앱이 만든 백업 파일인지 확인하세요.");return}let t;try{t=await x.text()}catch{toast("파일을 읽지 못했습니다. 휴대전화나 PC에 내려받은 뒤 다시 고르세요.");return}impT(t)};f.click()};
+const bkView=()=>{if(!APP)return `<h3>백업 파일 불러오기</h3><p class="note">앱에서 만든 백업 파일을 이 페이지의 기록에 합칩니다.</p><p class="gd">파일 이름은 ‘일본어회화-기록-날짜.json’이고, 휴대전화의 다운로드 폴더 안 ‘일본어 매일 회화’에 있습니다. PC에서 쓰려면 파일을 PC로 옮긴 뒤 고르세요. 지금 기록은 지워지지 않고, 같은 항목은 더 최근 것이 남습니다.</p><div class="row"><button data-bk="web">백업 파일 고르기</button></div>`;if(!BK)return `<h3>기록 백업과 위젯</h3><p class="note">앱 1.5부터 쓸 수 있습니다. 아래 ‘버전’에서 새 앱을 받으세요.</p>`;
   const b=bkApp("status")||{},d=new Date(b.last||0);
   return `<h3>기록 백업</h3>${b.auto?`<div class="opt"><label><input type="checkbox" data-opt="bk" ${st.opt.bk?"checked":""}>일주일에 한 번 자동 백업</label></div>`:""}<p class="note" id="bkl">${b.last?`마지막 백업: ${d.getMonth()+1}월 ${d.getDate()}일 ${hm({h:d.getHours(),m:d.getMinutes()})}`:"아직 백업하지 않았습니다."}</p><p class="gd">${b.auto?"휴대전화의 다운로드 폴더 안 ‘일본어 매일 회화’에 파일로 저장합니다. 최근 4개만 남깁니다. ":"누르면 저장할 곳을 고릅니다. "}새 휴대전화에서는 이 파일을 옮긴 뒤 ‘파일에서 되돌리기’로 고르세요. 파일에는 설정에 넣은 이름과 소속도 들어 있습니다.</p><div class="row"><button data-bk="save">지금 백업</button><button data-bk="pick">파일에서 되돌리기</button></div>
   ${WG&&bkApp("canpin")?.ok?`<h3>홈 화면 위젯</h3><p class="gd">남은 복습 수와 이어 할 곳을 홈 화면에서 바로 봅니다. 누르면 하던 곳이 열립니다.</p><div class="row"><button data-bk="pin">위젯 추가</button></div>`:""}`};
@@ -1319,7 +1328,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return
   else if(d.nf)nField(+d.nf)
   else if(d.a==="nnext")nNext()
   else if(d.nk){S.N=nNew(d.nk);draw();scrollTo(0,0);nPlay()}
-  else if(d.bk)bkDo(d.bk)
+  else if(d.bk==="web")webPick();else if(d.bk)bkDo(d.bk)
   else if(d.a==="ssave")setSave();
   else if(d.a==="sundo"){setUndo();draw();toast("바꾸기 전으로 되돌렸습니다.")}
   else if(d.lnew){S.L=null;go(d.lnew)}
