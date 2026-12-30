@@ -117,6 +117,7 @@ select,input[type=text],textarea{background:var(--sf);border:1.5px solid transpa
 /* 알람 */
 .alm{display:grid;gap:12px;margin-top:10px}.alm input[type=time]{font-size:34px;font-weight:700;padding:10px 16px;width:100%;max-width:300px;border:0;border-radius:16px;background:var(--sf);color:var(--ink)}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.days button{padding:0;min-height:46px}
 .wake{min-height:calc(100dvh/var(--fs));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px 18px;background:var(--or);color:#fff}.wake .ck{font-size:80px;font-weight:700;letter-spacing:-.04em;line-height:1}.wake button{width:100%;max-width:420px;min-height:62px;font-size:19px;background:#ffffff2e;color:#fff;border-radius:18px}.wake .main{min-height:78px;font-size:23px;background:#fff;color:#1a1817}
+.nmf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 10px}.nmf label{display:grid;gap:6px;font-size:14px;color:var(--soft)}.nmf input{width:100%;min-width:0;min-height:48px;padding:10px 14px;border:0;border-radius:14px;background:var(--sf);color:var(--ink);font-size:17px}.nmf input::placeholder{color:var(--soft);opacity:.7}.list.nmp li{display:flex;justify-content:space-between;align-items:center;gap:12px}.nmp .say{white-space:nowrap;flex:none}.nmf input:focus{background:var(--sf)}
 #imp{width:100%;margin-top:10px}
 #toast{width:max-content;position:fixed;left:50%;top:16px;translate:-50%;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;max-width:90vw;z-index:9;box-shadow:0 6px 24px #0003}
 .app [data-m=free],.app [data-a=ai],.app [data-x=fb],.app #own,.app [data-free],.app .noapp{display:none!important}
@@ -155,14 +156,49 @@ const hangul=src=>{const s=hira(kana(src));let o="";
     if(HM[c]&&x in VW&&(/[ゃゅょ]/.test(x)||/[ふてでちじしゔう]/.test(c))){let k=HM[c].charCodeAt(0)-0xAC00,v=VW[x];const j=/[じちし]/.test(c);
       if(j&&c!=="し")v={2:0,17:13,12:8}[v]??v;if(c==="う")v={0:9,20:16,5:15,8:14}[v]??v;
       o+=String.fromCharCode(0xAC00+Math.floor(k/588)*588+v*28);i++;continue}
-    o+=HM[c]||({"。":". ","、":", ","！":"! ","？":"? "}[c]??c)}
+    o+=HM[c]||({"。":". ","、":", ","！":"! ","？":"? ","・":" "}[c]??c)}
   return o.trim()};
+
+/* ---------- 내 이름: 대본의 {s} 성, {f} 성·이름, {g} 이름, {N}/{G} 한국어 이름을 설정한 이름으로 바꾼다 ---------- */
+const NMK="\u0001",WILD=new Map(); // WILD: 이름이 든 문장 → 이름 자리를 표시한 채점용 문장
+// 한글 이름 → 가타카나. 성은 첫소리를 맑게(정→チョン), 이름은 관행대로 ㄷ·ㅂ·ㅈ을 흐리게(지훈→ジフン) 적는다
+const KROW={k:"カキクケコ",g:"ガギグゲゴ",n:"ナニヌネノ",r:"ラリルレロ",m:"マミムメモ",p:"パピプペポ",b:"バビブベボ",h:"ハヒフヘホ"},
+  KV=["a","e","ya","e","o","e","yo","e","o","wa","we","we","yo","u","wo","we","wi","yu","u","wi","i"];
+const mora=(c,v)=>{const x=v.at(-1),i="aiueo".indexOf(x),y=v.length>1&&v[0],s="ァィゥェォ"[i],Y={a:"ャ",u:"ュ",o:"ョ"}[x];
+  if(!c)return y==="w"?{a:"ワ",i:"ウィ",e:"ウェ",o:"ウォ"}[x]:y==="y"?{a:"ヤ",u:"ユ",o:"ヨ"}[x]:"アイウエオ"[i];
+  if(c==="s")return y==="w"?"ス"+s:y==="y"?"シ"+Y:"サシスセソ"[i];
+  if(c==="c"||c==="j"){const B=c==="c"?"チ":"ジ";return y==="w"&&x==="a"?B+"ャ":x==="i"?B:x==="e"?B+"ェ":B+Y}
+  if(c==="t"||c==="d"){const B=c==="t"?["タ","ティ","トゥ","テ","ト"]:["ダ","ディ","ドゥ","デ","ド"];return y==="w"?B[2]+s:y==="y"?(c==="t"?"テ":"デ")+Y:B[i]}
+  if(y==="w")return c==="h"?"フ"+(x==="u"?"":s):KROW[c][2]+s;
+  return y==="y"?KROW[c][1]+Y:KROW[c][i]};
+const toKana=(h,given)=>{const L=[...h].map(c=>c.charCodeAt(0)-0xAC00);if(!L.length||L.some(c=>c<0||c>11171))return "";let o="",pv=null; // pv: 앞 글자의 받침
+  L.forEach((c,k)=>{const i=Math.floor(c/588),v=Math.floor(c%588/28),f=c%28,nx=L[k+1],ni=nx==null?-1:Math.floor(nx/588);
+    const first=k===0,hard=pv&&/[ktp]/.test(pv);let C=["k","k","n","t","t","r","m","p","p","s","s","","c","c","c","k","t","p","h"][i];
+    if(!first&&!hard&&[0,3,7,12].includes(i))C={k:"g",t:"d",p:"b",c:"j"}[C];else if(first&&given&&[3,7,12].includes(i))C={t:"d",p:"b",c:"j"}[C];
+    if(i===11&&pv&&pv!=="ng")C={k:"g",t:"d",p:"b",n:"n",m:"m",r:"r"}[pv]; // 받침이 모음으로 이어짐: 선우 → ソヌ
+    o+=v===7&&!C?"イェ":mora(C,v===19&&C?"i":KV[v]);
+    const F=["","k","k","k","n","n","n","t","r","k","m","r","r","r","p","r","m","p","p","t","t","ng","t","t","k","t","p",""][f];pv=F;
+    if(F&&!(ni===11&&F!=="ng"))o+={k:"ク",n:"ン",ng:"ン",t:"ッ",r:"ル",m:"ム",p:"プ"}[F]});
+  return o};
+const kTxt=(s,n)=>String(s??"").normalize("NFC").replace(/[^\p{L} ]/gu,"").trim().slice(0,n);
+const kKana=(s,n)=>String(s??"").normalize("NFKC").replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)).replace(/[^ァ-ヺー]/g,"").slice(0,n);
+// nm: {a 성, b 이름, ja 성 가타카나, jb 이름 가타카나}. 가타카나가 비면 한글에서 만든다
+const nmOf=n=>{const a=kTxt(n?.a,12),b=kTxt(n?.b,16),x=kKana(n?.ja,12)||toKana(a,false),y=kKana(n?.jb,16)||toKana(b,true),on=!!(x||y);
+  if(!on)return{on,s:"キム",f:"キム",g:"キム",N:"김",G:"김",a,b};
+  const sp=/[A-Za-z]/.test(a+b)?" ":"";
+  return{on,s:x||y,f:x&&y?x+"・"+y:x||y,g:y||x,N:(a+sp+b).trim()||x+y,G:b||a||y||x,vo:!!b,a,b}};
+const fin=w=>{const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c<11172&&c%28>0};
+const fill=(t,m)=>{const pk=m.s==="パク"||m.N[0]==="박",v={s:m.s,f:m.f,g:m.g,N:m.N,G:m.G,o:pk?"チェ":"パク",p:pk?"최":"박","은":pk?"는":"은","이라고":fin(m.N)?"이라고":"라고","이야":fin(m.N)?"이야":"야","G아":m.vo?m.G+(fin(m.G)?"아":"야"):m.G+" 씨"};
+  return t.replace(/\{([^{}]+)\}/g,(_,k)=>v[k]??_)};
+const TPL=[];for(const o of [...LESSONS.flatMap(l=>[l,...l.lines]),...XQ])for(const k in o)if(typeof o[k]==="string"&&/\{[^{}]+\}/.test(o[k]))TPL.push([o,k,o[k]]);
+let ME;const applyName=()=>{ME=nmOf(st.opt.nm);WILD.clear();for(const[o,k,t]of TPL){o[k]=fill(t,ME);if(/\{[sfg]\}/.test(t))WILD.set(o[k],fill(t.replace(/\{[sfg]\}/g,NMK),ME))}};
+const hasName=l=>TPL.some(([o])=>l.lines?.includes(o));
 
 /* ---------- 저장 ---------- */
 const KEY="kaiwa-v1", blank=()=>({days:{},done:{},cards:{},ex:{},last:"",opt:{furi:true,ko:true,pron:false,auto:true,hands:true,rate:.9,mode:"follow",lv:1,cat:"",stg:0,fs:1.2,one:true}});
 let st=blank();
 const merge=(a,b)=>{const r=blank();if(!b)return a;
-  Object.assign(r.opt,b.opt,a.opt);r.opt.hands=false;delete r.opt.sg;r.opt.fs=+r.opt.fs||1.2;r.opt.stg=+r.opt.stg||0;
+  Object.assign(r.opt,b.opt,a.opt);r.opt.nm=a.opt.nm||b.opt.nm||null;r.opt.hands=false;delete r.opt.sg;r.opt.fs=+r.opt.fs||1.2;r.opt.stg=+r.opt.stg||0;
   for(const s of [b,a]){
     for(const[k,v]of Object.entries(s.days||{})){const o=r.days[k]||={n:0,s:0,r:0,f:0};for(const p in o)o[p]=Math.max(o[p],v[p]||0)}
     for(const[k,v]of Object.entries(s.done||{}))if(!r.done[k]||v.t>=r.done[k].t)r.done[k]={...v};
@@ -170,7 +206,7 @@ const merge=(a,b)=>{const r=blank();if(!b)return a;
     for(const[k,v]of Object.entries(s.ex||{}))if(!r.ex[k]||v.t>=r.ex[k].t)r.ex[k]={...v}}
   r.last=Object.entries(r.done).filter(x=>!x[0].includes(":")).sort((x,y)=>y[1].t-x[1].t)[0]?.[0]||"";return r};
 try{st=merge(JSON.parse(localStorage.getItem(KEY))||st,null)}catch{}
-st=merge(st,blank());
+st=merge(st,blank());applyName();
 let ref=null,busy=false,again=false;
 const push=async()=>{if(!ref)return;if(busy){again=true;return}busy=true;
   try{await ref.set(JSON.parse(JSON.stringify(st)))}catch(e){console.warn("save",e)}
@@ -186,7 +222,7 @@ use("tts").then(t=>{tts=t;t?.onSound?.(({drawn,on})=>{if(drawn&&!on)toast("화�
 (async()=>{const[db,user]=await Promise.all([use("db"),use("user")]);if(!db||!user)return;
   try{const id=await user.id();if(!id)return;const d=db.doc("data/users/"+id+"/progress"),s=await d.get();
     if(!s.exists&&s.metadata?.fromCache)return;
-    if(s.exists)st=merge(st,s.data());ref=d;save();if(["today","words","talks","chap","road"].includes(S.view)||S.view==="sjpt"&&!X)draw()}catch(e){console.warn("load",e)}})();
+    if(s.exists){st=merge(st,s.data());applyName()}ref=d;save();if(["today","words","talks","chap","road"].includes(S.view)||S.view==="sjpt"&&!X)draw()}catch(e){console.warn("load",e)}})();
 
 /* ---------- 음성 ---------- */
 window.speechSynthesis?.getVoices(); // 목록은 늦게 채워지므로 미리 불러 둔다
@@ -260,10 +296,11 @@ const heard=t=>{if(S.view==="quiz"&&kq()?.t==="s"){S.res={t,s:score(t,kq().ja)};
 
 /* ---------- 채점: 글자 유사도(편집 거리) ---------- */
 const norm=s=>hira(s.normalize("NFKC")).toLowerCase().replace(/[\s。、！？!?,.・「」~]/g,"");
-const sim=(a,b)=>{a=norm(a);b=norm(b);if(!a||!b)return 0;let p=[...Array(b.length+1).keys()];
-  for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(q[j-1]+1,p[j]+1,p[j-1]+(a[i-1]!==b[j-1]));p=q}
-  return Math.round(100*(1-p[b.length]/Math.max(a.length,b.length)))};
-const score=(t,src)=>Math.max(sim(t,plain(src)),sim(t,src.replace(RB,"$2")));
+const sim=(a,b)=>{a=norm(a);b=norm(b);if(!a||!b)return 0;const P=[[...Array(b.length+1).keys()]];
+  for(let i=1;i<=a.length;i++){const p=P[i-1],q=P[i]=[i];for(let j=1;j<=b.length;j++){q[j]=Math.min(q[j-1]+1,p[j]+1,p[j-1]+(a[i-1]!==b[j-1]));
+    if(b[j-1]===NMK)for(let d=1;d<=9&&d<=i;d++)q[j]=Math.min(q[j],P[i-d][j-1])}} // 이름 자리에는 1~9글자 무엇이 와도 맞은 것으로 본다
+  return Math.round(100*(1-P[a.length][b.length]/Math.max(a.length,b.length)))};
+const score=(t,src)=>{src=WILD.get(src)||src;return Math.max(sim(t,plain(src)),sim(t,src.replace(RB,"$2")))};
 
 let X=null; // 진행 중인 SJPT 연습
 /* ---------- 상태와 이동 ---------- */
@@ -409,7 +446,7 @@ const viewTalk=()=>{const l=lesson(),free=S.mode==="free";
       `${hearBox()}<div class="row">${mic}<button data-a="give">정답 보기</button></div>`;
     }}
   return `<section class="dh"><div class="w"><div class="r"><h2>${l.ja?ruby(l.ja):esc(l.ko)}</h2><button data-go="${S.topic?"today":S.back}">나가기</button></div>${l.ja?`<p><b>${esc(l.ko)}</b></p>`:""}<p>${esc(l.sit)}</p></div></section>
-  <div class="w talk ${st.opt.one&&!free?"one":""}">${S.topic?"":`<div class="seg" role="group" aria-label="연습 방식">${MODES.map(([k,n])=>`<button data-m="${k}" aria-pressed="${S.mode===k}">${n}</button>`).join("")}</div>`}${opts()}${body}<div class="turn ${S.i<(l.lines?.length||0)&&!free?"on":""}">${turn}<p id="live" class="note" lang="ja" aria-live="polite"></p></div></div>`};
+  <div class="w talk ${st.opt.one&&!free?"one":""}">${S.topic?"":`<div class="seg" role="group" aria-label="연습 방식">${MODES.map(([k,n])=>`<button data-m="${k}" aria-pressed="${S.mode===k}">${n}</button>`).join("")}</div>`}${opts()}${!free&&!ME.on&&S.i<2&&hasName(l)?`<p class="note">대화 속 キム은 예시 이름입니다. <a href="#more">내 이름 넣기</a></p>`:""}${body}<div class="turn ${S.i<(l.lines?.length||0)&&!free?"on":""}">${turn}<p id="live" class="note" lang="ja" aria-live="polite"></p></div></div>`};
 
 const talkRow=(id)=>{const l=by(id);return `<li><div>${ruby(l.ja)}<p>${esc(l.ko)}</p><p class="note">${esc(l.sit)}${st.done[id]?` ${st.done[id].c}번 연습했습니다.`:""}</p></div><div class="row"><button data-go="s-${id}">${st.done[id]?"다시 하기":"대화 시작"}</button></div></li>`};
 const all=(t,h)=>`<details class="all"><summary>${t}</summary>${h}</details>`;
@@ -483,20 +520,20 @@ const viewLearn=()=>{const L=S.L,c=chap(L.c),a=cardsOf(L),x=a[L.i],q=L.k==="a"?"
   return `<div class="learn">${top}<div class="lc" id="lc">${b}</div><div class="lf"><button data-a="lprev" ${L.i?"":"disabled"}>이전</button>${x.ja?`<button data-say="${esc(x.ja)}">듣기</button>`:""}<button class="main" id="ln" data-a="lnext">다음</button></div></div>`};
 
 /* ---------- 알람: 안드로이드 앱에서만. 실제 울림은 앱(Alarm.java)이 맡고 여기서는 설정만 바꾼다 ---------- */
-const VER="1.5", BUILD=6; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
+const VER="1.6", BUILD=7; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
 const alm=(c,a="")=>{try{return JSON.parse(window.KaiwaApp.alarm(c,a))}catch{return null}};
 const DAYS=["일","월","화","수","목","금","토"],AGAIN=[0,5,10,15,30],SND=[["alarm","알람음"],["chime","짧은 알림음"],["vib","진동만"]];
 const hm=c=>`${c.h<12?"오전":"오후"} ${c.h%12||12}:${String(c.m).padStart(2,"0")}`;
 const dayTxt=d=>d===127?"매일":d===62?"평일":d===65?"주말":DAYS.filter((_,i)=>d>>i&1).join("·");
 const nextTxt=t=>{if(!t)return "";const d=new Date(t),n=new Date(),k=Math.round((new Date(d).setHours(0,0,0,0)-new Date(n).setHours(0,0,0,0))/864e5);return `다음 알람: ${k===0?"오늘":k===1?"내일":`${d.getMonth()+1}월 ${d.getDate()}일`}(${DAYS[d.getDay()]}) ${hm({h:d.getHours(),m:d.getMinutes()})}`};
 // 설정은 저장하기를 눌러야 확정된다. b: 저장된 보기·음성 설정, a: 고치고 있는 알람, m: 상태 글
-const OK=["furi","ko","pron","auto","rate","fs"],optJ=()=>JSON.stringify(Object.fromEntries(OK.map(k=>[k,st.opt[k]])));
+const OK=["furi","ko","pron","auto","rate","fs","nm"],optJ=()=>JSON.stringify(Object.fromEntries(OK.map(k=>[k,st.opt[k]??null])));
 const setIn=()=>S.set||=({b:optJ(),a:APP?alm("get")?.cfg||null:null,m:""});
 const almOff=()=>!!S.set?.a&&JSON.stringify(S.set.a)!==JSON.stringify(alm("get")?.cfg);
 const dirty=()=>!!S.set&&(S.set.b!==optJ()||almOff());
 const setUndo=()=>{Object.assign(st.opt,JSON.parse(S.set.b));S.set=null;save()};
 const setLeave=()=>{if(!S.set)return;if(dirty()){setUndo();toast("저장하지 않은 설정은 원래대로 되돌렸습니다.")}S.set=null};
-const setSave=()=>{const al=almOff(),a=S.set.a;if(al)alm("set",JSON.stringify(a));S.set=null;save();setIn().m="저장했습니다";const n=alm("get");toast(al?a.on?`저장했습니다. ${nextTxt(n?.next)}`:"저장했습니다. 알람은 꺼져 있습니다.":"저장했습니다.");if(al&&a.on&&!n?.notif)alm("notif");draw()};
+const setSave=()=>{const al=almOff(),a=S.set.a;if(al)alm("set",JSON.stringify(a));S.set=null;applyName();save();setIn().m="저장했습니다";const n=alm("get");toast(al?a.on?`저장했습니다. ${nextTxt(n?.next)}`:"저장했습니다. 알람은 꺼져 있습니다.":"저장했습니다.");if(al&&a.on&&!n?.notif)alm("notif");draw()};
 const setBar=()=>bar(dirty()?`<b class="no">저장<br>안 됨</b><button data-a="sundo">취소</button><button class="main" data-a="ssave">저장하기</button>`:`<b>✓ ${S.set.m||"저장됨"}</b><button class="main" disabled>저장하기</button>`);
 const almView=()=>{if(!APP)return `<h3>아침 알람</h3><p class="note">알람은 안드로이드 앱의 설정에서 켭니다. 웹페이지는 닫혀 있을 때 알람을 울릴 수 없습니다.</p>`;
   const a=alm("get");if(!a)return "";const c=S.set.a,sv=a.cfg,b=(k,v,n,on)=>`<button data-al="${k}" data-v="${v}" aria-pressed="${on}">${n}</button>`;
@@ -530,7 +567,17 @@ if(APP)window.__upd=(r,asked)=>{if(r==="new"){updNew=true;if(S.view==="today"||S
   if(asked)toast({new:"새 내용을 받았습니다.",same:"최신 내용입니다.",app:"새 앱을 먼저 설치해야 합니다.",fail:"확인하지 못했습니다. 인터넷 연결을 확인하고 잠시 뒤에 다시 눌러 주세요."}[r]||"");if(S.view==="more"){const y=scrollY;draw();scrollTo(0,y)}};
 
 /* ---------- 설정 ---------- */
+// 이름 입력: 한글을 넣으면 가타카나가 따라 바뀌고, 직접 고치면 고친 표기를 쓴다
+const nmIn=(k,lab,ph,v,ja)=>`<label>${lab}<input type="text" data-nm="${k}" value="${esc(v)}" placeholder="${esc(ph)}" maxlength="16" autocomplete="off" ${ja?'lang="ja"':""}></label>`;
+const nmPrev=()=>{const n=st.opt.nm||{},m=nmOf(n);if(!m.on)return n.a||n.b?`<p class="note">일본어 표기를 만들지 못했습니다. 가타카나 칸에 직접 넣어 주세요.</p>`:`<p class="note">비워 두면 예시 이름 ${ruby("キム")}(김)으로 연습합니다.</p>`;
+  const t=`はじめまして。${m.f}と申[もう]します。`,c=`${m.s}さん、よろしくお願[ねが]いします。`;
+  return `<ul class="list nmp"><li><div><p class="note">내가 말할 때</p>${ruby(t)}</div>${sayBtn(t)}</li><li><div><p class="note">상대가 부를 때</p>${ruby(c)}</div>${sayBtn(c)}</li></ul>`};
+const nmView=()=>{const n=st.opt.nm||{};return `<h3>내 이름</h3><p class="note">저장하면 회화와 SJPT 답안에 이 이름이 들어갑니다.</p><div class="nmf">${nmIn("a","성","김",n.a)}${nmIn("b","이름","민수",n.b)}${nmIn("ja","성 (가타카나)",toKana(kTxt(n.a,12),false)||"キム",n.ja,1)}${nmIn("jb","이름 (가타카나)",toKana(kTxt(n.b,16),true)||"ミンス",n.jb,1)}</div><p class="note">가타카나는 비워 두면 한글에서 자동으로 만듭니다. 여권이나 명함의 표기가 다르면 직접 넣으세요.</p><div id="nmp">${nmPrev()}</div>`};
+const nmSet=e=>{setIn();const n=st.opt.nm={a:"",b:"",ja:"",jb:"",...st.opt.nm,[e.dataset.nm]:e.value};if(!n.a&&!n.b&&!n.ja&&!n.jb&&!JSON.parse(S.set.b).nm)st.opt.nm=null;S.set.m="";
+  const q=k=>app.querySelector(`[data-nm=${k}]`);q("ja").placeholder=toKana(kTxt(n.a,12),false)||"キム";q("jb").placeholder=toKana(kTxt(n.b,16),true)||"ミンス";
+  $("#nmp").innerHTML=nmPrev();app.querySelector(".act").outerHTML=setBar()};
 const viewMore=()=>{setIn();return `<section class="sec"><div class="w talk"><h2>설정</h2>
+  ${nmView()}
   ${almView()}
   <h3>글자 크기</h3><div class="row fsz">${[[1,"보통"],[1.2,"크게"],[1.4,"아주 크게"]].map(([v,n])=>`<button data-fs="${v}" aria-pressed="${st.opt.fs===v}">${n}</button>`).join("")}</div>
   <h3>보기와 음성</h3>${optRows()}
@@ -634,9 +681,9 @@ const FMT='일본어 표기 규칙: 한자·숫자·영문에는 반드시 바�
 const aiErr=e=>e?.code==="not_granted"?"Claude 사용이 허용되지 않았습니다. 허용하면 자유 대화를 쓸 수 있습니다.":e?.code==="rate_limited"?"요청이 많아 잠시 쉬어야 합니다. 조금 뒤 다시 시도하세요.":e==="none"?"이 화면에서는 Claude와 대화할 수 없습니다. claude.ai에 로그인해 열어 주세요.":"답을 받지 못했습니다. 다시 시도하세요.";
 let run=0;
 const ask=async()=>{const l=lesson(),my=++run;let said="";S.wait=true;S.err="";S.show=false;
-  const rule=`너는 한국인의 일본어 회화 연습 상대다. 등장인물: ${l.who}(${l.role}). 상황: ${l.sit} 학습 주제: ${l.ko}. 난이도: ${STAGES[l.st-1][2]} (${STAGES[l.st-1][0]}).
+  const rule=`너는 한국인의 일본어 회화 연습 상대다. 등장인물: ${l.who}(${l.role}). 상황: ${l.sit} 학습 주제: ${l.ko}. 난이도: ${STAGES[l.st-1][2]} (${STAGES[l.st-1][0]}).${ME.on?` 학습자의 이름: ${ME.N}(일본어 ${ME.f}). 상대역은 관계에 맞게 「${ME.s}さん」이나 「${ME.s}様」로 자연스럽게 부른다.`:""}
 역할을 유지하며 한 번에 1~2문장만 말하고, 대화가 이어지도록 질문이나 반응으로 끝낸다. 난이도에 맞는 어휘만 쓴다. 상황에 맞는 존댓말을 쓴다. PR은 포토레지스트를 뜻한다. 기술 내용은 사실에 맞게 말하고 실제 회사명은 쓰지 않는다.
-학습자가 말하면 fix로 평가한다. 문제없으면 ok:true, better는 "". 틀리거나 어색하거나 한국어로 썼으면 ok:false, better에 자연스러운 일본어, why에 이유를 한국어 1~2문장으로 쓴다. 사소한 차이는 지적하지 말고, 실제로 틀린 것은 분명히 알려 준다. better는 학습자가 한 말의 뜻을 그대로 둔 채 표현만 고친다. 학습자가 말한 이름·회사명·숫자·날짜·사실은 절대 바꾸지 말고 그대로 쓰며, 대본 속 이름(キム 등)으로 바꾸지 않는다. 상대역 대사도 학습자가 실제로 한 말에 맞춰 답하고, 학습자를 부를 때는 학습자가 밝힌 이름을 쓴다(밝히지 않았으면 이름을 지어내지 않는다). 첫 발화에서는 fix를 null로 한다.
+학습자가 말하면 fix로 평가한다. 문제없으면 ok:true, better는 "". 틀리거나 어색하거나 한국어로 썼으면 ok:false, better에 자연스러운 일본어, why에 이유를 한국어 1~2문장으로 쓴다. 사소한 차이는 지적하지 말고, 실제로 틀린 것은 분명히 알려 준다. better는 학습자가 한 말의 뜻을 그대로 둔 채 표현만 고친다. 학습자가 말한 이름·회사명·숫자·날짜·사실은 절대 바꾸지 말고 그대로 쓰며, 대본 속 예시 이름(キム 등)으로 바꾸지 않는다. 상대역 대사도 학습자가 실제로 한 말에 맞춰 답하고, 학습자를 부를 때는 학습자가 대화에서 밝힌 이름을 먼저 쓰고, 없으면 위에 적힌 학습자의 이름을 쓴다(둘 다 없으면 이름을 지어내지 않는다). 첫 발화에서는 fix를 null로 한다.
 hint에는 학습자가 다음에 말할 만한 답 2개를 쓴다. ${FMT}
 JSON만 출력: {"fix":null 또는 {"ok":true,"better":"","why":""},"ja":"상대역 대사","ko":"한국어 뜻","hint":[{"ja":"","ko":""},{"ja":"","ko":""}]}`;
   const h=S.chat.map(m=>m.me?{role:"user",content:m.text}:{role:"assistant",content:JSON.stringify({fix:m.fix||null,ja:m.ja,ko:m.ko,hint:m.hint})});
@@ -817,7 +864,7 @@ app.addEventListener("keyup",e=>{if((e.key===" "||e.key==="Enter")&&held(e))letG
 app.addEventListener("submit",e=>{e.preventDefault();const id=e.target.id;
   if(id==="ft"){clearTimeout(kt);const t=$("#say").value.trim();if(t&&!S.wait){S.draft="";heard(t)}}
   else if(id==="own"){const t=$("#topic").value.trim();if(t)free({id:"own",st:+$("#lv").value,ja:"",ko:t,who:"상대방",role:"이 상황에 맞는 상대역",sit:"내가 정한 상황입니다.",lines:[],words:[]})}});
-app.addEventListener("input",e=>{if(e.target.id==="say"){S.draft=e.target.value;kbInput()}if(e.target.id==="q"){S.q=e.target.value;$("#wr").innerHTML=wordRows()}});
+app.addEventListener("input",e=>{if(e.target.dataset.nm)nmSet(e.target);if(e.target.id==="say"){S.draft=e.target.value;kbInput()}if(e.target.id==="q"){S.q=e.target.value;$("#wr").innerHTML=wordRows()}});
 app.addEventListener("change",e=>{const o=e.target.dataset.opt;if(o){st.opt[o]=e.target.checked;if(S.set)S.set.m="";save();draw();app.querySelector(`[data-opt="${o}"]`)?.focus({preventScroll:true})}if(e.target.id==="rate"){st.opt.rate=+e.target.value;save();if(S.view==="more"){draw();$("#rate")?.focus({preventScroll:true})}}});
 addEventListener("change",e=>{if(e.target.id==="at"&&/^\d\d:\d\d$/.test(e.target.value)){const[h,m]=e.target.value.split(":").map(Number);almSet({h,m});const y=scrollY;draw();scrollTo(0,y)}});
 addEventListener("visibilitychange",()=>{if(document.hidden){S.auto=false;clearTimeout(lt);hush()}});
