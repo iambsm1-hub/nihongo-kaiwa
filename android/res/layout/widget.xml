@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/w_root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:background="@drawable/w_bg" android:padding="12dp">
+  <LinearLayout android:id="@+id/w_review" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:gravity="center_vertical" android:paddingLeft="4dp" android:paddingRight="4dp">
+    <TextView android:id="@+id/w_label" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="오늘 남은 복습" android:textSize="14sp" android:textColor="@color/w_soft" android:maxLines="2"/>
+    <TextView android:id="@+id/w_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="–" android:textSize="26sp" android:textStyle="bold" android:textColor="@color/w_ink" android:singleLine="true"/>
+  </LinearLayout>
+  <LinearLayout android:id="@+id/w_go" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/w_btn" android:paddingLeft="14dp" android:paddingRight="14dp" android:paddingTop="7dp" android:paddingBottom="8dp">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="이어하기" android:textSize="15sp" android:textStyle="bold" android:textColor="#ffffffff" android:singleLine="true"/>
+    <TextView android:id="@+id/w_where" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="앱을 한 번 열어 주세요" android:textSize="12sp" android:textColor="#ffffffff" android:singleLine="true" android:ellipsize="end"/>
+  </LinearLayout>
+</LinearLayout>

@@ -5,6 +5,8 @@
 - `index.html, yomi.js, dialogs.js, course.js, kana.js, sjpt.js`: 학습 화면과 내용. `yomi.js`는 소리를 화면의 읽는 법에 맞추는 사전
 - `android/`: 앱 소스
 - `release/`: 앱이 내려받는 파일. `update.json`(번호와 검사값), `app.html`(학습 화면), `nihongo-kaiwa.apk`(설치 파일)
+- `work.js`: 업무 상황 코스, 비즈니스 메일, 숫자 듣기.
+- `acc.js`: 단어 억양. [Kanjium](https://github.com/mifunetoshiro/kanjium)(Uros O., [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/))을 UniDic 2.1.2(The UniDic Consortium, BSD)와 대조해 일치한 단어만 실었습니다. 이 목록도 CC BY-SA 4.0을 따릅니다.
 - `kana.js`: 히라가나·가타카나 과정. 획순 좌표(`KV`)는 [KanjiVG](https://kanjivg.tagaini.net) (Copyright (C) 2009/2010/2011 Ulrich Apel)에서 뽑은 것으로 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)이 적용됩니다.
 
 ## 내용만 고칠 때 (앱에 자동 반영)

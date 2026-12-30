@@ -80,7 +80,7 @@ public class MainActivity extends Activity {
     int over = WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON | WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON;
     if ("wake".equals(go)) { getWindow().addFlags(over); return go; } // 잠금 화면 위에 띄운다
     if (Alarm.ringing(this)) Alarm.done(this);
-    return "start".equals(go) ? go : null;
+    return "start".equals(go) || "cont".equals(go) || "review".equals(go) ? go : null;
   }
 
   @Override protected void onNewIntent(Intent i) {
@@ -171,6 +171,46 @@ public class MainActivity extends Activity {
     send("sr", "permission", r.length > 0 && r[0] == PackageManager.PERMISSION_GRANTED ? "yes" : "no");
   }
 
+  private static final int SAVE = 3, PICK = 4;
+  private String pending; // 저장할 곳을 고르는 동안 들고 있는 기록
+
+  /** 기록 백업 명령. 결과는 JSON으로 바로 돌려주고, 파일을 고르는 화면이 필요한 일은 나중에 send로 알린다. */
+  private String backup(final String cmd, final String data) {
+    String ok = "true";
+    if (cmd.equals("save")) {
+      if (Backup.auto()) ok = String.valueOf(Backup.save(this, data));
+      else {
+        ok = "\"ask\"";
+        ui.post(new Runnable() { @Override public void run() { pending = data; ask(new Intent(Intent.ACTION_CREATE_DOCUMENT).putExtra(Intent.EXTRA_TITLE, Backup.name()).setType("application/json"), SAVE); } });
+      }
+    } else if (cmd.equals("pick")) ui.post(new Runnable() { @Override public void run() { ask(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), PICK); } });
+    else if (cmd.equals("canpin")) ok = String.valueOf(Build.VERSION.SDK_INT >= 26 && android.appwidget.AppWidgetManager.getInstance(this).isRequestPinAppWidgetSupported());
+    else if (cmd.equals("pin") && Build.VERSION.SDK_INT >= 26) android.appwidget.AppWidgetManager.getInstance(this).requestPinAppWidget(new android.content.ComponentName(this, Widget.class), null, null);
+    return "{\"ok\":" + ok + ",\"auto\":" + Backup.auto() + ",\"last\":" + Backup.prefs(this).getLong("last", 0) + "}";
+  }
+  private void ask(Intent i, int code) {
+    try { startActivityForResult(i.addCategory(Intent.CATEGORY_OPENABLE), code); } catch (RuntimeException e) { send("file", "", "err"); }
+  }
+  @Override protected void onActivityResult(final int code, int result, Intent i) {
+    super.onActivityResult(code, result, i);
+    final Uri u = result == RESULT_OK && i != null ? i.getData() : null;
+    final String data = pending;
+    pending = null;
+    if (u == null || code != PICK && (code != SAVE || data == null)) return;
+    new Thread(new Runnable() { @Override public void run() {
+      try {
+        if (code == SAVE) { Backup.write(getContentResolver(), u, data); Backup.done(MainActivity.this); send("file", "", "saved"); return; }
+        try (java.io.InputStream in = getContentResolver().openInputStream(u)) {
+          if (in == null) throw new java.io.IOException("open");
+          java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();
+          byte[] b = new byte[65536];
+          for (int n; (n = in.read(b)) > 0; ) { o.write(b, 0, n); if (o.size() > 20000000) throw new java.io.IOException("big"); } // 엉뚱한 큰 파일
+          send("file", o.toString("UTF-8"), "text");
+        }
+      } catch (java.io.IOException | RuntimeException e) { send("file", "", "err"); }
+    }}).start();
+  }
+
   private android.media.MediaRecorder mic;
   private android.media.MediaPlayer play;
   private java.io.File voice() { return new java.io.File(getCacheDir(), "mine.m4a"); }
@@ -221,6 +261,8 @@ public class MainActivity extends Activity {
   private synchronized void stopMine() { if (play != null) { play.release(); play = null; } }
 
   private class Bridge {
+    @JavascriptInterface public String backup(String cmd, String data) { return MainActivity.this.backup(cmd, data); }
+    @JavascriptInterface public void widget(String json) { Widget.set(getApplicationContext(), json); }
     @JavascriptInterface public String record(String cmd) { return MainActivity.this.record(cmd); }
     /** 화면에 펼칠 내용: 내려받은 새 내용 또는 앱에 든 내용. */
     @JavascriptInterface public String page() throws java.io.IOException {

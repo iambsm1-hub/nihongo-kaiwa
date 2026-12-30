@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">일본어 매일 회화</string>
+  <string name="widget_name">남은 복습과 이어하기</string>
+  <color name="w_bg">#ffffffff</color>
+  <color name="w_ink">#ff1a1817</color>
+  <color name="w_soft">#ff6a645f</color>
+  <color name="w_ac">#ffd13f0e</color>
   <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
     <item name="android:statusBarColor">#ffffffff</item>
     <item name="android:windowLightStatusBar">true</item>

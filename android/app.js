@@ -26,6 +26,7 @@
   window.__kaiwa = (k, a, v) => {
     if (k === "upd") { window.__upd?.(a, v); return; }
     if (k === "alarm") { a === "go" ? window.__go?.(v) : window.__alarm?.(); return; }
+    if (k === "file") { window.__file?.(a, v); return; }
     if (k === "rec") { window.__rec?.(a); return; }
     if (k === "tts") { const w = wait[a]; delete wait[a]; if (w) v === "done" ? w.ok() : w.no({ code: v === "stop" ? "stopped" : "unavailable" }); return; }
     if (a === "partial") on.partial?.({ text: v });
