@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <title>일본어 매일 회화</title>
-<meta name="claude:search" content="한국어 사용자를 위한 일본어 학습 페이지. 히라가나·가타카나 22장(획순, 따라 쓰기, 읽기, 듣기)과 12단계 60챕터(반도체 포토레지스트 업무 4단계 포함)를 단어, 문법, 회화, 확인 시험 순서로 배운다. 초급·중급·고급과 일상, 쇼핑, 길찾기, 취미, 여행·음식, 비즈니스, 반도체 포토레지스트 주제로 나뉜 97개 상황에서 골라 상대와 대사를 주고받는다. 따라 말하기, 골라 말하기, 스스로 말하기, Claude와 자유 대화, 간격 반복 복습과 단어장, SJPT 형식의 자체 제작 모의시험 10회와 가이드 답안이 있고, 오늘의 10분 자동 구성, 업무 상황별 집중 코스 12개, 비즈니스 메일 10통 빈칸 채우기, 숫자 듣고 쓰기, 30초 안팎의 긴 듣기 10편, 그래프를 보고 말하는 1분 발표 6개, 힌트 없는 실전 대화 시험, 직접 넣는 내 문장, 틀어 놓고 듣기, 단어 억양 표시가 있고, 마이크나 키보드 음성 입력으로 말하면 상대가 답한다. 단어와 문장을 큰 글씨로 한 장씩 넘겨 보며, 글자 크기를 세 단계로 고른다. 전체 진도를 구불구불한 길로 보여 주고 하던 곳에서 이어 간다. 흰 바탕에 주홍색 하나를 쓴 간결한 화면. Japanese conversation practice, role play, flashcards.">
+<meta name="claude:search" content="한국어 사용자를 위한 일본어 학습 페이지. 히라가나·가타카나 22장(획순, 따라 쓰기, 읽기, 듣기)과 12단계 60챕터(반도체 포토레지스트 업무 4단계 포함)를 단어, 문법, 회화, 확인 시험 순서로 배운다. 초급·중급·고급과 일상, 쇼핑, 길찾기, 취미, 여행·음식, 비즈니스, 반도체 포토레지스트 주제로 나뉜 97개 상황에서 골라 상대와 대사를 주고받는다. 따라 말하기, 골라 말하기, 스스로 말하기, Claude와 자유 대화, 간격 반복 복습과 단어장, SJPT 형식의 자체 제작 모의시험 10회와 가이드 답안이 있고, 오늘의 10분 자동 구성, 업무 상황별 집중 코스 12개, 비즈니스 메일 10통 빈칸 채우기, 숫자 듣고 쓰기, 30초 안팎의 긴 듣기 20편, 그래프를 보고 말하는 1분 발표 12개, 힌트 없는 실전 대화 시험, 직접 넣는 내 문장, 틀어 놓고 듣기, 단어 억양 표시가 있고, 마이크나 키보드 음성 입력으로 말하면 상대가 답한다. 단어와 문장을 큰 글씨로 한 장씩 넘겨 보며, 글자 크기를 세 단계로 고른다. 전체 진도를 구불구불한 길로 보여 주고 하던 곳에서 이어 간다. 흰 바탕에 주홍색 하나를 쓴 간결한 화면. Japanese conversation practice, role play, flashcards.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
 <style>
@@ -693,7 +693,7 @@ const viewTalk=()=>{const l=lesson(),free=S.mode==="free";
       const ans=`<div class="ans">${jaBlock(c.ja)}</div>`;
       turn=`<p class="note">내 차례</p><p class="cue">${esc(c.ko)}</p>`;
       if(S.mode==="follow")turn+=ans+msg+ai+hearBox()+`<div class="row"><button data-say="${esc(c.ja)}">듣기</button>${mic}<button class="main" data-a="next">다음</button></div>`;
-      else if(S.mode==="pick")turn+=`<div class="pick">${S.pick.map(k=>`<button data-pick="${k}" class="${S.bad.includes(k)?"bad":""}" ${S.bad.includes(k)?"disabled":""}>${ruby(l.lines[k].ja)}</button>`).join("")}</div>`;
+      else if(S.mode==="pick")turn+=`<div class="pick">${S.pick.map(k=>`<button data-pick="${k}" class="${S.bad.includes(k)?"bad":r&&k===S.i?"good":""}" ${r||S.bad.includes(k)?"disabled":""}>${ruby(l.lines[k].ja)}</button>`).join("")}</div>${r?`<div class="row"><button class="main" data-a="next">다음</button></div>`:""}`;
       else turn+=r?ans+msg+ai+`<div class="row"><button class="main" data-a="next">다음</button><button data-a="redo">다시 말하기</button><button data-say="${esc(c.ja)}">듣기</button>${r.t&&r.s<100&&!r.ai?`<button data-a="ai">내 답도 괜찮은지 묻기</button>`:""}</div>`:
       `${hearBox()}<div class="row">${mic}<button data-a="give">정답 보기</button></div>`;
     }}
@@ -778,7 +778,7 @@ const viewLearn=()=>{const L=S.L,c=chap(L.c),a=cardsOf(L),x=a[L.i],q=L.k==="a"?"
   return `<div class="learn">${top}<div class="lc" id="lc">${b}</div><div class="lf"><button data-a="lprev" ${L.i?"":"disabled"}>이전</button>${x.ja?`<button data-say="${esc(x.ja)}">듣기</button>`:""}<button class="main" id="ln" data-a="lnext">다음</button></div></div>`};
 
 /* ---------- 알람: 안드로이드 앱에서만. 실제 울림은 앱(Alarm.java)이 맡고 여기서는 설정만 바꾼다 ---------- */
-const VER="1.12.7", BUILD=21; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
+const VER="1.12.8", BUILD=22; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
 const alm=(c,a="")=>{try{return JSON.parse(window.KaiwaApp.alarm(c,a))}catch{return null}};
 const DAYS=["일","월","화","수","목","금","토"],AGAIN=[0,5,10,15,30],SND=[["alarm","알람음"],["chime","짧은 알림음"],["vib","진동만"]];
 const hm=c=>`${c.h<12?"오전":"오후"} ${c.h%12||12}:${String(c.m).padStart(2,"0")}`;
@@ -967,6 +967,9 @@ const next=()=>{stopMic(true);if(sqTry())return;const l=lesson();today().n++;S.i
   if(S.i>=l.lines.length){today().s++;st.done[l.id]={t:Date.now(),c:(st.done[l.id]?.c||0)+1};st.last=l.id;runMark("s-"+l.id);if(S.ex){const g=S.ex.log;doneP("v:"+l.id,Math.round(g.reduce((n,x)=>n+x.s,0)/(g.length||1)));g.forEach(x=>{if(x.s<60)missId(l.id+":"+x.i)});runMark("x-"+l.id)}
     l.lines.forEach((x,j)=>{const k=l.id+":"+j;if(x.me&&!st.cards[k])st.cards[k]={b:0,d:dayKey(1),t:Date.now()}})}
   save();draw();down()};
+// 골라 말하기 정답: 고른 문장을 끝까지 읽은 뒤 넘어간다. 소리가 안 나면 2초 뒤에 넘어가고, 다른 소리를 누르면 ‘다음’을 기다린다
+const pickOk=async()=>{const r=S.res={pk:1},t0=Date.now();draw();$(".turn [data-a=next]")?.focus({preventScroll:true});const p=speak(lesson().lines[S.i].ja,true),my=sq,w=await p;
+  if(sq!==my)return;await nap(w?Math.max(0,2000-(Date.now()-t0)):500);if(sq===my&&S.view==="talk"&&S.mode==="pick"&&S.res===r)next()};
 const IV=[1,3,7,14,30];
 const grade=g=>{const id=S.card,c=st.cards[id];if(!c)return;const early=c.d>dayKey(); // 집중 복습에서 아직 날짜가 안 된 카드
   if(g===0){c.b=0;c.d=dayKey();c.m=(c.m||0)+1;S.again=S.again.filter(k=>k!==id);S.again.push(id);if(rList().every(k=>S.again.includes(k)))S.again=[id]}
@@ -1189,7 +1192,7 @@ const chart=t=>{const g=t.g,W=340,H=214,L=34,Rr=g.s.length>1?50:14,T=26,B=38,[a,
   const u=g.xl.match(/\((.+)\)/)?.[1]||"";
   return `<div class="cht"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t.ko)} 그래프. 숫자는 아래 표에 있습니다."><text x="2" y="12">${esc(g.yl)}</text>${tk.map(v=>`<line class="gr" x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}"/><text class="r" x="${L-5}" y="${Y(v)+4}">${v}</text>`).join("")}
   ${g.x.map((x,i)=>n>8&&i%2&&g.t==="line"?"":`<text class="m" x="${X0(i)}" y="${H-B+16}">${esc(x)}</text>`).join("")}<text class="m" x="${(L+W-Rr)/2}" y="${H-4}">${esc(g.xl)}</text>
-  ${(g.ref||[]).map(([v,k,m])=>`<line class="rf" x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}"/><text class="b ${m?"m":""}" x="${m?(L+W-Rr)/2:L+4}" y="${Y(v)+(k.includes("하한")?13:-5)}">${k}</text>`).join("")}
+  ${(g.ref||[]).map(([v,k,m,dn])=>`<line class="rf" x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}"/><text class="b ${m?"m":""}" x="${m?(L+W-Rr)/2:L+4}" y="${Y(v)+(dn||k.includes("하한")?13:-5)}">${k}</text>`).join("")}
   <line class="cx" id="cx" y1="${T}" y2="${H-B}" hidden/>
   ${g.s.map(([k,v],j)=>g.t==="bar"?v.map((y,i)=>{const w=Math.min(36,bw*.6),x=X0(i)-w/2,h=Y(a)-Y(y),q=Math.min(4,h);return `<path class="s${j}" d="M${x} ${Y(a)}v${-(h-q)}q0 ${-q} ${q} ${-q}h${w-2*q}q${q} 0 ${q} ${q}v${h-q}z"/><text class="m b" x="${X0(i)}" y="${Y(y)-6}">${y}</text>`}).join(""):`<path class="l${j}" d="${v.map((y,i)=>`${i?"L":"M"}${X0(i).toFixed(1)} ${Y(y).toFixed(1)}`).join("")}"/>${v.map((y,i)=>`<circle class="s${j}" cx="${X0(i).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="4"/>`).join("")}${g.s.length>1?`<text class="b" x="${W-Rr+2}" y="${Y(v[n-1])+4}">${esc(k)}</text>`:""}`).join("")}
   ${g.x.map((x,i)=>{const w=g.t==="bar"?bw:(W-L-Rr-16)/(n-1);return `<rect class="hit" data-cx="${X0(i)}" data-ct="${esc(`${x}${u?" "+u:""}: ${g.s.map(([k,v])=>(g.s.length>1?k+" ":"")+v[i]).join(", ")}${g.yl.match(/\((.+)\)/)?" "+g.yl.match(/\((.+)\)/)[1]:""}`)}" x="${X0(i)-w/2}" y="${T}" width="${w}" height="${H-T-B}"/>`}).join("")}</svg><p class="note" id="cxt">연습용으로 만든 숫자입니다.</p>
@@ -1359,7 +1362,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return
   else if(d.lv||d.cat!=null){if(d.lv)st.opt.lv=+d.lv;else st.opt.cat=d.cat;save();draw();app.querySelector(d.lv?`[data-lv="${d.lv}"]`:`[data-cat="${d.cat}"]`)?.focus({preventScroll:true})}
   else if(d.free){const l=by(d.free);free({...l,sit:l.sit})}
   else if(d.m){run++;reset();S.mode=d.m;S.pickFor="";if(!/free|shadow|exam/.test(d.m)){st.opt.mode=d.m;save()}hush();begin();draw();scrollTo(0,0)}
-  else if(d.pick!=null){if(+d.pick===S.i){speak(lesson().lines[S.i].ja,true);const k=S.i;b.classList.add("good");app.querySelectorAll("[data-pick]").forEach(x=>x.disabled=true);setTimeout(()=>{if(S.view==="talk"&&S.mode==="pick"&&S.i===k)next()},1900)}else{S.bad.push(+d.pick);draw()}}
+  else if(d.pick!=null){if(+d.pick===S.i)pickOk();else{S.bad.push(+d.pick);draw()}}
   else if(d.hint){S.show=false;send(d.hint)}
   else if(d.g)grade(+d.g);
   else if(d.a==="next")next();
