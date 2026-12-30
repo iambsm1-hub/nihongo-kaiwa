@@ -1187,6 +1187,7 @@ T 2수준 3인자 완전 요인 실험은 2×2×2 = 8회입니다. 중심점을 
 `;
 const LESSONS = [];
 for (const raw of SCRIPT.trim().split("\n")) {
+  if (!raw.trim()) continue; // 대화 사이의 빈 줄은 건너뛴다
   const k = raw[0], f = raw.slice(2).split("|");
   if (k === "#") LESSONS.push({ id: f[0], st: +f[1][0], cat: f[1].slice(1), ja: f[2], ko: f[3], who: f[4], role: f[5], sit: f[6], lines: [], words: [], tip: "" });
   else {
