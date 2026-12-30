@@ -160,7 +160,7 @@ const hangul=src=>{const s=hira(kana(src));let o="";
   return o.trim()};
 
 /* ---------- 내 이름: 대본의 {s} 성, {f} 성·이름, {g} 이름, {N}/{G} 한국어 이름을 설정한 이름으로 바꾼다 ---------- */
-const NMK="\u0001",WILD=new Map(); // WILD: 이름이 든 문장 → 이름 자리를 표시한 채점용 문장
+const NMK="\u0001",COK="\u0002",WILD=new Map(); // WILD: 이름이 든 문장 → 이름 자리를 표시한 채점용 문장
 // 한글 이름 → 가타카나. 성은 첫소리를 맑게(정→チョン), 이름은 관행대로 ㄷ·ㅂ·ㅈ을 흐리게(지훈→ジフン) 적는다
 const KROW={k:"カキクケコ",g:"ガギグゲゴ",n:"ナニヌネノ",r:"ラリルレロ",m:"マミムメモ",p:"パピプペポ",b:"バビブベボ",h:"ハヒフヘホ"},
   KV=["a","e","ya","e","o","e","yo","e","o","wa","we","we","yo","u","wo","we","wi","yu","u","wi","i"];
@@ -182,16 +182,35 @@ const toKana=(h,given)=>{const L=[...h].map(c=>c.charCodeAt(0)-0xAC00);if(!L.len
   return o};
 const kTxt=(s,n)=>String(s??"").normalize("NFC").replace(/[^\p{L} ]/gu,"").trim().slice(0,n);
 const kKana=(s,n)=>String(s??"").normalize("NFKC").replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)).replace(/[^ァ-ヺー]/g,"").slice(0,n);
+// 회사·부서·직함: 아는 낱말을 이어 붙여 일본어로 바꾼다. 모르는 부서·직함은 비워 두고 직접 넣게 한다
+const DIC=t=>new Map(t.trim().split(/\s*;\s*/).map(x=>{const i=x.indexOf("=");return[x.slice(0,i).trim(),x.slice(i+1).trim()]}));
+const ORG="전자=電子[でんし];화학=化学[かがく];반도체=半導体[はんどうたい];소재=素材[そざい];재료=材料[ざいりょう];전기=電機[でんき];산업=産業[さんぎょう];공업=工業[こうぎょう];기술=技術[ぎじゅつ]";
+const CDIC=DIC("삼성=サムスン;하이닉스=ハイニックス;케미칼=ケミカル;케미컬=ケミカル;머티리얼즈=マテリアルズ;머티리얼=マテリアル;테크놀로지=テクノロジー;테크=テック;솔루션=ソリューション;코리아=コリア;재팬=ジャパン;주식회사=;"+ORG);
+const DDIC=DIC("연구개발=研究開発[けんきゅうかいはつ];생산기술=生産技術[せいさんぎじゅつ];경영지원=経営支援[けいえいしえん];품질=品質[ひんしつ];관리=管理[かんり];보증=保証[ほしょう];개발=開発[かいはつ];연구=研究[けんきゅう];생산=生産[せいさん];제조=製造[せいぞう];영업=営業[えいぎょう];해외=海外[かいがい];국내=国内[こくない];구매=購買[こうばい];공정=プロセス;포토=フォト;레지스트=レジスト;분석=分析[ぶんせき];평가=評価[ひょうか];계측=計測[けいそく];검사=検査[けんさ];설비=設備[せつび];장비=装置[そうち];설계=設計[せっけい];기획=企画[きかく];전략=戦略[せんりゃく];마케팅=マーケティング;고객=顧客[こきゃく];지원=支援[しえん];총무=総務[そうむ];인사=人事[じんじ];재무=財務[ざいむ];경영=経営[けいえい];물류=物流[ぶつりゅう];안전=安全[あんぜん];환경=環境[かんきょう];시스템=システム;사업=事業[じぎょう];연구소=研究所[けんきゅうじょ];본부=本部[ほんぶ];센터=センター;그룹=グループ;파트=パート;팀=チーム;부문=部門[ぶもん];부=部[ぶ];과=課[か];실=室[しつ];"+ORG);
+const TDIC=DIC("사원=;선임=主任[しゅにん];주임=主任[しゅにん];대리=主任[しゅにん];계장=係長[かかりちょう];과장=課長[かちょう];차장=次長[じちょう];부장=部長[ぶちょう];실장=室長[しつちょう];팀장=チームリーダー;파트장=パートリーダー;그룹장=グループリーダー;연구원=研究員[けんきゅういん];선임연구원=主任研究員[しゅにんけんきゅういん];책임연구원=責任研究員[せきにんけんきゅういん];수석연구원=首席研究員[しゅせきけんきゅういん];엔지니어=エンジニア;매니저=マネージャー;상무=常務[じょうむ];전무=専務[せんむ];사장=社長[しゃちょう];대표=代表[だいひょう]");
+const LET="エー ビー シー ディー イー エフ ジー エイチ アイ ジェイ ケー エル エム エヌ オー ピー キュー アール エス ティー ユー ブイ ダブリュー エックス ワイ ゼット".split(" ");
+const toOrg=(t,dic,loose)=>{let o="",i=0,run="";const flush=()=>{if(!run)return true;const k=loose&&toKana(run,true);run="";o+=k||"";return !!k};
+  while(i<t.length){const rest=t.slice(i);let w="";for(const k of dic.keys())if(rest.startsWith(k)&&k.length>w.length)w=k;
+    const en=/^[A-Z]{1,5}(?![A-Za-z])/.exec(rest)?.[0];
+    if(w||en||t[i]===" "){if(!flush())return "";if(w)o+=dic.get(w);else if(en)o+=`${en}[${[...en].map(c=>LET[c.charCodeAt(0)-65]).join("")}]`;i+=(w||en||" ").length}
+    else run+=t[i++]}
+  return flush()?o:""};
+const oTxt=(s,n)=>String(s??"").normalize("NFC").replace(/[^\p{L}\p{N} ]/gu,"").replace(/ +/g," ").trim().slice(0,n);
+const coJa=t=>toOrg(oTxt(t,20),CDIC,true),dpJa=t=>toOrg(oTxt(t,20),DDIC),tiJa=t=>TDIC.get(oTxt(t,20).replace(/ /g,""))||"";
+const CALL=/^(主任|係長|課長|次長|部長|室長|常務|専務|社長)\[/; // 이름 뒤에 바로 붙여 부르는 직함
+// 소속: co 회사, dp 부서, ti 직함(한국어 k·일본어 j). 일본어가 없는 항목은 대화에 넣지 않는다
+const orgOf=n=>{const g=(k,f)=>{const j=kKana(n?.[k+"j"],24)||f(n?.[k]);return j?{j,k:oTxt(n?.[k],20)||j}:{j:"",k:""}};return{co:g("co",coJa),dp:g("dp",dpJa),ti:g("ti",tiJa)}};
 // nm: {a 성, b 이름, ja 성 가타카나, jb 이름 가타카나}. 가타카나가 비면 한글에서 만든다
 const nmOf=n=>{const a=kTxt(n?.a,12),b=kTxt(n?.b,16),x=kKana(n?.ja,12)||toKana(a,false),y=kKana(n?.jb,16)||toKana(b,true),on=!!(x||y);
-  if(!on)return{on,s:"キム",f:"キム",g:"キム",N:"김",G:"김",a,b};
+  const O=orgOf(n);if(!on)return{on,...O,s:"キム",f:"キム",g:"キム",N:"김",G:"김",a,b};
   const sp=/[A-Za-z]/.test(a+b)?" ":"";
-  return{on,s:x||y,f:x&&y?x+"・"+y:x||y,g:y||x,N:(a+sp+b).trim()||x+y,G:b||a||y||x,vo:!!b,a,b}};
+  return{on,...O,s:x||y,f:x&&y?x+"・"+y:x||y,g:y||x,N:(a+sp+b).trim()||x+y,G:b||a||y||x,vo:!!b,a,b}};
+const jno=(...x)=>{const t=x.map(v=>v.j).filter(Boolean).join(" ");return t&&t+"の"},ksp=(...x)=>{const t=x.map(v=>v.k).filter(Boolean).join(" ");return t&&t+" "};
 const fin=w=>{const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c<11172&&c%28>0};
-const fill=(t,m)=>{const pk=m.s==="パク"||m.N[0]==="박",v={s:m.s,f:m.f,g:m.g,N:m.N,G:m.G,o:pk?"チェ":"パク",p:pk?"최":"박","은":pk?"는":"은","이라고":fin(m.N)?"이라고":"라고","이야":fin(m.N)?"이야":"야","G아":m.vo?m.G+(fin(m.G)?"아":"야"):m.G+" 씨"};
-  return t.replace(/\{([^{}]+)\}/g,(_,k)=>v[k]??_)};
+const fill=(t,m)=>{const {co,dp,ti}=m,pk=m.pk??(m.s==="パク"||m.N[0]==="박"),v={c:CALL.test(ti.j)?m.s+ti.j:m.s+"さん",C:CALL.test(ti.j)?`${m.N} ${ti.k}님`:m.N+" 씨",w:jno(co,dp,ti),W:ksp(co,dp,ti),v:jno(co),V:ksp(co),d:jno(dp),D:ksp(dp),e:co.j,E:co.k,s:m.s,f:m.f,g:m.g,N:m.N,G:m.G,o:pk?"チェ":"パク",p:pk?"최":"박","은":pk?"는":"은","이라고":fin(m.N)?"이라고":"라고","이야":fin(m.N)?"이야":"야","G아":m.vo?m.G+(fin(m.G)?"아":"야"):m.G+" 씨"};
+  return t.replace(/\{([^{}:]+)(?::([^{}]*))?\}/g,(_,k,d)=>d===undefined?v[k]??_:v[k]||d)}; // {키:기본값}은 값이 없으면 기본값을 쓴다
 const TPL=[];for(const o of [...LESSONS.flatMap(l=>[l,...l.lines]),...XQ])for(const k in o)if(typeof o[k]==="string"&&/\{[^{}]+\}/.test(o[k]))TPL.push([o,k,o[k]]);
-let ME;const applyName=()=>{ME=nmOf(st.opt.nm);WILD.clear();for(const[o,k,t]of TPL){o[k]=fill(t,ME);if(/\{[sfg]\}/.test(t))WILD.set(o[k],fill(t.replace(/\{[sfg]\}/g,NMK),ME))}};
+let ME;const applyName=()=>{ME=nmOf(st.opt.nm);WILD.clear();for(const[o,k,t]of TPL){o[k]=fill(t,ME);if(/\{([sfg]\}|[wve]:)/.test(t))WILD.set(o[k],fill(t,{...ME,pk:ME.s==="パク"||ME.N[0]==="박",s:NMK,f:NMK,g:NMK,co:ME.co.j?{j:COK,k:""}:ME.co}))}};
 const hasName=l=>TPL.some(([o])=>l.lines?.includes(o));
 
 /* ---------- 저장 ---------- */
@@ -298,7 +317,7 @@ const heard=t=>{if(S.view==="quiz"&&kq()?.t==="s"){S.res={t,s:score(t,kq().ja)};
 const norm=s=>hira(s.normalize("NFKC")).toLowerCase().replace(/[\s。、！？!?,.・「」~]/g,"");
 const sim=(a,b)=>{a=norm(a);b=norm(b);if(!a||!b)return 0;const P=[[...Array(b.length+1).keys()]];
   for(let i=1;i<=a.length;i++){const p=P[i-1],q=P[i]=[i];for(let j=1;j<=b.length;j++){q[j]=Math.min(q[j-1]+1,p[j]+1,p[j-1]+(a[i-1]!==b[j-1]));
-    if(b[j-1]===NMK)for(let d=1;d<=9&&d<=i;d++)q[j]=Math.min(q[j],P[i-d][j-1])}} // 이름 자리에는 1~9글자 무엇이 와도 맞은 것으로 본다
+    if(b[j-1]===NMK||b[j-1]===COK)for(let d=1;d<=(b[j-1]===NMK?9:24)&&d<=i;d++)q[j]=Math.min(q[j],P[i-d][j-1])}} // 이름 자리에는 1~9글자, 회사 이름 자리에는 1~24글자까지 무엇이 와도 맞은 것으로 본다
   return Math.round(100*(1-P[a.length][b.length]/Math.max(a.length,b.length)))};
 const score=(t,src)=>{src=WILD.get(src)||src;return Math.max(sim(t,plain(src)),sim(t,src.replace(RB,"$2")))};
 
@@ -520,7 +539,7 @@ const viewLearn=()=>{const L=S.L,c=chap(L.c),a=cardsOf(L),x=a[L.i],q=L.k==="a"?"
   return `<div class="learn">${top}<div class="lc" id="lc">${b}</div><div class="lf"><button data-a="lprev" ${L.i?"":"disabled"}>이전</button>${x.ja?`<button data-say="${esc(x.ja)}">듣기</button>`:""}<button class="main" id="ln" data-a="lnext">다음</button></div></div>`};
 
 /* ---------- 알람: 안드로이드 앱에서만. 실제 울림은 앱(Alarm.java)이 맡고 여기서는 설정만 바꾼다 ---------- */
-const VER="1.6", BUILD=8; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
+const VER="1.7", BUILD=9; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
 const alm=(c,a="")=>{try{return JSON.parse(window.KaiwaApp.alarm(c,a))}catch{return null}};
 const DAYS=["일","월","화","수","목","금","토"],AGAIN=[0,5,10,15,30],SND=[["alarm","알람음"],["chime","짧은 알림음"],["vib","진동만"]];
 const hm=c=>`${c.h<12?"오전":"오후"} ${c.h%12||12}:${String(c.m).padStart(2,"0")}`;
@@ -568,14 +587,19 @@ if(APP)window.__upd=(r,asked)=>{if(r==="new"){updNew=true;if(S.view==="today"||S
 
 /* ---------- 설정 ---------- */
 // 이름 입력: 한글을 넣으면 가타카나가 따라 바뀌고, 직접 고치면 고친 표기를 쓴다
-const nmIn=(k,lab,ph,v,ja)=>`<label>${lab}<input type="text" data-nm="${k}" value="${esc(v)}" placeholder="${esc(ph)}" maxlength="16" autocomplete="off" ${ja?'lang="ja"':""}></label>`;
+const nmIn=(k,lab,ph,v,ja)=>`<label>${lab}<input type="text" data-nm="${k}" value="${esc(v)}" placeholder="${esc(ph)}" maxlength="24" autocomplete="off" ${ja?'lang="ja"':""}></label>`;
+const ORGF=[["co","회사명","삼성전자",coJa],["dp","부서","품질관리부",dpJa],["ti","직함","과장",tiJa]],orgPh=(n,k,f)=>plain(f(n[k]))||"직접 입력";
+const orgPrev=()=>{const n=st.opt.nm||{},m=nmOf(n),miss=ORGF.filter(([k])=>oTxt(n[k],20)&&!m[k].j&&!(k==="ti"&&oTxt(n[k],20)==="사원")).map(x=>x[1]);
+  const w=jno(m.co,m.dp,m.ti),t=`はじめまして。${w}${m.f}と申[もう]します。`,c=CALL.test(m.ti.j)?`${m.s}${m.ti.j}、お世話[せわ]になっております。`:"";
+  return (miss.length?`<p class="note"><b>${miss.join(", ")}</b>의 일본어 표기를 자동으로 만들지 못했습니다. 오른쪽 칸에 가타카나로 넣어 주세요. 비워 두면 대화에 넣지 않습니다.</p>`:"")+(w?`<ul class="list nmp"><li><div><p class="note">명함을 건넬 때</p>${ruby(t)}</div>${sayBtn(t)}</li>${c?`<li><div><p class="note">고객사가 부를 때</p>${ruby(c)}</div>${sayBtn(c)}</li>`:""}</ul>`:"")};
 const nmPrev=()=>{const n=st.opt.nm||{},m=nmOf(n);if(!m.on)return n.a||n.b?`<p class="note">일본어 표기를 만들지 못했습니다. 가타카나 칸에 직접 넣어 주세요.</p>`:`<p class="note">비워 두면 예시 이름 ${ruby("キム")}(김)으로 연습합니다.</p>`;
   const t=`はじめまして。${m.f}と申[もう]します。`,c=`${m.s}さん、よろしくお願[ねが]いします。`;
   return `<ul class="list nmp"><li><div><p class="note">내가 말할 때</p>${ruby(t)}</div>${sayBtn(t)}</li><li><div><p class="note">상대가 부를 때</p>${ruby(c)}</div>${sayBtn(c)}</li></ul>`};
-const nmView=()=>{const n=st.opt.nm||{};return `<h3>내 이름</h3><p class="note">저장하면 회화와 SJPT 답안에 이 이름이 들어갑니다.</p><div class="nmf">${nmIn("a","성","김",n.a)}${nmIn("b","이름","민수",n.b)}${nmIn("ja","성 (가타카나)",toKana(kTxt(n.a,12),false)||"キム",n.ja,1)}${nmIn("jb","이름 (가타카나)",toKana(kTxt(n.b,16),true)||"ミンス",n.jb,1)}</div><p class="note">가타카나는 비워 두면 한글에서 자동으로 만듭니다. 여권이나 명함의 표기가 다르면 직접 넣으세요.</p><div id="nmp">${nmPrev()}</div>`};
-const nmSet=e=>{setIn();const n=st.opt.nm={a:"",b:"",ja:"",jb:"",...st.opt.nm,[e.dataset.nm]:e.value};if(!n.a&&!n.b&&!n.ja&&!n.jb&&!JSON.parse(S.set.b).nm)st.opt.nm=null;S.set.m="";
+const nmView=()=>{const n=st.opt.nm||{};return `<h3>내 이름</h3><p class="note">저장하면 회화와 SJPT 답안에 이 이름이 들어갑니다.</p><div class="nmf">${nmIn("a","성","김",n.a)}${nmIn("b","이름","민수",n.b)}${nmIn("ja","성 (가타카나)",toKana(kTxt(n.a,12),false)||"キム",n.ja,1)}${nmIn("jb","이름 (가타카나)",toKana(kTxt(n.b,16),true)||"ミンス",n.jb,1)}</div><p class="note">가타카나는 비워 두면 한글에서 자동으로 만듭니다. 여권이나 명함의 표기가 다르면 직접 넣으세요.</p><div id="nmp">${nmPrev()}</div>
+  <h3>내 소속</h3><p class="note">명함 교환, 업무 전화, 고객사 방문 같은 대화에 들어갑니다. 넣고 싶은 것만 채우세요.</p><div class="nmf">${ORGF.map(([k,l,p,f])=>nmIn(k,l,p,n[k])+nmIn(k+"j","일본어 표기",orgPh(n,k,f),n[k+"j"],1)).join("")}</div><p class="note">일본어는 한글에서 자동으로 만듭니다. 회사의 공식 표기나 명함과 다르면 오른쪽 칸에 가타카나로 넣으세요.</p><div id="ogp">${orgPrev()}</div>`};
+const nmSet=e=>{setIn();const n=st.opt.nm={a:"",b:"",ja:"",jb:"",...st.opt.nm,[e.dataset.nm]:e.value};if(!Object.entries(n).some(([k,v])=>k!=="t"&&v)&&!JSON.parse(S.set.b).nm)st.opt.nm=null;S.set.m="";
   const q=k=>app.querySelector(`[data-nm=${k}]`);q("ja").placeholder=toKana(kTxt(n.a,12),false)||"キム";q("jb").placeholder=toKana(kTxt(n.b,16),true)||"ミンス";
-  $("#nmp").innerHTML=nmPrev();app.querySelector(".act").outerHTML=setBar()};
+  ORGF.forEach(([k,,,f])=>q(k+"j").placeholder=orgPh(n,k,f));$("#nmp").innerHTML=nmPrev();$("#ogp").innerHTML=orgPrev();app.querySelector(".act").outerHTML=setBar()};
 const viewMore=()=>{setIn();return `<section class="sec"><div class="w talk"><h2>설정</h2>
   ${nmView()}
   ${almView()}
@@ -681,8 +705,8 @@ const FMT='일본어 표기 규칙: 한자·숫자·영문에는 반드시 바�
 const aiErr=e=>e?.code==="not_granted"?"Claude 사용이 허용되지 않았습니다. 허용하면 자유 대화를 쓸 수 있습니다.":e?.code==="rate_limited"?"요청이 많아 잠시 쉬어야 합니다. 조금 뒤 다시 시도하세요.":e==="none"?"이 화면에서는 Claude와 대화할 수 없습니다. claude.ai에 로그인해 열어 주세요.":"답을 받지 못했습니다. 다시 시도하세요.";
 let run=0;
 const ask=async()=>{const l=lesson(),my=++run;let said="";S.wait=true;S.err="";S.show=false;
-  const rule=`너는 한국인의 일본어 회화 연습 상대다. 등장인물: ${l.who}(${l.role}). 상황: ${l.sit} 학습 주제: ${l.ko}. 난이도: ${STAGES[l.st-1][2]} (${STAGES[l.st-1][0]}).${ME.on?` 학습자의 이름: ${ME.N}(일본어 ${ME.f}). 상대역은 관계에 맞게 「${ME.s}さん」이나 「${ME.s}様」로 자연스럽게 부른다.`:""}
-역할을 유지하며 한 번에 1~2문장만 말하고, 대화가 이어지도록 질문이나 반응으로 끝낸다. 난이도에 맞는 어휘만 쓴다. 상황에 맞는 존댓말을 쓴다. PR은 포토레지스트를 뜻한다. 기술 내용은 사실에 맞게 말하고 실제 회사명은 쓰지 않는다.
+  const rule=`너는 한국인의 일본어 회화 연습 상대다. 등장인물: ${l.who}(${l.role}). 상황: ${l.sit} 학습 주제: ${l.ko}. 난이도: ${STAGES[l.st-1][2]} (${STAGES[l.st-1][0]}).${ME.on?` 학습자의 이름: ${ME.N}(일본어 ${ME.f}). 상대역은 관계에 맞게 「${ME.s}さん」이나 「${ME.s}様」로 자연스럽게 부른다.${[["회사",ME.co],["부서",ME.dp],["직함",ME.ti]].filter(x=>x[1].j).map(([k,v])=>` ${k}: ${v.k}(${plain(v.j)}).`).join("")} 소속은 업무 상황에서만 쓴다.`:""}
+역할을 유지하며 한 번에 1~2문장만 말하고, 대화가 이어지도록 질문이나 반응으로 끝낸다. 난이도에 맞는 어휘만 쓴다. 상황에 맞는 존댓말을 쓴다. PR은 포토레지스트를 뜻한다. 기술 내용은 사실에 맞게 말하고 학습자의 소속이 아닌 실제 회사명은 쓰지 않는다.
 학습자가 말하면 fix로 평가한다. 문제없으면 ok:true, better는 "". 틀리거나 어색하거나 한국어로 썼으면 ok:false, better에 자연스러운 일본어, why에 이유를 한국어 1~2문장으로 쓴다. 사소한 차이는 지적하지 말고, 실제로 틀린 것은 분명히 알려 준다. better는 학습자가 한 말의 뜻을 그대로 둔 채 표현만 고친다. 학습자가 말한 이름·회사명·숫자·날짜·사실은 절대 바꾸지 말고 그대로 쓰며, 대본 속 예시 이름(キム 등)으로 바꾸지 않는다. 상대역 대사도 학습자가 실제로 한 말에 맞춰 답하고, 학습자를 부를 때는 학습자가 대화에서 밝힌 이름을 먼저 쓰고, 없으면 위에 적힌 학습자의 이름을 쓴다(둘 다 없으면 이름을 지어내지 않는다). 첫 발화에서는 fix를 null로 한다.
 hint에는 학습자가 다음에 말할 만한 답 2개를 쓴다. ${FMT}
 JSON만 출력: {"fix":null 또는 {"ok":true,"better":"","why":""},"ja":"상대역 대사","ko":"한국어 뜻","hint":[{"ja":"","ko":""},{"ja":"","ko":""}]}`;
@@ -813,7 +837,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return
   else if(d.a==="op"){S.op=!S.op;draw()}
   else if(d.a==="one"){st.opt.one=!st.opt.one;save();draw()}
   else if(d.a==="exp"){const t=JSON.stringify(st),show=()=>{const x=$("#imp");x.value=t;x.focus();x.select();toast("아래 글을 길게 눌러 모두 복사하세요.")},ok=()=>toast("기록을 복사했습니다. 다른 기기의 설정 화면에 붙여 넣으세요.");APP?(window.KaiwaApp.copy(t),ok()):navigator.clipboard?.writeText?navigator.clipboard.writeText(t).then(ok,show):show()}
-  else if(d.a==="imp"){try{const v=JSON.parse($("#imp").value.replace(/[<>]/g,""));if(!v?.done||!v.opt)throw 0;v.opt=st.opt;st=merge(st,v);save();draw();toast("기록을 합쳤습니다.")}catch{toast("기록을 읽지 못했습니다. 복사한 글 전체를 붙여 넣었는지 확인하세요.")}}
+  else if(d.a==="imp"){try{const v=JSON.parse($("#imp").value.replace(/[<>]/g,""));if(!v?.done||!v.opt)throw 0;v.opt={...st.opt,nm:st.opt.nm||v.opt.nm};if(S.set&&!st.opt.nm&&v.opt.nm){st.opt.nm=v.opt.nm;const o=JSON.parse(S.set.b);S.set.b=JSON.stringify({...o,nm:v.opt.nm})}st=merge(st,v);applyName();save();draw();toast("기록을 합쳤습니다.")}catch{toast("기록을 읽지 못했습니다. 복사한 글 전체를 붙여 넣었는지 확인하세요.")}}
   else if(d.sg){st.opt.stg=+d.sg;save();draw();scrollTo(0,0)}
   else if(d.again){S.K=quiz(chap(S.K.c),d.again);S.res=null;draw();scrollTo(0,0);kPlay()}
   else if(d.ans!=null){const q=kq();kAns(q.o[+d.ans]===q.a,+d.ans)}
