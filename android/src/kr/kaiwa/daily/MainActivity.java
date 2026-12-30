@@ -90,9 +90,9 @@ public class MainActivity extends Activity {
     if (go != null) send("alarm", "go", go);
   }
 
-  @Override protected void onResume() { super.onResume(); send("alarm", "resume", ""); if (System.currentTimeMillis() - updater.last() > 3600000L) update(false); }
+  @Override protected void onResume() { super.onResume(); send("alarm", "resume", ""); if (System.currentTimeMillis() - updater.last() > 60000L) update(false); }
 
-  /** 새 내용을 뒤에서 확인하고 내려받는다. 앱을 열 때마다 하되 한 시간에 한 번까지만 한다. */
+  /** 새 내용을 뒤에서 확인하고 내려받는다. 앱을 열 때마다 하되 1분에 한 번까지만 한다. */
   private void update(final boolean asked) {
     if (checking) return;
     checking = true;
@@ -262,10 +262,11 @@ public class MainActivity extends Activity {
 
   private class Bridge {
     @JavascriptInterface public String backup(String cmd, String data) { return MainActivity.this.backup(cmd, data); }
-    /** 화면을 끄고 듣기: start, stop, status. 늘 현재 상태를 돌려준다. */
+    /** 화면을 끄고 듣기: start, stop, next, prev, pause, status. 늘 현재 상태를 돌려준다. */
     @JavascriptInterface public String player(String cmd, String data) {
       if (cmd.equals("start")) Player.start(getApplicationContext(), data);
       else if (cmd.equals("stop")) Player.stop();
+      else if (cmd.equals("next") || cmd.equals("prev") || cmd.equals("pause")) Player.press(cmd);
       return Player.status();
     }
     @JavascriptInterface public void widget(String json) { Widget.set(getApplicationContext(), json); }

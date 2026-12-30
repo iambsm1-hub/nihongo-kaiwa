@@ -128,7 +128,7 @@ final class Updater {
   synchronized String status() {
     Properties p = load();
     try {
-      return new JSONObject().put("on", !base.isEmpty()).put("last", num(p, "last")).put("apk", num(p, "apk") > app).put("apkVer", p.getProperty("apkVer", "")).toString();
+      return new JSONObject().put("on", !base.isEmpty()).put("last", num(p, "last")).put("n", Math.max(bundled, num(p, "n"))).put("apk", num(p, "apk") > app).put("apkVer", p.getProperty("apkVer", "")).toString();
     } catch (JSONException e) { return "{}"; }
   }
 }
