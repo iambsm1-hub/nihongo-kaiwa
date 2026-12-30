@@ -61,7 +61,10 @@ nav a{display:grid;place-content:center;justify-items:center;gap:2px;padding:0;f
 .steps button{position:relative;display:grid;justify-items:center;align-content:start;gap:5px;border-radius:0;background:none;color:inherit;padding:4px 0;font-size:16px;line-height:1.3;filter:none!important}.steps button+button:before{content:"";position:absolute;top:17px;right:calc(50% + 14px);width:calc(100% - 28px);height:2px;background:var(--ln)}.steps .ok+button:before{background:var(--on)}
 .steps i{position:relative;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid var(--ln);font:700 14px/1 sans-serif}.steps .ok i{background:var(--on);border-color:var(--on);color:var(--mk)}.steps .now i{border-color:var(--on)}.steps .now i:after{content:"";width:12px;height:12px;border-radius:50%;background:var(--on)}
 .steps b{font-weight:500}.steps .now b{font-weight:700}.steps small{font-size:13.5px;opacity:.8;font-weight:400}.steps [aria-pressed=true] b{box-shadow:0 3px 0 var(--on)}
-.tot{display:flex;align-items:center;gap:18px;margin-top:12px}.tot>b{flex:none;white-space:nowrap;font-size:46px;font-weight:700;letter-spacing:-.03em;line-height:1}.tot>b small{font-size:22px;letter-spacing:0;margin-left:2px}.tot p{font-size:15px;color:var(--soft)}.tot p b{color:var(--ink)}
+.tot{display:flex;align-items:center;gap:18px;margin-top:12px}.tot>b{flex:none;white-space:nowrap;font-size:46px;font-weight:700;letter-spacing:-.03em;line-height:1}.tot>b small{font-size:22px;letter-spacing:0;margin-left:2px}.tot>span{font-size:15px;color:var(--soft);line-height:1.6;font-weight:400}.tot>span b,.nw b{color:var(--ink)}
+.stat+.gd+.rd{margin-top:12px}.stat{display:block;width:100%;text-align:left;padding:16px 18px;border-radius:18px;margin-top:12px}.stat .tot{margin-top:0}.nw{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--soft);font-weight:400}.nw:after{content:"";width:9px;height:9px;border:solid var(--ac);border-width:2.5px 2.5px 0 0;transform:rotate(45deg);margin-right:3px}
+#ask{border:0;padding:22px 20px calc(16px + var(--sa));margin:auto auto 0;width:100%;max-width:560px;border-radius:24px 24px 0 0;background:var(--bg);color:var(--ink);overscroll-behavior:contain}#ask::backdrop{background:#0008}#ask h2{font-size:calc(19px*var(--fs));margin:0 0 14px}#ask button{display:block;width:100%;text-align:left;padding:13px 18px;border-radius:16px;margin-top:10px;min-height:54px}#ask b{display:block;font-size:calc(17px*var(--fs))}#ask span{display:block;font-size:calc(14px*var(--fs));font-weight:400;opacity:.8}#ask .cl{text-align:center;font-size:calc(16px*var(--fs));background:none;color:var(--soft);min-height:46px;padding:8px}@media(min-width:681px){#ask{margin:auto;border-radius:24px}}
+.here{display:table;font-style:normal;font-size:13px;font-weight:600;color:var(--ac);background:var(--tint);border-radius:7px;padding:2px 8px;margin-bottom:6px}
 .map{display:flex;gap:4px;margin:18px 0 14px}.map span{flex:1;height:7px;background:var(--line);border-radius:4px;overflow:hidden}.map .now{outline:1.5px solid var(--ac);outline-offset:2px}.map i{display:block;height:100%;background:var(--ac)}
 .rd{display:block;width:100%;min-height:46px}
 .chl{margin-top:16px}.chl button{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:3px 14px;align-items:center;width:100%;text-align:left;border-radius:14px;background:none;padding:11px 10px}.chl .no{grid-row:1/3;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--sf);font-weight:700;font-size:15px}.chl b{font-size:17px;font-weight:500;line-height:1.4;grid-column:2/4}.chl .now{background:var(--tint)}.chl .now b{font-weight:700}.chl .now .no{background:var(--or);color:#fff}
@@ -151,7 +154,7 @@ html{scroll-padding-top:var(--hb,0px)}.top,.hd{position:sticky;top:0;z-index:7;b
 .pls button[aria-pressed=true] b{color:var(--ac);font-weight:700}.pls button[aria-pressed=true] small{background:var(--tint);color:var(--ac);font-weight:700;border-radius:8px;padding:2px 9px}
 </style></head><body>
 <header class="top"><div class="w"><h1>일본어 매일 회화</h1><nav aria-label="메뉴"><a href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5"/></svg>오늘</a><a href="#road"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7H16"/></svg>진도</a><a href="#talks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-9l-4.5 4v-4H4z"/></svg>회화</a><a href="#review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 9A8 8 0 1 0 20 13.5M20 4v5h-5"/></svg>복습</a><a href="#words"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12M9 8h6"/></svg>단어장</a><a href="#sjpt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>SJPT</a></nav><div class="tb2"><button class="gbt" data-gd aria-pressed="false">가이드</button><button id="fs" hidden aria-label="전체 화면"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><a href="#more" aria-label="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></a></div></div></header>
-<main id="app"></main><div id="toast" role="status" hidden></div>
+<main id="app"></main><dialog id="ask" aria-label="들어갈 곳 고르기"></dialog><div id="toast" role="status" hidden></div>
 <script>
 // 설치형 앱에서만 쓰는 연결부. 휴대전화의 음성 기능을 웹 화면이 쓰는 모양(claude.use)으로 바꿔 준다.
 {
@@ -5993,10 +5996,20 @@ const viewRun=()=>{const k=S.runk,ten=k==="ten",r=runOf(k),a=r||runPlan(k),n=a.s
   <div class="w talk"><ol class="rn">${a.s.map(x=>`<li class="${x[3]?"ok":x===nx?"now":""}"><i>${x[3]?"✓":""}</i><b>${esc(x[1])}</b><span>${esc(x[2])}</span></li>`).join("")}</ol><p class="gd">${ten?"시간은 사람마다 조금씩 다릅니다. ":"약 20분이면 끝납니다. "}하나를 마치면 ‘다음’ 버튼이 나옵니다. 도중에 그만두어도 끝낸 곳까지 남습니다.</p>
   ${end?`<p class="cue">${ten?"오늘 할 일을 마쳤습니다.":"이 상황을 끝냈습니다."}</p>`:""}
   ${c?`<h3>핵심 문장</h3><ul class="list">${c.biz.key.map(x=>`<li>${jaBlock(x.ja)}<span>${esc(x.ko)}</span>${sayBtn(x.ja)}</li>`).join("")}</ul>`:""}${bar(`<button class="main" data-run="${k}">${end?ten?"한 번 더 하기":"처음부터 다시":n?`이어서: ${nx[1]}`:"시작하기"}</button>`)}</div>`};
-const contGo=()=>{if(rHere()){if(RS.L)S.L={...RS.L};if(RS.K)S.K=RS.K;S.re=true;go(RS.h)}else go(todo(curC())[0])};
+const rGo=()=>{if(RS.L)S.L={...RS.L};if(RS.K)S.K=RS.K;S.re=true;go(RS.h)};
+// 이 장(k가 있으면 그 순서)에서 바로 들어갈 곳 {go, 버튼 글, 설명}. 하던 것이 있으면 그 자리, 없으면 아직 안 한 첫 항목, 다 마쳤으면 null
+const tabOf=k=>/^[spe]/.test(k)?"k":k[0];
+const goAt=(c,k)=>{const t=rText(),x=RS?.L||RS?.K,rc=x?chap(x.c):cOf(by(RS?.h?.slice(2)));
+  if(t&&rc===c&&(!k||k===(x?tabOf(x.k):"k")))return {go:rGo,b:"바로 이어하기",t:t.join(" · ")};
+  k||=stepOf(c);if(!k||stepOk(c,k))return null;const[h,n]=todo(c,k);return {go:()=>go(h),b:"바로 시작하기",t:n}};
+// 단계 표시를 눌렀을 때: 바로 들어갈지, 단계 화면을 볼지 고른다. 바로 들어갈 곳이 없으면 묻지 않고 단계 화면을 연다
+const askGo=(c,k)=>{const g=goAt(c,k),d=$("#ask"),see=()=>{S.c=c.id;S.tab=k||stepOf(c)||stepsOf(c)[0][0];S.cur=true;go("c-"+c.id)};if(!g)return see();
+  const n=k||stepOf(c);d.innerHTML=`<h2>${cn(c)} ${esc(c.ko)}</h2><button class="main" data-x="go"><b>${g.b}</b><span>${esc(g.t)}</span></button><button data-x="see"><b>단계 화면 보기</b><span>${n?`${stepsOf(c).find(x=>x[0]===n)[1]} 순서의 `:""}전체 목록에서 고르기</span></button><button class="cl" data-x="">닫기</button>`;
+  d.onclick=e=>{const b=e.target.closest("[data-x]");if(!b&&e.target!==d)return;d.close();if(b?.dataset.x==="go")g.go();else if(b?.dataset.x)see()};d.showModal()};
+const contGo=()=>{if(rHere())rGo();else go(todo(curC())[0])};
 
 const reset=()=>{stopMic(true);return Object.assign(S,{voice:false,kbv:false,i:0,draft:"",res:null,bad:[],chat:[],wait:false,err:"",show:false,sq:null,sat:null,mine:false,ex:null})};
-const route=()=>{S.gd=false;const h=location.hash.slice(1);if(S.view==="more"&&h!=="more")setLeave();const m=/^([cql])-(\d+)(?:-(w\d?|[gstpeabc]))?$/.exec(h),c=m&&chap(m[2]);if(c&&m[3]?.[0]==="w"&&!(m[3][1]>0&&m[3][1]<=sets(c)))m[3]="w1";if(c&&m[3]&&m[3]!=="t"&&(!!c.kana!==/[abc]/.test(m[3])||m[3]==="a"&&c.all))m[1]="c";xStop();X=null;pStop();hush();stopMic(true);clearTimeout(kt);clearTimeout(lt);clearInterval(npt);
+const route=()=>{if($("#ask").open)$("#ask").close();S.gd=false;const h=location.hash.slice(1);if(S.view==="more"&&h!=="more")setLeave();const m=/^([cql])-(\d+)(?:-(w\d?|[gstpeabc]))?$/.exec(h),c=m&&chap(m[2]);if(c&&m[3]?.[0]==="w"&&!(m[3][1]>0&&m[3][1]<=sets(c)))m[3]="w1";if(c&&m[3]&&m[3]!=="t"&&(!!c.kana!==/[abc]/.test(m[3])||m[3]==="a"&&c.all))m[1]="c";xStop();X=null;pStop();hush();stopMic(true);clearTimeout(kt);clearTimeout(lt);clearInterval(npt);
   if(["talks","today"].includes(S.view))S.back=S.view;else if(S.view==="chap"||S.view==="quiz"&&!chap(S.c)?.biz)S.back="c-"+S.c;
   if(c?.biz&&(m[1]==="c"||!/^(w1|s)$/.test(m[3])||c.id===299&&!(m[3]==="s"&&myAll().length))){location.replace("#b-"+c.biz.id);return}
   const g=/^([bmnht])-(\w+)$/.exec(h);S.r10=false;
@@ -6020,8 +6033,10 @@ if(/^[sx]-/.test(h)&&by(h.slice(2))){const id=h.slice(2),ex=h[0]==="x";if(ex||S.
   else{S.view=["review","words","sjpt","talks","more","road","report","work","play"].includes(h)?h:h==="drill"?"review":"today";S.show=S.rsee=false;S.again=[];S.drill=h==="drill"?weak().slice(0,20):null;if(S.view==="review")setTimeout(rPlay,300);if(S.view==="play")npPoll()}
   if(updNew&&S.view==="today"){location.reload();return} // 하던 연습을 끊지 않고, 첫 화면으로 돌아왔을 때 새 내용으로 바꾼다
   S.re=false;if(S.view!=="learn")S.auto=false;
-  if(S.view==="road")S.rd=0;draw();scrollTo(0,0);if(S.view==="road"){const b=$(".road .now");if(b)scrollTo(0,b.getBoundingClientRect().top+scrollY-innerHeight*.45)}};
+  if(S.view==="road")S.rd=0;draw();scrollTo(0,0);if(S.view==="road"){const b=$(".road .now");if(b)scrollTo(0,b.getBoundingClientRect().top+scrollY-innerHeight*.45)}toCur()};
 const go=h=>{if(location.hash==="#"+h)route();else if(S.view==="quiz"&&S.K&&!kq())location.replace("#"+h);else location.hash=h}; // 끝난 퀴즈는 방문 기록에 남기지 않는다. 뒤로 가기로 돌아가면 처음부터 다시 시작되기 때문이다
+// 단계 표시를 눌러 들어오면 지금 할 줄이 보이게 옮긴다
+const toCur=()=>{if(!S.cur)return;S.cur=false;const e=S.view==="chap"&&$(".cp .cur");if(!e)return;const b=e.getBoundingClientRect();if(b.top<hb()||b.bottom>innerHeight-90)scrollTo(0,b.top+scrollY-innerHeight*.35)};
 const lesson=()=>S.topic||by(S.id);
 const begin=()=>{const l=lesson();
   if(S.mode==="shadow"){const c=l.lines[S.i];if(c&&st.opt.auto)speak(c.ja,true);return}
@@ -6041,8 +6056,8 @@ const NAME={w:"단어",g:"문법",s:"문장 말하기",p:"예문 말하기",e:"�
 const nm=k=>NAME[k[0]]+(k[1]?` ${k[1]}묶음`:"");
 const stBtn=(s,k)=>{const a=ALLC.filter(x=>x.st===k+1);return `<button data-sg="${k+1}" aria-pressed="${curSt()===k+1}"><b>${s[0]}</b><small>${a.filter(chapOk).length}/${a.length}장 완료</small></button>`};
 // 챕터에서 다음에 할 일: [주소, 버튼 글]
-const todo=c=>{const k=stepOf(c);if(k==="w")return [`l-${c.id}-w${setNow(c)}`,"단어 하나씩 보기"];if(k==="a")return [`l-${c.id}-a`,"글자 카드 보기"];if(k==="b"||k==="c")return [`q-${c.id}-${k}`,k==="b"?"읽기 퀴즈":"듣기 퀴즈"];if(k==="g")return [`l-${c.id}-g`,"문법 하나씩 보기"];if(k!=="k")return [`c-${c.id}`,k?`${NAME[k]} 시작`:"다시 보기"];
-  if(!dk(c,"s"))return [`q-${c.id}-s`,"문장 말하기 시작"];return ["s-"+c.les.find(x=>!st.done[x]),"회화 시작"]};
+const todo=(c,k=stepOf(c))=>{const h=x=>`${x}-${c.id}-`;if(k==="w"){const n=setNow(c);return [h("l")+"w"+n,`단어 ${n}묶음 하나씩 보기`]}if(k==="a")return [h("l")+"a","글자 카드 보기"];if(k==="b"||k==="c")return [h("q")+k,k==="b"?"읽기 퀴즈":"듣기 퀴즈"];if(k==="g")return [h("l")+"g","문법 하나씩 보기"];
+  if(k==="k"){const x=dk(c,"s")&&c.les.find(x=>!st.done[x]);return x?["s-"+x,"회화 "+by(x).ko]:[h("q")+"s","회화 문장 말하기"]}return k==="t"?[h("q")+"t","확인 시험"]:["c-"+c.id,"다시 보기"]};
 // 단어 → 문법 → 회화 → 시험을 노선도처럼 보여 준다. on: 지금 펼쳐 보는 탭
 const steps=(c,on)=>{const now=stepOf(c);return `<div class="steps" role="group" aria-label="학습 순서">${stepsOf(c).map(([k,n])=>{const ok=stepOk(c,k),w=k==="w"&&!ok&&setNow(c)>1;return `<button data-tab="${k}" data-ch="${c.id}" class="${ok?"ok":k===now?"now":""}" ${on?`aria-pressed="${on===k}"`:""}><i>${ok?"✓":""}</i><b>${k==="t"?"시험":n}</b><small>${ok?"완료":w?`${[...Array(sets(c))].filter((_,i)=>setOk(c,i+1)).length}/${sets(c)}`:k===now?"지금":"&nbsp;"}</small></button>`}).join("")}</div>`};
 const viewToday=()=>{const l=nextL(),t=today(),d=due().length,da=dueAll().length,sg=curSt(),c=curC(),go=todo(c),L=lvl(sg),T=trk(sg),TC=inTrk(T);
@@ -6055,11 +6070,11 @@ const viewToday=()=>{const l=nextL(),t=today(),d=due().length,da=dueAll().length
   const link=(to,b,t,x="")=>`<button class="ln" ${to} ${x}><b>${b}</b><span>${t}</span></button>`;
   return `<section class="plat"><div class="w home"><div class="trk" role="group" aria-label="과정">${["글자","일본어","반도체 PR"].map((n,k)=>`<button data-trk="${k}" aria-pressed="${T===k}">${n}</button>`).join("")}</div><p class="gd">배울 과정을 고릅니다. 일본어 글자를 아직 모르면 ‘글자’부터 시작하세요.</p>
   <div class="hc" data-k="${["あ","話","光"][T]}"><p>${L[0]} · ${c.no}장</p><h2>${esc(c.ko)}</h2>${steps(c)}
-  <button class="cont" data-a="cont"><b>${fresh&&!nDone(c)?"시작하기":"이어하기"}</b><span>${R?`${esc(R[0])}<br>${R[1]}`:`${cn(c)} ${go[1]}`}</span></button></div><p class="gd">누르면 마지막에 하던 곳에서 계속합니다. 동그라미를 눌러 원하는 순서로 바로 갈 수도 있습니다.</p>
+  <button class="cont" data-a="cont"><b>${fresh&&!nDone(c)?"시작하기":"이어하기"}</b><span>${R?`${esc(R[0])}<br>${R[1]}`:`${cn(c)} ${go[1]}`}</span></button></div><p class="gd">누르면 마지막에 하던 곳에서 계속합니다. 동그라미나 장 이름을 누르면 바로 이어할지, 단계 화면을 볼지 고릅니다.</p>
   ${R&&!same&&stepOf(c)?`<button class="alt" data-go="${go[0]}">대신 ${cn(c)} ${stepsOf(c).find(([k])=>k===stepOf(c))[1]} 하러 가기</button>`:""}${(r=>`<button class="ten" data-go="ten"><b>오늘의 10분</b><span>${r?(n=>n===r.s.length?"오늘 완료":`${n} / ${r.s.length} 완료`)(r.s.filter(x=>x[3]).length):`${due().length?"복습 → ":""}${T?"새 단어 → 대화":"글자 → 퀴즈"}`}</span></button>`)(runOf("ten"))}<p class="gd">무엇을 할지 고르지 않아도 복습, 새 단어, 대화를 차례로 이어 줍니다.</p><button class="ten" data-go="work"><b>업무 실전</b><span>코스 · 듣기 · 발표 · 메일</span></button></div></section>
   <section class="sec"><div class="w"><h2>내 진행 상황</h2>
-  <div class="tot"><b>${pc}<small>%</small></b><p>${TRK[T]} ${TC.length}장 가운데 <b>${dn}장</b> 완료<br>${TS.length}단계 중 <b>${TS.indexOf(sg)+1}단계 ${L[0]}</b></p></div>
-  <div class="map" role="img" aria-label="${TS.length}단계 중 ${TS.indexOf(sg)+1}단계">${TS.map(k=>`<span class="${k===sg?"now":""}"><i style="width:${pct(ALLC.filter(x=>x.st===k))}%"></i></span>`).join("")}</div><button class="rd" data-go="road">전체 진도 길 보기</button>
+  <button class="stat" data-go="c-${c.id}"><span class="tot"><b>${pc}<small>%</small></b><span>${TRK[T]} ${TC.length}장 가운데 <b>${dn}장</b> 완료<br>${TS.length}단계 중 <b>${TS.indexOf(sg)+1}단계 ${L[0]}</b></span></span>
+  <span class="map" aria-hidden="true">${TS.map(k=>`<span class="${k===sg?"now":""}"><i style="width:${pct(ALLC.filter(x=>x.st===k))}%"></i></span>`).join("")}</span><span class="nw"><span>지금 할 곳 <b>${cn(c)} ${(k=>k?stepsOf(c).find(x=>x[0]===k)[1]+(k==="w"&&setNow(c)?` ${setNow(c)}묶음`:""):"다시 보기")(stepOf(c))}</b></span></span></button><p class="gd">이 칸을 누르면 지금 할 것을 바로 이어하거나 단계 화면을 볼 수 있습니다.</p><button class="rd" data-go="road">전체 진도 길 보기</button>
   <div class="chl">${ALLC.filter(x=>x.st===sg).map(x=>{const n=nDone(x),q=stepsOf(x);return `<button data-go="c-${x.id}" class="${x===c?"now":""}"><span class="no">${x.no}</span><b>${esc(x.ko)}</b><span class="dt" aria-hidden="true">${q.map(([k])=>`<i class="${stepOk(x,k)?"on":""}"></i>`).join("")}</span><small>${n===q.length?"완료":x===c?`지금 ${n}/${q.length}`:n?`${n}/${q.length}`:"아직"}</small></button>`}).join("")}</div><p class="gd">지금 단계의 장입니다. 눌러서 바로 열 수 있고, 막대는 마친 순서만큼 채워집니다.</p>
   <details class="all"><summary>다른 단계 고르기</summary><h3>글자</h3><div class="lv">${KLV.map((x,k)=>stBtn(x,k+100)).join("")}</div><h3>일본어 과정</h3><div class="lv">${LEVELS.slice(0,PRST-1).map(stBtn).join("")}</div><h3>반도체 PR 업무</h3><div class="lv">${LEVELS.slice(PRST-1).map((x,k)=>stBtn(x,k+PRST-1)).join("")}</div></details>${T?"":`<details class="all"><summary>${L[0]} 표 보기</summary>${kChart(sg-101)}</details>`}</div></section>
   <section class="sec"><div class="w"><h2>${streak?`${streak}일째 이어 가는 중`:"이번 주"}</h2><div class="dots">${[..."월화수목금토일"].map((c,k)=>`<i class="${act(dayKey(k-wk))?"on":""} ${k===wk?"now":""}">${c}</i>`).join("")}</div>
@@ -6121,28 +6136,31 @@ const viewTalk=()=>{const l=lesson(),free=S.mode==="free";
 
 // 회화 순서에서 다음에 할 것: 문장 말하기 → 아직 안 한 대화 → 확인 시험. not은 방금 마친 대화
 const kStep=(c,not)=>{if(!dk(c,"s"))return `<button class="main" data-go="q-${c.id}-s">다음: 문장 말하기</button>`;const x=c.les.find(x=>x!==not&&!st.done[x]);return x?`<button class="main" data-go="s-${x}">다음: ${esc(by(x).ko)}</button>`:`<button class="main" data-tab="t" data-ch="${c.id}">다음: 확인 시험</button>`};
-const talkRow=(id,on)=>{const l=by(id);return `<li><div>${ruby(l.ja)}<p>${esc(l.ko)}</p><p class="note">${esc(l.sit)}${st.done[id]?` ${st.done[id].c}번 연습했습니다.`:""}</p></div><div class="row"><button class="${on?"main":""}" data-go="s-${id}">${st.done[id]?"다시 하기":"대화 시작"}</button></div></li>`};
+const HERE=`<i class="here">지금 할 차례</i>`;
+const talkRow=(id,on)=>{const l=by(id);return `<li class="${on?"cur":""}"><div>${on?HERE:""}${ruby(l.ja)}<p>${esc(l.ko)}</p><p class="note">${esc(l.sit)}${st.done[id]?` ${st.done[id].c}번 연습했습니다.`:""}</p></div><div class="row"><button class="${on?"main":""}" data-go="s-${id}">${st.done[id]?"다시 하기":"대화 시작"}</button></div></li>`};
 const all=(t,h)=>`<details class="all"><summary>${t}</summary>${h}</details>`;
 const viewChap=()=>{const c=chap(S.c),k=S.tab,L=lvl(c.st),e=dk(c,k),n=nextC(c),res=S.K&&S.K.c===c.id&&S.K.i<S.K.q.length&&S.K.i>0?S.K:null;
   const go=(kind,name,main)=>`<button class="${main?"main":""}" data-go="q-${c.id}-${kind}">${res?.k===kind?`${name} 이어서 (${res.i}/${res.q.length})`:name}</button>`;
   // 하던 카드가 있으면 이어 보기와 처음부터 보기를 함께 낸다
   const ln=(x,name,main)=>{const L=S.L&&S.L.c===c.id&&S.L.k===x&&S.L.i>0&&S.L.i<cardsOf(S.L).length?S.L:null,h=`l-${c.id}-${x}`;return `<button class="${main?"main":""}" data-go="${h}">${L?`이어 보기 (${L.i+1}/${cardsOf(L).length})`:name}</button>${L?`<button data-lnew="${h}">처음부터</button>`:""}`};
   const nx=(to,name)=>stepOk(c,k)?`<button data-tab="${to}" data-ch="${c.id}">다음: ${name}</button>`:"";
-  const row=(t,d,b,g)=>`<li><div><b>${t}</b>${d?`<p class="note">${d}</p>`:""}${g?`<p class="gd">${g}</p>`:""}</div><div class="row">${b}</div></li>`;
+  const row=(t,d,b,g,on)=>`<li class="${on?"cur":""}"><div>${on?HERE:""}<b>${t}</b>${d?`<p class="note">${d}</p>`:""}${g?`<p class="gd">${g}</p>`:""}</div><div class="row">${b}</div></li>`;
+  // 지금 할 단어 묶음: 하던 퀴즈나 카드가 있으면 그것, 없으면 아직 안 마친 첫 묶음
+  const W0=k==="w"&&stepOf(c)==="w"?[res?.k,S.L&&S.L.c===c.id&&S.L.i>0&&S.L.i<cardsOf(S.L).length?S.L.k:""].map(x=>+/^w(\d)$/.exec(x||"")?.[1]).find(n=>n&&!setOk(c,n))||setNow(c):0;
   let b="";const best=e?`<p class="note">최고 정답률 ${e.p}%</p>`:"";
   if(c.kana&&k!=="t"){const W=c.items.length?`${c.items.length}자`:`단어 ${ruleW(c).length}개`,y=stepsOf(c),m=y[y.findIndex(x=>x[0]===k)+1];
     b=k==="a"?`<h3>${c.rule?"규칙과 단어 카드":`글자 카드 ${W}`}</h3><p class="gd">${c.rule?"설명을 읽고 소리의 길이를 비교하며 따라 읽으세요.":"획순을 보고 손가락으로 따라 쓰면서 소리를 익힙니다."}</p>`:k==="b"?`<h3>읽기 퀴즈</h3>${best}<p class="gd">${c.rule?"단어를 보고 알맞은 소리를":"글자를 보고 소리를"} 고릅니다.</p>`:`<h3>듣기 퀴즈</h3>${best}<p class="gd">소리를 듣고 ${c.rule?"맞는 표기를":"글자를"} 고릅니다.</p>`;
     b+=`<div class="row">${k==="a"?ln("a","하나씩 보기",1):go(k,"시작하기",1)}${nx(m[0],m[1])}</div>`+(c.items.length?`<h3>눌러서 소리 듣기</h3><div class="kc">${c.items.map(kBtn).join("")}</div>`:`<ul class="list">${ruleW(c).map(x=>`<li>${jaBlock(x.ja)}<span>${esc(x.h)}, ${esc(x.ko)}</span>${sayBtn(x.ja)}</li>`).join("")}</ul>`)}
   else if(k==="w")b=`<h3>단어 ${c.words.length}개</h3><p class="gd">카드를 한 장씩 넘기며 소리 내어 읽고, 퀴즈로 확인하세요. 퀴즈를 마친 단어는 내일부터 복습에 나옵니다.</p>
-    <ul class="list xp">${[...Array(sets(c))].map((_,i)=>{const N=i+1,d=dk(c,"w"+N);return row(`${setOk(c,N)?"✓ ":""}${N}묶음${N>bsets(c)?" <small>추가 단어</small>":""}`,`단어 ${wset(c,N).length}개${d?`, 최고 정답률 ${d.p}%`:""}`,`${ln("w"+N,"하나씩 보기",1)}${go("w"+N,"퀴즈")}`)}).join("")}</ul><div class="row">${nx("g","문법")}</div>
+    <ul class="list xp">${[...Array(sets(c))].map((_,i)=>{const N=i+1,d=dk(c,"w"+N);return row(`${setOk(c,N)?"✓ ":""}${N}묶음${N>bsets(c)?" <small>추가 단어</small>":""}`,`단어 ${wset(c,N).length}개${d?`, 최고 정답률 ${d.p}%`:""}`,`${ln("w"+N,"하나씩 보기",1)}${go("w"+N,"퀴즈")}`,"",N===W0)}).join("")}</ul><div class="row">${nx("g","문법")}</div>
     ${all("단어 전체 목록",`<ul class="list">${c.words.map(w=>`<li>${jaBlock(w.ja)}<span>${esc(w.ko)}</span>${sayBtn(w.ja)}</li>`).join("")}</ul>`)}`;
   else if(k==="g")b=`<h3>문법 ${c.gram.length}개</h3>${best}<p class="gd">설명과 예문을 한 장씩 본 다음, 빈칸 채우기와 어순 맞추기 ${c.gram.length*5}문제를 풉니다.</p><div class="row">${ln("g","하나씩 보기",1)}${go("g","문법 연습")}${nx("k","회화")}</div>
     ${c.gram.map((g,i)=>all(`${i+1}. ${ruby(g.p)} <small>${esc(g.ko)}</small>`,`<p>${esc(g.ex)}</p><ul class="list">${g.e.map(x=>`<li>${jaBlock(x.ja)}<span>${esc(x.ko)}</span>${sayBtn(x.ja)}</li>`).join("")}</ul>`)).join("")}`;
-  else if(k==="k")b=`<h3>회화</h3><p class="gd">배운 문장을 먼저 말해 보고, 상황 대화로 이어 갑니다.</p><ul class="list xp">${(x=>{const D=dk(c,"s"),y=row(`${D?"✓ ":""}문장 말하기 ${c.gram.length*3}개`,D?`마쳤습니다. ${D.c}번 연습`:"",go("s",D?"다시 하기":"시작",!D),"한국어를 보고 문법 예문을 일본어로 말합니다."),z=c.les.map(i=>talkRow(i,D&&i===x)).join("");return D?z+y:y+z})(c.les.find(i=>!st.done[i]))}</ul><div class="row">${nx("t","확인 시험")}</div>
+  else if(k==="k")b=`<h3>회화</h3><p class="gd">배운 문장을 먼저 말해 보고, 상황 대화로 이어 갑니다.</p><ul class="list xp">${(x=>{const D=dk(c,"s"),y=row(`${D?"✓ ":""}문장 말하기 ${c.gram.length*3}개`,D?`마쳤습니다. ${D.c}번 연습`:"",go("s",D?"다시 하기":"시작",!D),"한국어를 보고 문법 예문을 일본어로 말합니다.",!D),z=c.les.map(i=>talkRow(i,D&&i===x)).join("");return D?z+y:y+z})(c.les.find(i=>!st.done[i]))}</ul><div class="row">${nx("t","확인 시험")}</div>
     <h3>더 연습하기</h3><p class="gd">선택 연습입니다. 할 때마다 다른 문장 10개가 나옵니다.</p><ul class="list xp">${row(`예문 ${exs(c).length}개 하나씩 보기`,"",ln("e","하나씩 보기"),"이 챕터의 모든 예문을 큰 글씨로 봅니다.")}${row("예문 듣기 10문제",dk(c,"e")?`${dk(c,"e").c}번 연습`:"",go("e","시작"),"소리만 듣고 뜻을 고릅니다.")}${row("예문 말하기 10개",dk(c,"p")?`${dk(c,"p").c}번 연습`:"",go("p","시작"),"한국어를 보고 단어 예문을 말합니다.")}</ul>`;
   else b=`<h3>확인 시험</h3><p class="gd">${c.kana?"읽기와 듣기 15문제가":"단어 8문제, 빈칸 4문제, 어순 3문제가"} 무작위로 나옵니다. ${PASS}점을 넘으면 합격이고, 볼 때마다 문제가 바뀝니다.</p>${e?`<p class="res">최고 ${e.p}점, ${e.c}번 응시${e.p>=PASS?". 합격했습니다.":""}</p>`:""}<div class="row">${go("t",e?"다시 보기":"시험 보기",1)}${stepOk(c,"t")&&n?`<button data-go="c-${n.id}">다음 장: ${esc(n.ko)}</button>`:""}</div>`;
   return `<section class="dh"><div class="w"><div class="r"><h2>${c.no}장 ${esc(c.ko)}</h2><button data-go="today">목록으로</button></div><p>${L[0]} · ${esc(c.goal)}</p></div></section>
-  <div class="w talk cp">${steps(c,k)}<p class="gd">동그라미를 눌러 순서를 옮깁니다. ${stepsOf(c).length}가지를 모두 마치면 이 장이 끝납니다.</p>${b}</div>`};
+  <div class="w talk cp">${steps(c,k)}<p class="gd">동그라미를 누르면 그 순서로 가고, 하던 곳에는 ‘지금 할 차례’가 붙습니다. 보고 있는 동그라미를 한 번 더 누르면 바로 이어할 수 있습니다. ${stepsOf(c).length}가지를 모두 마치면 이 장이 끝납니다.</p>${b}</div>`};
 
 /* ---------- 글자 카드: 획순과 따라 쓰기 ---------- */
 const kBtn=x=>`<button data-say="${esc(x.c)}" aria-label="${esc(x.c)} ${esc(x.h)} 듣기"><b lang="ja">${x.c}</b><small>${x.h}</small></button>`;
@@ -6197,7 +6215,7 @@ const viewLearn=()=>{const L=S.L,c=chap(L.c),a=cardsOf(L),x=a[L.i],q=L.k==="a"?"
   return `<div class="learn">${top}<div class="lc" id="lc">${b}</div><div class="lf"><button data-a="lprev" ${L.i?"":"disabled"}>이전</button>${x.ja?`<button data-say="${esc(x.ja)}">듣기</button>`:""}<button class="main" id="ln" data-a="lnext">다음</button></div></div>`};
 
 /* ---------- 알람: 안드로이드 앱에서만. 실제 울림은 앱(Alarm.java)이 맡고 여기서는 설정만 바꾼다 ---------- */
-const VER="1.12.8", BUILD=22; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
+const VER="1.12.9", BUILD=23; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
 const alm=(c,a="")=>{try{return JSON.parse(window.KaiwaApp.alarm(c,a))}catch{return null}};
 const DAYS=["일","월","화","수","목","금","토"],AGAIN=[0,5,10,15,30],SND=[["alarm","알람음"],["chime","짧은 알림음"],["vib","진동만"]];
 const hm=c=>`${c.h<12?"오전":"오후"} ${c.h%12||12}:${String(c.m).padStart(2,"0")}`;
@@ -6712,7 +6730,8 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return
   else if(d.rd){S.rd=+d.rd;draw();app.querySelector(`[data-rd="${d.rd}"]`)?.focus({preventScroll:true})}
   else if(d.a==="kcl")$("#ink").replaceChildren();
   else if(d.a==="kre"){$("#ink").replaceChildren();const g=$("#so");g.replaceWith(g.cloneNode(true))}
-  else if(d.tab){S.c=+d.ch;S.tab=d.tab;if(S.view==="chap"&&location.hash==="#c-"+d.ch){hush();draw();app.querySelector(`.steps [data-tab="${d.tab}"]`)?.focus({preventScroll:true})}else go("c-"+d.ch)}
+  else if(d.tab&&b.closest(".steps")&&(S.view!=="chap"||S.tab===d.tab&&goAt(chap(d.ch),d.tab)))askGo(chap(d.ch),d.tab);
+  else if(d.tab){S.c=+d.ch;S.tab=d.tab;S.cur=true;if(S.view==="chap"&&location.hash==="#c-"+d.ch){hush();draw();app.querySelector(`.steps [data-tab="${d.tab}"]`)?.focus({preventScroll:true});toCur()}else go("c-"+d.ch)}
   else if(d.trk){const a=inTrk(+d.trk);st.opt.stg=(a.find(c=>!chapOk(c))||a[0]).st;save();draw();app.querySelector(`[data-trk="${d.trk}"]`)?.focus({preventScroll:true})}
   else if(d.fs){st.opt.fs=+d.fs;save();draw();app.querySelector(`[data-fs="${d.fs}"]`)?.focus({preventScroll:true})}
   else if(d.a==="lnext"){lMove(1);$("#ln")?.focus({preventScroll:true})}
@@ -6777,7 +6796,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return
     else if(x==="open"){const a=[...app.querySelectorAll("details")],on=a.some(d=>!d.open);a.forEach(d=>d.open=on);b.textContent=on?"모두 접기":"모두 펼치기"}
     else if(x==="quit"||x==="home"){xStop();X=null;draw();scrollTo(0,0)}
     else if(x==="go")xAsk();else if(x==="ans")xAnsNow();else if(x==="mic")xRec();else if(x==="stop")xEnd();else if(x==="next")xNext();else if(x==="fb")xFb()}
-  else if(d.go)go(d.go);
+  else if(d.go){const c=["today","road","report"].includes(S.view)&&chap(/^c-(\d+)$/.exec(d.go)?.[1]);c&&!c.biz?askGo(c):go(d.go)}
   else if(d.lv||d.cat!=null){if(d.lv)st.opt.lv=+d.lv;else st.opt.cat=d.cat;save();draw();app.querySelector(d.lv?`[data-lv="${d.lv}"]`:`[data-cat="${d.cat}"]`)?.focus({preventScroll:true})}
   else if(d.free){const l=by(d.free);free({...l,sit:l.sit})}
   else if(d.m){run++;reset();S.mode=d.m;S.pickFor="";if(!/free|shadow|exam/.test(d.m)){st.opt.mode=d.m;save()}hush();begin();draw();scrollTo(0,0)}
