@@ -407,4 +407,5 @@ const GRAMD=`#기본 문장
 ?この問題[もんだい]~は{とても/あまり/ゆっくり/ちょっとも}難[むずか]しいです。|이 문제는 매우 어렵습니다.
 ?英語[えいご]~は{全然[ぜんぜん]/とても/もっと/たくさん}分[わ]かりません。一[ひと]つも知[し]りません。|영어는 전혀 모릅니다. 하나도 모릅니다.`;
 const GRAMS=[],GUN=[];
-{let u=-1,g;for(const l of GRAMD.split("\n")){if(l[0]==="#"){u++;GUN.push(l.slice(1))}else if(l[0]==="="){const[p,ko,how,ex,no]=l.slice(1).split("|");GRAMS.push(g={u,p,ko,how,ex,no,e:[],q:[]})}else if(l[0]==="?"){g.q.push(l.slice(1).split("|"))}else g.e.push(l.split("|"))}}
+function grRead(lv,D){let g;for(const l of D.split("\n")){if(l[0]==="#")GUN.push(l.slice(1));else if(l[0]==="="){const[p,ko,how,ex,no]=l.slice(1).split("|");GRAMS.push(g={lv,u:GUN.length-1,p,ko,how,ex,no,e:[],q:[]})}else if(l[0]==="?")g.q.push(l.slice(1).split("|"));else g.e.push(l.split("|"))}}
+grRead(5,GRAMD);
