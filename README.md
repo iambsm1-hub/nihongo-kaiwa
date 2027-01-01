@@ -10,6 +10,8 @@
 - `acc.js`: 단어 억양. [Kanjium](https://github.com/mifunetoshiro/kanjium)(Uros O., [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/))을 UniDic 2.1.2(The UniDic Consortium, BSD)와 대조해 일치한 단어만 실었습니다. 이 목록도 CC BY-SA 4.0을 따릅니다.
 - `kana.js`: 히라가나·가타카나 과정. 획순 좌표(`KV`)는 [KanjiVG](https://kanjivg.tagaini.net) (Copyright (C) 2009/2010/2011 Ulrich Apel)에서 뽑은 것으로 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)이 적용됩니다.
 
+숫자와 영문 글꼴은 [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk)(Copyright 2023 The Schibsted-Grotesk Project Authors, [SIL OFL 1.1](https://scripts.sil.org/OFL))를 `index.html`에 넣어 씁니다.
+
 ## 내용만 고칠 때 (앱에 자동 반영)
 
 1. 화면이나 내용을 고치고 `index.html` 의 `VER` 와 `BUILD` 를 올립니다. `BUILD` 가 커져야 앱이 새 내용으로 봅니다.
