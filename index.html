@@ -685,6 +685,7 @@ const route=()=>{S.vr=false;fStop();if($("#ask").open)$("#ask").close();S.gd=fal
   const g=/^([bmnht])-(\w+)$/.exec(h);S.r10=false;if(!/^g/.test(h))S.gt=false;if(/^gram/.test(h))S.gt=false;clearInterval(jti);
   if(g)S.wt={b:"b",n:"h",h:"h",t:"t",m:"m"}[g[1]];
   if(h==="b-my"){S.view="work";S.wt="u"}
+  if(h==="h-all"){S.view="work";S.wt="h"}
   else if(g?.[1]==="h"&&HEAR.some(x=>x.id===+g[2])){S.view="hear";if(S.H?.id!==+g[2]||!hCur())S.H=hNew(+g[2])}
   else if(g?.[1]==="t"&&TALKS.some(x=>x.id===+g[2])){S.view="pres";S.P=pNew(+g[2])}
   else if(h==="ten"||g?.[1]==="b"&&BIZ.some(b=>b.id===+g[2])){S.view="run";S.runk=h}
@@ -746,7 +747,7 @@ const jaBlock=s=>ruby(s)+(st.opt.pron?`<div class="pr">${esc(hangul(s))}</div>`:
 const viewTalks=()=>{const l=nextL(),P=pool();
   return `<section class="plat"><div class="w xh"><h2>주제별 회화</h2><div class="lv" role="group" aria-label="난이도">${STAGES.map((s,k)=>`<button data-lv="${k+1}" aria-pressed="${st.opt.lv===k+1}"><b>${s[0]}</b><small>${s[2]}</small></button>`).join("")}</div>
   <div class="cats" role="group" aria-label="주제">${["",...CATS].map(c=>`<button data-cat="${c}" aria-pressed="${st.opt.cat===c}">${c||"전체"}</button>`).join("")}</div></div></section>
-  <section class="sec"><div class="w"><h2>${STAGES[l.st-1][0]} ${st.opt.cat||"전체"} ${P.length}개 상황</h2><p class="note">${P.filter(x=>st.done[x.id]).length}개를 마쳤습니다.</p><p class="gd">${STAGES[l.st-1][1]}. 위에서 난이도와 주제를 바꿀 수 있습니다.</p><div class="groups">${CATS.filter(c=>P.some(x=>x.cat===c)).map(c=>`<div class="stg"><h3>${c}</h3><div class="sts">${P.filter(x=>x.cat===c).map(x=>`<button data-go="s-${x.id}" class="${st.done[x.id]?"done":""} ${x===l?"cur":""}">${ruby(x.ja)}<span>${esc(x.ko)}</span><small>${st.done[x.id]?st.done[x.id].c+"번 연습":x===l?"추천":""}</small></button>`).join("")}</div></div>`).join("")}</div></div></section>
+  <section class="sec"><div class="w"><h2>${STAGES[l.st-1][0]} ${st.opt.cat||"전체"} ${P.length}개 상황</h2><p class="note">${P.filter(x=>st.done[x.id]).length}개를 마쳤습니다.</p><p class="gd">${STAGES[l.st-1][1]}. 위에서 난이도와 주제를 바꿀 수 있습니다.</p>${(a=>`<button class="ten" data-go="h-all"><b>일상 듣기</b><span>${a.filter(h=>st.done["h:"+h.id]).length} / ${a.length}편</span></button>`)(HEAR.filter(h=>!h.lv))}<div class="groups">${CATS.filter(c=>P.some(x=>x.cat===c)).map(c=>`<div class="stg"><h3>${c}</h3><div class="sts">${P.filter(x=>x.cat===c).map(x=>`<button data-go="s-${x.id}" class="${st.done[x.id]?"done":""} ${x===l?"cur":""}">${ruby(x.ja)}<span>${esc(x.ko)}</span><small>${st.done[x.id]?st.done[x.id].c+"번 연습":x===l?"추천":""}</small></button>`).join("")}</div></div>`).join("")}</div></div></section>
 `};
 const NAME={w:"단어",g:"문법",s:"문장 말하기",p:"예문 말하기",e:"예문 듣기",t:"확인 시험",k:"회화",a:"글자 카드",b:"읽기",c:"듣기"};
 const nm=k=>NAME[k[0]]+(k[1]?` ${k[1]}묶음`:"");
@@ -936,7 +937,7 @@ const viewLearn=()=>{const L=S.L,c=chap(L.c),a=cardsOf(L),x=a[L.i],q=L.k==="a"?"
   return `<div class="learn">${top}<div class="lc" id="lc">${b}</div><div class="lf"><button data-a="lprev" ${L.i?"":"disabled"}>이전</button>${x.ja?`<button data-say="${esc(x.ja)}">듣기</button>`:""}<button class="main" id="ln" data-a="lnext">다음</button></div></div>`};
 
 /* ---------- 알람: 안드로이드 앱에서만. 실제 울림은 앱(Alarm.java)이 맡고 여기서는 설정만 바꾼다 ---------- */
-const VER="1.35", BUILD=46; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
+const VER="1.36", BUILD=47; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
 const alm=(c,a="")=>{try{return JSON.parse(window.KaiwaApp.alarm(c,a))}catch{return null}};
 const DAYS=["일","월","화","수","목","금","토"],AGAIN=[0,5,10,15,30],SND=[["alarm","알람음"],["chime","짧은 알림음"],["vib","진동만"]];
 const hm=c=>`${c.h<12?"오전":"오후"} ${c.h%12||12}:${String(c.m).padStart(2,"0")}`;
@@ -1315,7 +1316,7 @@ const WT=[["b","코스"],["h","듣기"],["t","발표"],["m","메일"],["u","내 
 const viewWork=()=>{const row=(h,t,s,d,e)=>`<button data-go="${h}" class="${d?"done":""}"><b>${esc(t)}</b><span>${esc(s)}</span><small>${d?`${d.p!=null?d.p+"점":d.c+"번"} 완료`:""}${e?`${d?"<br>":""}질문 ${e.p}점`:""}</small></button>`,k=S.wt;
   return `<section class="sec wk"><div class="w"><h2>업무 실전</h2><div class="seg wt" role="group" aria-label="종류">${WT.map(([v,n])=>`<button data-wt="${v}" aria-pressed="${k===v}">${n}</button>`).join("")}</div>
   ${k==="b"?`<button class="ten" data-go="prep"><b>회의 전 5분 준비</b><span>12가지 상황</span></button><h3>상황별 집중 코스</h3><p class="gd">상황 하나를 골라 단어 10개, 핵심 문장 5개, 대화, 실전 시험까지 약 20분에 익힙니다. 회의나 전화가 있는 날 미리 해 보세요.</p><div class="sts">${BIZ.map(b=>row("b-"+b.id,b.ko,b.sub,st.done["b:"+b.id])).join("")}</div>`
-  :k==="h"?`<h3>긴 듣기</h3><p class="gd">회의, 전화, 안내처럼 여섯 문장이 이어지는 말을 듣고 핵심을 고릅니다. 글은 다 푼 뒤에 나옵니다.</p>${[["쉬움","일상적인 업무 말"],["보통","날짜, 수량, 조건이 섞인 말"],["어려움","공정 용어가 많은 말"]].map(([n,s],i)=>(a=>`<h4>${n} <small>${s} · ${a.filter(h=>st.done["h:"+h.id]).length}/${a.length}</small></h4><div class="sts">${a.map(h=>row("h-"+h.id,h.ko,h.kind,st.done["h:"+h.id])).join("")}</div>`)(HEAR.filter(h=>h.lv===i+1))).join("")}
+  :k==="h"?`<h3>긴 듣기</h3><p class="gd">회의, 전화, 안내처럼 여섯 문장이 이어지는 말을 듣고 핵심을 고릅니다. 글은 다 푼 뒤에 나옵니다.</p>${[["일상","역, 병원, 호텔에서 듣는 말"],["쉬움","자주 쓰는 업무 말"],["보통","날짜, 수량, 조건이 섞인 말"],["어려움","공정 용어가 많은 말"]].map(([n,s],i)=>(a=>`<h4>${n} <small>${s} · ${a.filter(h=>st.done["h:"+h.id]).length}/${a.length}</small></h4><div class="sts">${a.map(h=>row("h-"+h.id,h.ko,h.kind,st.done["h:"+h.id])).join("")}</div>`)(HEAR.filter(h=>h.lv===i))).join("")}
   <h3>숫자 듣고 쓰기</h3><p class="gd">날짜, 수량, 공정 수치를 듣고 숫자로 적습니다. 할 때마다 다른 숫자가 10문제 나옵니다.</p><div class="sts">${NKS.map(([k,n])=>row("n-"+k,n,{date:"월일, 시각, 제조일",qty:"병, 장, 개, 명, 엔",pr:"nm, ℃, mJ/cm², %",mix:"세 가지를 골고루"}[k],st.done["n:"+k])).join("")}</div>`
   :k==="t"?`<h3>1분 발표</h3><p class="gd">그래프를 보고 결론, 데이터, 원인, 다음 계획 순서로 말합니다. 보고할 때 그대로 쓸 수 있는 순서입니다. 발표가 끝나면 질문 3개에 답하는 연습이 이어집니다.</p><div class="sts">${TALKS.map(t=>row("t-"+t.id,t.ko,t.sit,st.done["t:"+t.id],st.done["tq:"+t.id])).join("")}</div>`
   :k==="m"?`<h3>비즈니스 메일</h3><p class="gd">빈칸을 채우며 메일 한 통을 완성합니다. 완성한 메일은 복사해서 쓸 수 있습니다.</p><div class="sts">${MAILS.map(m=>row("m-"+m.id,m.ko,m.sit,st.done["m:"+m.id])).join("")}</div>`:myView()}</div></section>`};
