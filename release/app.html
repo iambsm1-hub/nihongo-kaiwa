@@ -12910,7 +12910,7 @@ const GRAMD=`#기본 문장
 少[すこ]し待[ま]ってください。|조금 기다려 주세요.
 ?この薬[くすり]を{飲[の]んで/飲[の]みて/飲[の]むて/飲[の]って}ください。|이 약을 드세요.
 ?もう少[すこ]しゆっくり{話[はな]して/話[はな]すて/話[はな]んで/話[はな]って}ください。|조금 더 천천히 말해 주세요.
-?明日[あした]九時[くじ]にここ~へ{来[き]て/来[く]て/来[く]るて/来[き]って}ください。|내일 9시에 여기로 와 주세요.
+?明日[あした]九時[くじ]にここ~へ{来[き]て/来[き]た/来[く]るて/来[き]って}ください。|내일 9시에 여기로 와 주세요.
 =〜ています (진행)|~하고 있습니다|동사 て형 + います|지금 하는 중이거나, 직업처럼 늘 하는 일을 나타냅니다.|회사에 다니는 것도 会社で働いています처럼 ています로 말합니다.
 今[いま]、本[ほん]を読[よ]んでいます。|지금 책을 읽고 있습니다.
 父[ちち]~は銀行[ぎんこう]で働[はたら]いています。|아버지는 은행에서 일합니다.
@@ -13198,7 +13198,7 @@ grRead(4,`#능력과 계획
 ここに荷物[にもつ]を置[お]いてもかまいません。|여기에 짐을 놓아도 괜찮습니다.
 お金[かね]~は後[あと]で払[はら]ってもかまいません。|돈은 나중에 내도 괜찮습니다.
 ?鉛筆[えんぴつ]で{書[か]いて/書[か]く/書[か]いた/書[か]き}もかまいません。|연필로 써도 괜찮습니다.
-?忙[いそが]しかったら、{来[こ]なくても/来[き]なくても/来[く]なくても/来[こ]なくては}かまいません。|바쁘면 오지 않아도 괜찮습니다.
+?忙[いそが]しかったら、{来[こ]なくても/来[く]るなくても/来[き]ますなくても/来[こ]なくては}かまいません。|바쁘면 오지 않아도 괜찮습니다.
 ?この部屋[へや]~は自由[じゆう]に使[つか]っても{かまいません/いけません/なりません/ありません}。|이 방은 자유롭게 써도 괜찮습니다.
 =〜必要があります|~할 필요가 있습니다|동사 사전형 + 必要があります|해야 하는 이유가 분명할 때 씁니다. 필요 없으면 必要~はありません입니다.|명사에는 が必要です를 씁니다. パスポートが必要です
 予約[よやく]をする必要[ひつよう]があります。|예약을 할 필요가 있습니다.
@@ -13464,7 +13464,7 @@ grRead(4,`#능력과 계획
 田中[たなか]さん~は少[すこ]し遅[おく]れると言[い]っていました。|다나카 씨는 조금 늦는다고 했습니다.
 ?山田[やまだ]{という/といい/とある/のという}人[ひと]から電話[でんわ]がありました。|야마다라는 사람에게서 전화가 왔습니다.
 ?これ~は日本語[にほんご]で何[なん]{と/を/に/の}言[い]いますか。|이것은 일본어로 뭐라고 합니까?
-?部長[ぶちょう]~は明日[あした]~は{来[こ]ない/来[こ]なくて/来[き]ない/来[こ]なく}と言[い]っていました。|부장님은 내일은 오지 않는다고 했습니다.
+?部長[ぶちょう]~は明日[あした]~は{来[こ]ない/来[こ]なくて/来[く]るない/来[こ]なく}と言[い]っていました。|부장님은 내일은 오지 않는다고 했습니다.
 #정도와 때
 =〜すぎます|너무 ~합니다|동사 ます형·い형용사(い 떼고)·な형용사 + すぎます|정도가 지나쳐서 좋지 않다는 뜻입니다.|명사로는 食べすぎ(과식), 飲みすぎ(과음)입니다. いい는 よすぎる, ない는 なさすぎる입니다.
 昨日[きのう]~は食[た]べすぎました。|어제는 너무 많이 먹었습니다.
@@ -15715,7 +15715,7 @@ const viewLearn=()=>{const L=S.L,c=chap(L.c),a=cardsOf(L),x=a[L.i],q=L.k==="a"?"
   return `<div class="learn">${top}<div class="lc" id="lc">${b}</div><div class="lf"><button data-a="lprev" ${L.i?"":"disabled"}>이전</button>${x.ja?`<button data-say="${esc(x.ja)}">듣기</button>`:""}<button class="main" id="ln" data-a="lnext">다음</button></div></div>`};
 
 /* ---------- 알람: 안드로이드 앱에서만. 실제 울림은 앱(Alarm.java)이 맡고 여기서는 설정만 바꾼다 ---------- */
-const VER="1.36", BUILD=47; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
+const VER="1.37", BUILD=48; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
 const alm=(c,a="")=>{try{return JSON.parse(window.KaiwaApp.alarm(c,a))}catch{return null}};
 const DAYS=["일","월","화","수","목","금","토"],AGAIN=[0,5,10,15,30],SND=[["alarm","알람음"],["chime","짧은 알림음"],["vib","진동만"]];
 const hm=c=>`${c.h<12?"오전":"오후"} ${c.h%12||12}:${String(c.m).padStart(2,"0")}`;
@@ -15795,8 +15795,10 @@ const viewMore=()=>{setIn();return `<section class="sec"><div class="w talk"><h2
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const kq=()=>S.K?.q[S.K.i];
 const koSet=k=>k.replace(/\([^)]*\)/g,"").split(/[,·]/).map(x=>x.replace(/[~〜\s]/g,"")).filter(Boolean),koHit=(a,b)=>{const A=koSet(a);return koSet(b).some(x=>A.includes(x))};
+// 보기는 생김새가 같은 말끼리 먼저 낸다. 정답만 ‘~다’로 끝나면 뜻을 몰라도 맞힐 수 있다
+const isPr=(w,ja)=>ja?/[うくぐすつぬぶむるい]$/.test(plain(w.ja)):/다$/.test(w.ko.replace(/\([^)]*\)/g,"").trim())&&!/^(바다|수다|사이다|소다|판다)$/.test(w.ko.trim()),kin=(w,L,ja)=>{const k=isPr(w,ja),A=[],B=[];for(const x of L)(isPr(x,ja)===k?A:B).push(x);return [...A,...B]};
 const wordQ=(c,w,t)=>{const f=t==="kj"?"ja":"ko",near=CHAPS.filter(x=>x.id!==c.id&&Math.abs(x.no-c.no)<3).flatMap(x=>x.words);
-  const o=[];for(const x of [...mix(c.words),...mix(near)]){if(o.length>2)break;if(x.ja!==w.ja&&x.ko!==w.ko&&!koHit(x.ko,w.ko)&&plain(x.ja)!==plain(w.ja)&&!o.includes(x[f]))o.push(x[f])}
+  const o=[];for(const x of kin(w,[...mix(c.words),...mix(near)],f==="ja")){if(o.length>2)break;if(x.ja!==w.ja&&x.ko!==w.ko&&!koHit(x.ko,w.ko)&&plain(x.ja)!==plain(w.ja)&&!o.includes(x[f]))o.push(x[f])}
   return {t,w:"w:"+plain(w.ja),ja:w.ja,ko:w.ko,o:mix([w[f],...o]),a:w[f]}};
 const fillQ=x=>({t:"c",s:x.s,ko:x.ko,o:mix(x.o),a:x.o[0],ja:x.s.replace("＿",x.o[0])});
 const ordQ=x=>{const n=x.ch.map((_,i)=>i);let m=mix(n);while(m.every((v,i)=>v===i))m=mix(n);return {t:"o",ch:x.ch.map(v=>v.replace(/[。、]$/,"")),ko:x.ko,ja:x.ja,o:m}};
@@ -16496,7 +16498,7 @@ const fnGet=(G,xp,add,max)=>{const a=fnMs(),v={...fnDv()};for(const k in add)v[k
 const fnBar=x=>{const i=fnRk(x),n=FNR[i+1],a=FNR[i][2];return `<div class="fnb" aria-hidden="true"><i style="width:${n?100*(x-a)/(n[2]-a):100}%"></i></div><p class="note">${n?`${n[1]}까지 ${(n[2]-x).toLocaleString()}점`:"가장 높은 직급입니다."}</p>`};
 const fnUp=G=>{const u=G.up;if(!u)return "";const x=fnXp(),i=fnRk(x);return `<div class="fnu ${u.rk?"up":""}">${u.rk?`<span class="nwb">승진했습니다!</span>`:""}<div class="r"><div><p class="ja">${ruby(FNR[i][0])}</p><p>${FNR[i][1]}</p></div><b>+${u.tot.toLocaleString()}<small> 경험치</small></b></div>${fnBar(x)}${u.dn.map(t=>`<p class="fnc">오늘의 도전 완료: ${t} <b>+${FNM1}</b></p>`).join("")}${u.all?`<p class="fnc">오늘의 도전을 모두 끝냈습니다. <b>+${FNM3}</b></p>`:""}</div>`};
 const fsNew=()=>{const {all}=fnKs(),wk=wWeak().filter(k=>all.includes(k));S.Y={all,q:[],wk,left:FNT,at:0,pt:0,cb:0,mx:0,n:0,ok:0,no:[],ph:"in",sel:null,fv:0,fn:0,gn:0,gold:false,cut:[],it:{h:1,t:1},b0:fnBst("s")?.p||0}};
-const fsQ=()=>{const Y=S.Y;if(!Y.q.length)Y.q=mix([...new Set([...mix(Y.wk).slice(0,15),...mix(Y.all).slice(0,40)])]);if(Y.q[0]===Y.k&&Y.q.length>1)Y.q.push(Y.q.shift());const k=Y.k=Y.q.shift(),o=[k];for(const x of mix(Y.all)){if(o.length>3)break;if(o.every(y=>fnDf(x,y)))o.push(x)}Y.o=mix(o);Y.sel=null;Y.cut=[];Y.gold=Y.n>1&&Math.random()<.12};
+const fsQ=()=>{const Y=S.Y;if(!Y.q.length)Y.q=mix([...new Set([...mix(Y.wk).slice(0,15),...mix(Y.all).slice(0,40)])]);if(Y.q[0]===Y.k&&Y.q.length>1)Y.q.push(Y.q.shift());const k=Y.k=Y.q.shift(),o=[k];for(const {k:x} of kin(WMAP[k],mix(Y.all).map(k=>({k,ja:WMAP[k].ja,ko:WMAP[k].ko})),FO.dir)){if(o.length>3)break;if(o.every(y=>fnDf(x,y)))o.push(x)}Y.o=mix(o);Y.sel=null;Y.cut=[];Y.gold=Y.n>1&&Math.random()<.12};
 const FNF=8000; // 피버 길이
 const fsItem=k=>{const Y=S.Y;if(!Y||Y.ph!=="go"||Y.sel!=null||!Y.it[k])return;Y.it[k]--;if(k==="h")Y.cut=mix(Y.o.filter(x=>x!==Y.k)).slice(0,2);else{Y.left+=5000;fnPop("+5초",1)}fnSnd("item");draw()};
 const FSS=[8,16,26]; // 별 1·2·3개에 필요한 정답 수

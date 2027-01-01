@@ -937,7 +937,7 @@ const viewLearn=()=>{const L=S.L,c=chap(L.c),a=cardsOf(L),x=a[L.i],q=L.k==="a"?"
   return `<div class="learn">${top}<div class="lc" id="lc">${b}</div><div class="lf"><button data-a="lprev" ${L.i?"":"disabled"}>이전</button>${x.ja?`<button data-say="${esc(x.ja)}">듣기</button>`:""}<button class="main" id="ln" data-a="lnext">다음</button></div></div>`};
 
 /* ---------- 알람: 안드로이드 앱에서만. 실제 울림은 앱(Alarm.java)이 맡고 여기서는 설정만 바꾼다 ---------- */
-const VER="1.36", BUILD=47; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
+const VER="1.37", BUILD=48; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
 const alm=(c,a="")=>{try{return JSON.parse(window.KaiwaApp.alarm(c,a))}catch{return null}};
 const DAYS=["일","월","화","수","목","금","토"],AGAIN=[0,5,10,15,30],SND=[["alarm","알람음"],["chime","짧은 알림음"],["vib","진동만"]];
 const hm=c=>`${c.h<12?"오전":"오후"} ${c.h%12||12}:${String(c.m).padStart(2,"0")}`;
@@ -1017,8 +1017,10 @@ const viewMore=()=>{setIn();return `<section class="sec"><div class="w talk"><h2
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const kq=()=>S.K?.q[S.K.i];
 const koSet=k=>k.replace(/\([^)]*\)/g,"").split(/[,·]/).map(x=>x.replace(/[~〜\s]/g,"")).filter(Boolean),koHit=(a,b)=>{const A=koSet(a);return koSet(b).some(x=>A.includes(x))};
+// 보기는 생김새가 같은 말끼리 먼저 낸다. 정답만 ‘~다’로 끝나면 뜻을 몰라도 맞힐 수 있다
+const isPr=(w,ja)=>ja?/[うくぐすつぬぶむるい]$/.test(plain(w.ja)):/다$/.test(w.ko.replace(/\([^)]*\)/g,"").trim())&&!/^(바다|수다|사이다|소다|판다)$/.test(w.ko.trim()),kin=(w,L,ja)=>{const k=isPr(w,ja),A=[],B=[];for(const x of L)(isPr(x,ja)===k?A:B).push(x);return [...A,...B]};
 const wordQ=(c,w,t)=>{const f=t==="kj"?"ja":"ko",near=CHAPS.filter(x=>x.id!==c.id&&Math.abs(x.no-c.no)<3).flatMap(x=>x.words);
-  const o=[];for(const x of [...mix(c.words),...mix(near)]){if(o.length>2)break;if(x.ja!==w.ja&&x.ko!==w.ko&&!koHit(x.ko,w.ko)&&plain(x.ja)!==plain(w.ja)&&!o.includes(x[f]))o.push(x[f])}
+  const o=[];for(const x of kin(w,[...mix(c.words),...mix(near)],f==="ja")){if(o.length>2)break;if(x.ja!==w.ja&&x.ko!==w.ko&&!koHit(x.ko,w.ko)&&plain(x.ja)!==plain(w.ja)&&!o.includes(x[f]))o.push(x[f])}
   return {t,w:"w:"+plain(w.ja),ja:w.ja,ko:w.ko,o:mix([w[f],...o]),a:w[f]}};
 const fillQ=x=>({t:"c",s:x.s,ko:x.ko,o:mix(x.o),a:x.o[0],ja:x.s.replace("＿",x.o[0])});
 const ordQ=x=>{const n=x.ch.map((_,i)=>i);let m=mix(n);while(m.every((v,i)=>v===i))m=mix(n);return {t:"o",ch:x.ch.map(v=>v.replace(/[。、]$/,"")),ko:x.ko,ja:x.ja,o:m}};
@@ -1718,7 +1720,7 @@ const fnGet=(G,xp,add,max)=>{const a=fnMs(),v={...fnDv()};for(const k in add)v[k
 const fnBar=x=>{const i=fnRk(x),n=FNR[i+1],a=FNR[i][2];return `<div class="fnb" aria-hidden="true"><i style="width:${n?100*(x-a)/(n[2]-a):100}%"></i></div><p class="note">${n?`${n[1]}까지 ${(n[2]-x).toLocaleString()}점`:"가장 높은 직급입니다."}</p>`};
 const fnUp=G=>{const u=G.up;if(!u)return "";const x=fnXp(),i=fnRk(x);return `<div class="fnu ${u.rk?"up":""}">${u.rk?`<span class="nwb">승진했습니다!</span>`:""}<div class="r"><div><p class="ja">${ruby(FNR[i][0])}</p><p>${FNR[i][1]}</p></div><b>+${u.tot.toLocaleString()}<small> 경험치</small></b></div>${fnBar(x)}${u.dn.map(t=>`<p class="fnc">오늘의 도전 완료: ${t} <b>+${FNM1}</b></p>`).join("")}${u.all?`<p class="fnc">오늘의 도전을 모두 끝냈습니다. <b>+${FNM3}</b></p>`:""}</div>`};
 const fsNew=()=>{const {all}=fnKs(),wk=wWeak().filter(k=>all.includes(k));S.Y={all,q:[],wk,left:FNT,at:0,pt:0,cb:0,mx:0,n:0,ok:0,no:[],ph:"in",sel:null,fv:0,fn:0,gn:0,gold:false,cut:[],it:{h:1,t:1},b0:fnBst("s")?.p||0}};
-const fsQ=()=>{const Y=S.Y;if(!Y.q.length)Y.q=mix([...new Set([...mix(Y.wk).slice(0,15),...mix(Y.all).slice(0,40)])]);if(Y.q[0]===Y.k&&Y.q.length>1)Y.q.push(Y.q.shift());const k=Y.k=Y.q.shift(),o=[k];for(const x of mix(Y.all)){if(o.length>3)break;if(o.every(y=>fnDf(x,y)))o.push(x)}Y.o=mix(o);Y.sel=null;Y.cut=[];Y.gold=Y.n>1&&Math.random()<.12};
+const fsQ=()=>{const Y=S.Y;if(!Y.q.length)Y.q=mix([...new Set([...mix(Y.wk).slice(0,15),...mix(Y.all).slice(0,40)])]);if(Y.q[0]===Y.k&&Y.q.length>1)Y.q.push(Y.q.shift());const k=Y.k=Y.q.shift(),o=[k];for(const {k:x} of kin(WMAP[k],mix(Y.all).map(k=>({k,ja:WMAP[k].ja,ko:WMAP[k].ko})),FO.dir)){if(o.length>3)break;if(o.every(y=>fnDf(x,y)))o.push(x)}Y.o=mix(o);Y.sel=null;Y.cut=[];Y.gold=Y.n>1&&Math.random()<.12};
 const FNF=8000; // 피버 길이
 const fsItem=k=>{const Y=S.Y;if(!Y||Y.ph!=="go"||Y.sel!=null||!Y.it[k])return;Y.it[k]--;if(k==="h")Y.cut=mix(Y.o.filter(x=>x!==Y.k)).slice(0,2);else{Y.left+=5000;fnPop("+5초",1)}fnSnd("item");draw()};
 const FSS=[8,16,26]; // 별 1·2·3개에 필요한 정답 수
