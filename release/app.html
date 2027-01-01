@@ -76,7 +76,8 @@ nav a{display:grid;place-content:center;justify-items:center;gap:2px;padding:0;f
 .lnk{margin-top:16px}.ln{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:56px;border-radius:0;border-bottom:1px solid var(--line);background:none;padding:8px 0;text-align:left}.ln b{font-size:17px;font-weight:500}.ln span{font-size:15px;font-weight:400;color:var(--soft);text-align:right}.ln:not(:disabled) span:after{content:"";display:inline-block;width:7px;height:7px;margin:0 2px 2px 10px;border:solid var(--soft);border-width:1.8px 1.8px 0 0;rotate:45deg}
 /* 챕터·퀴즈·대화 머리글 */
 .dh .w,.hd .w,.talk{max-width:760px}.dh .w{padding-block:16px 6px}.dh h2 [lang=ja],.hd h2 [lang=ja]{font-size:23px;font-weight:700;line-height:1.7;word-break:auto-phrase}.dh p{color:var(--soft);font-size:15px;margin-top:3px}.dh p b{color:var(--ink);font-weight:500}.dh .r,.hd .r{display:flex;gap:12px;align-items:center;justify-content:space-between}:is(.dh,.hd) .r button{white-space:nowrap;flex:none}
-.tb{height:5px;margin-top:12px;background:var(--line);border-radius:4px;overflow:hidden}.tb i{display:block;height:100%;width:100%;background:var(--ac);border-radius:4px}
+.tb{height:5px;margin-top:12px;background:var(--line);border-radius:4px;overflow:hidden}.xsum{list-style:none;margin:0;padding:0}.xsum li{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:baseline;padding:10px 0}.xsum small{font-size:14px;color:var(--soft);white-space:nowrap}.xsum .tb{grid-column:1/-1;margin-top:6px}
+.tb i{display:block;height:100%;width:100%;background:var(--ac);border-radius:4px}
 .cp{padding-bottom:48px}.cp h3{font-size:19px;margin-top:26px}.cp .list.xp+.row+.all,.cp .row+.all{margin-top:18px}.talk h3{margin-top:28px}
 .opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 26px;padding-block:4px;font-size:16px}.opt label{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px}.opt label:has(input){flex-direction:row-reverse}
 input[type=checkbox]{appearance:none;flex:none;width:42px;height:25px;margin:0;border-radius:14px;background:light-dark(#cfd1da,#434a68);position:relative;cursor:pointer;transition:background .15s}input[type=checkbox]:after{content:"";position:absolute;left:3px;top:3px;width:19px;height:19px;border-radius:50%;background:#fff;transition:translate .15s}input[type=checkbox]:checked{background:var(--or)}input[type=checkbox]:checked:after{translate:17px}
@@ -205,6 +206,9 @@ html{scroll-padding-top:var(--hb,0px)}.top,.hd{position:sticky;top:0;z-index:7;b
 button{min-height:44px;border-radius:14px;font-weight:600}.ln,.sts button,.chl button,.vst,.rsb{font-weight:400}h2{letter-spacing:-.03em}.tot>b,.kpi b,.jsc b,.big{font-family:"Schibsted Grotesk","IBM Plex Sans KR",sans-serif}
 @media(prefers-reduced-motion:no-preference){button{transition:scale .12s,background-color .15s}button:not(:disabled):active{scale:.98}.duo p{animation:up .45s both cubic-bezier(.2,.8,.3,1)}.duo p+p{animation-delay:.14s}@keyframes up{from{translate:0 14px;opacity:0}}}
 nav a[aria-current]{background:none;color:var(--ac)}@media(min-width:1000px){nav svg{display:block!important}nav a{display:flex;align-items:center;gap:6px;font-size:15px;padding:8px 9px}}@media(max-width:759px){nav{background:var(--card)}nav a[aria-current] svg{background:none}}
+/* 좁은 가로 화면(태블릿, 눕힌 휴대전화): 메뉴 글자를 쪼개지 않는다. 높이가 낮으면 고정된 줄을 얇게 한다 */
+@media(min-width:760px) and (max-width:999px){.top .w{gap:4px 12px}.top h1{white-space:nowrap;font-size:16px}nav a{white-space:nowrap;font-size:15px;padding:8px 7px}}
+@media(min-width:560px) and (max-height:480px){.top .w{padding-block:5px}.top h1{font-size:0;gap:0}.dh .w{padding-block:8px 4px}.hd .w{padding-block:5px 4px}.hd .w:has(>.mt){display:flex;align-items:center;gap:14px}.hd .w>.r:has(+.mt){flex:1 1 0;min-width:0}.hd .w>.r:has(+.mt) h2{overflow:hidden;white-space:nowrap}.hd .w>.r:has(+.mt) h2 [lang=ja]{font-size:16px;white-space:nowrap}.hd .w>.mt{flex:1.05 1 0;margin:0}.hd .w>.mt button{min-height:34px}.act.act,:is(.one .turn.on,.turn.mf)>.row.row{padding-block:6px;border-radius:16px 16px 0 0}.act.act button,:is(.one .turn.on,.turn.mf)>.row.row button{min-height:40px}.act.act [data-a=mic],:is(.one .turn.on,.turn.mf)>.row.row [data-a=mic]{width:44px;height:44px}.lc.lc{gap:5px;padding:6px 14px}.lc .lw.lw{font-size:40px}.lc .pic{font-size:34px}.lc .pic .dw{width:80px}.lt.lt{padding-block:5px}}
 .trk,.seg{border-radius:16px}.trk [aria-pressed=true],.seg [aria-pressed=true]{background:var(--up)}.trk button,.seg button{border-radius:12px}
 .lv [aria-pressed=true],.cats [aria-pressed=true]{background:var(--ink);color:var(--bg)}.lv button{background:none;box-shadow:inset 0 0 0 1.5px var(--line)}.lv [aria-pressed=true]{box-shadow:none}
 .tls .tl,.stat,.bks button{border-radius:24px}.ic{border-radius:14px}
@@ -15409,6 +15413,7 @@ const cardOf=id=>{if(id.startsWith("w:"))return WMAP[id.slice(2)];if(id.startsWi
   if(id.startsWith("g:")){const[,t,k]=id.split(":"),T=TRIPS.find(x=>x.id===+t),o=T?.n.find(n=>n.k===k)?.o.find(o=>o.p===2);return o&&{ja:o.ja,ko:o.ko,l:{ko:"출장 · "+T.ko}}}
   if(id.startsWith("n:")){const[k,ja,ko]=id.slice(2).split("|");return ko&&{ja,ko,l:{ko:"숫자 듣기"},go:"n-"+k}}
   if(/^[mht]:/.test(id)){const[k,n,j]=id.split(":"),o={m:MAILS,h:HEAR,t:TALKS}[k].find(x=>x.id===+n),x=k==="t"?j[0]==="q"?(q=>q?.a&&[q.a,q.ak])(o?.q[j[1]]):o?.p[j]:o?.lines[j];return x&&{ja:k==="t"?x[0]:mFull(x),ko:k==="t"?x[1]:x.ko,l:{ko:{m:"메일",h:"긴 듣기",t:"발표"}[k]+" · "+o.ko},go:k+"-"+n}}
+  if(id.startsWith("x:")){const q=XQ[id.slice(2)];return q&&xCan(q)?{ja:q.a,ko:q.ak,l:{ko:`SJPT 제${q.p}부`}}:undefined}
   const[a,b]=id.split(":"),l=by(a);return l?.lines[b]&&{...l.lines[b],l}};
 const dueAll=()=>Object.keys(st.cards).filter(k=>st.cards[k].d<=dayKey()&&cardOf(k));
 // 틀린 것 먼저, 그다음 오래 밀린 것부터 하루 목표만큼만 낸다
@@ -15417,6 +15422,7 @@ const due=()=>{const C=st.cards,p=k=>C[k].m&&!C[k].b?0:1,a=dueAll().sort((x,y)=>
 // 자주 틀리는 표현: 한 번이라도 틀렸고 아직 7일 간격까지 못 간 것
 const weak=()=>Object.keys(st.cards).filter(k=>st.cards[k].m&&st.cards[k].b<3&&cardOf(k)).sort((a,b)=>st.cards[b].m-st.cards[a].m||st.cards[b].t-st.cards[a].t);
 const missed=q=>{const e="e:"+plain(q.ja),id=q.w||(EMAP[plain(q.ja)]?e:"");if(id&&!q.kn)missId(id)};
+const xCan=q=>q.id>=0&&(q.p===2||q.p===3); // 한두 문장으로 답하는 부만 복습 카드로 만든다
 const missId=id=>{if(!cardOf(id))return;const o=st.cards[id];st.cards[id]={...o,b:0,d:dayKey(),m:(o?.m||0)+1,t:Date.now(),...!o&&id.startsWith("w:")?{s:dayKey()}:{}}};
 // 숫자·메일·듣기·발표에서 많이 틀린 것부터 [주소, 이름, 틀린 수]. 하루 반 안에 다시 푼 것은 쉰다
 const weakGo=fresh=>{const T={};for(const k of weak()){const c=cardOf(k);if(c.go)(T[c.go]||=[c.go,c.go[0]==="n"?"숫자 듣기 "+NKS.find(x=>x[0]===c.go.slice(2))?.[1]:c.l.ko,0])[2]+=st.cards[k].m}return Object.values(T).filter(x=>!fresh||!(st.done[x[0].replace("-",":")]?.t>Date.now()-1296e5)).sort((a,b)=>b[2]-a[2])};
@@ -15715,7 +15721,7 @@ const viewLearn=()=>{const L=S.L,c=chap(L.c),a=cardsOf(L),x=a[L.i],q=L.k==="a"?"
   return `<div class="learn">${top}<div class="lc" id="lc">${b}</div><div class="lf"><button data-a="lprev" ${L.i?"":"disabled"}>이전</button>${x.ja?`<button data-say="${esc(x.ja)}">듣기</button>`:""}<button class="main" id="ln" data-a="lnext">다음</button></div></div>`};
 
 /* ---------- 알람: 안드로이드 앱에서만. 실제 울림은 앱(Alarm.java)이 맡고 여기서는 설정만 바꾼다 ---------- */
-const VER="1.37", BUILD=48; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
+const VER="1.38", BUILD=49; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
 const alm=(c,a="")=>{try{return JSON.parse(window.KaiwaApp.alarm(c,a))}catch{return null}};
 const DAYS=["일","월","화","수","목","금","토"],AGAIN=[0,5,10,15,30],SND=[["alarm","알람음"],["chime","짧은 알림음"],["vib","진동만"]];
 const hm=c=>`${c.h<12?"오전":"오후"} ${c.h%12||12}:${String(c.m).padStart(2,"0")}`;
@@ -16057,6 +16063,10 @@ const xNew=async(p,b)=>{b.disabled=true;b.textContent="만드는 중…";
   }catch(e){toast(aiErr(e));if(S.view==="sjpt"&&!X)draw()}};
 const xFbBox=f=>!f?"":f==="wait"?`<div class="fix" role="status">Claude가 살펴보고 있습니다…</div>`:f.err?`<div class="fix">${esc(f.err)}</div>`:`<div class="fix">${f.good?`<p><b>잘한 점</b> ${esc(f.good)}</p>`:""}${f.why?`<p><b>고칠 점</b> ${esc(f.why)}</p>`:""}${f.better?`<div>${jaBlock(f.better)}${sayBtn(f.better)}</div>`:""}${(f.items||[]).map(x=>`<p><b>${x.n}번</b> ${esc(x.why)}</p>${x.better?`<div>${jaBlock(x.better)}${sayBtn(x.better)}</div>`:""}`).join("")}</div>`;
 const xDay=t=>{const d=new Date(t);return `${d.getMonth()+1}월 ${d.getDate()}일`};
+// 부별로 답한 문항 수와 말한 양. 말한 양은 가이드 답안과 견준 글자 수이고 맞고 틀림은 보지 않는다
+const xSum=()=>PARTS.map((P,k)=>{let n=0,a=0,v=0;X.qs.forEach((q,i)=>{if(q.p!==k+1)return;n++;const t=norm(X.log[i]||"");if(t){a++;v+=Math.min(1,t.length/Math.max(1,norm(plain(q.a)).length))}});return {p:k+1,ko:P[0],n,a,v:n?Math.round(100*v/n):0}}).filter(r=>r.n);
+const xSumBox=()=>{const R=xSum(),w=R.reduce((a,b)=>b.v<a.v?b:a);return `<h3>부별 말한 양</h3><p class="gd">가이드 답안과 견준 글자 수입니다. 맞고 틀림은 보지 않습니다. 답이 짧은 부부터 연습하면 좋습니다.</p><ul class="xsum">${R.map(r=>`<li><span>제${r.p}부 ${r.ko}</span><small>${r.a}/${r.n}문항 · ${r.v}%</small><div class="tb"><i style="width:${r.v}%"></i></div></li>`).join("")}</ul>${w.v<80?`<button class="ten" data-x="p${w.p}"><b>제${w.p}부 연습하기</b><span>가장 적게 말한 부</span></button>`:""}`};
+const xAdd=q=>xCan(q)?`<button class="say rvb" data-rvg="x:${q.id}" ${rvIn("x:"+q.id)?"disabled":""}>${rvIn("x:"+q.id)?"복습에 넣음":"복습에 넣기"}</button>`:"";
 const viewX=()=>{if(!X){const c=k=>st.done["x:"+k]?.c,ks=[...Array(NEX)].map((_,i)=>"test"+(i+1)),olds=Object.keys(st.ex).filter(k=>k.startsWith("exam")).sort((a,b)=>a.slice(4)-b.slice(4)),nx=ks.find(k=>!c(k))||ks.reduce((a,b)=>st.done["x:"+a].t<=st.done["x:"+b].t?a:b);
     return `<section class="plat"><div class="w"><div class="xhb"><h2>SJPT 형식 말하기 연습</h2><p class="gd">문제를 듣고, 준비하고, 제한 시간 안에 말합니다. 실제 시험처럼 시간이 되면 자동으로 넘어갑니다.</p><div class="row"><button class="main" data-x="${nx}">모의시험 ${nx.slice(4)}회 시작</button></div></div></div></section>
     <section class="sec"><div class="w"><p class="note">새로 만든 연습 문제이며 실제 기출문제가 아닙니다.</p><p class="gd">문항 수와 시간은 학원 등에 공개된 시험 구성표를 따랐습니다. 자료마다 제4·5부 준비 시간이 달라 응시 전 YBM 공식 안내를 확인하세요.</p>
@@ -16069,15 +16079,15 @@ const viewX=()=>{if(!X){const c=k=>st.done["x:"+k]?.c,ks=[...Array(NEX)].map((_,
   const head=`<section class="dh"><div class="w"><div class="r"><h2>${ph==="end"?`모의시험 ${no} 결과`:ph==="guide"?`모의시험 ${no} 가이드 답안`:`제${q.p}부 ${p[0]}`}</h2><button data-x="quit">${all?"목록으로":"그만하기"}</button></div>${all?"":`<p>${no?`모의시험 ${no} · `:""}${X.i+1} / ${X.qs.length}번 문제</p>`}</div></section>`;
   if(all){const n=X.log.filter(Boolean).length,took=ph==="end"||X.t;let last=0;
     return `${head}<div class="w talk xb"><p class="cue">${took?`${X.t?xDay(X.t)+"에 ":""}${X.qs.length}문항 중 ${n}문항에 답했습니다.`:"아직 응시하지 않은 회차입니다."}</p>${took&&!n?`<p class="note">인식된 답변이 없습니다. 마이크 시험을 먼저 해 보세요.</p>`:""}<p class="gd">가이드 답안은 여러 좋은 답 가운데 하나입니다. 문장 틀을 가져와 자기 이야기로 바꿔 말해 보세요. 최근 응시한 답은 저장되어 언제든 다시 볼 수 있습니다.</p>
-    <div class="row">${n&&(!X.fb||X.fb.err)?`<button class="main" data-x="fb">Claude 총평 받기</button>`:""}<button data-x="open">모두 펼치기</button>${ph==="guide"&&X.key.startsWith("test")?`<button data-x="${X.key}">${took?"다시 응시":"응시하기"}</button>`:""}</div>${xFbBox(X.fb)}
-    ${X.qs.map((q,i)=>`${q.p!==last?`<h3>제${last=q.p}부 ${PARTS[q.p-1][0]}</h3><p class="gd">${PARTS[q.p-1][5]}</p>`:""}<details ${X.op?.[i]?"open":""}><summary>${i+1}. ${ruby(q.ja)}</summary><p>${esc(q.ko)}</p>${q.pic&&PIC[q.pic]?`<div class="pic">${PIC[q.pic]()}</div>`:""}${took?`<p class="note">내 답</p><p lang="ja">${esc(X.log[i]||"(인식된 답 없음)")}</p>`:""}<p class="note">가이드 답안</p>${jaBlock(q.a)}<p>${esc(q.ak)}</p>${sayBtn(q.a)}</details>`).join("")}</div>`}
+    <div class="row">${n&&(!X.fb||X.fb.err)?`<button class="main" data-x="fb">Claude 총평 받기</button>`:""}<button data-x="open">모두 펼치기</button>${ph==="guide"&&X.key.startsWith("test")?`<button data-x="${X.key}">${took?"다시 응시":"응시하기"}</button>`:""}</div>${xFbBox(X.fb)}${took&&n?xSumBox():""}
+    ${X.qs.map((q,i)=>`${q.p!==last?`<h3>제${last=q.p}부 ${PARTS[q.p-1][0]}</h3><p class="gd">${PARTS[q.p-1][5]}</p>`:""}<details ${X.op?.[i]?"open":""}><summary>${i+1}. ${ruby(q.ja)}</summary><p>${esc(q.ko)}</p>${q.pic&&PIC[q.pic]?`<div class="pic">${PIC[q.pic]()}</div>`:""}${took?`<p class="note">내 답</p><p lang="ja">${esc(X.log[i]||"(인식된 답 없음)")}</p>`:""}<p class="note">가이드 답안</p>${jaBlock(q.a)}<p>${esc(q.ak)}</p>${sayBtn(q.a)}${xAdd(q)}</details>`).join("")}</div>`}
   const ko=!X.exam&&st.opt.ko?`<p>${esc(q.ko)}</p>`:"",pic=q.pic&&PIC[q.pic]?`<div class="pic">${PIC[q.pic]()}</div>`:"";
   const tm=(t,s)=>`<div class="tm ${ph}"><div class="r"><b>${t}</b><b id="xt">${s}초</b></div><div class="tb"><i id="xb"></i></div></div>`;
   let b="";
   if(ph==="ready")b=`<p class="cue">${X.exam?"모의시험을 시작할까요?":"준비되면 시작하세요."}</p>${X.exam?`<p class="note">26문항이 멈추지 않고 이어집니다.</p>`:""}<p class="gd">${X.exam?"약 20분 걸립니다. 한국어 뜻과 가이드 답안은 끝난 뒤에 볼 수 있습니다.":esc(p[5])}</p>${bar(`<button class="main" data-x="go">${X.i?"이어서 시작":"시작"}</button>`)}`;
   else if(ph==="done")b=`${pic}<div class="q">${ruby(q.ja)}</div>${ko}<p class="note">내 답</p><p class="ans" lang="ja">${esc(X.text||"인식된 답이 없습니다.")}</p>${xFbBox(X.fb)}
     ${X.text&&(!X.fb||X.fb.err)?`<div class="row"><button data-x="fb">Claude 첨삭 받기</button></div>`:""}${bar(`<button data-x="go">다시 답하기</button><button class="main" data-x="next">${X.i<X.qs.length-1?"다음 문제":"연습 마치기"}</button>`)}
-    <h3>가이드 답안</h3><div class="ans">${jaBlock(q.a)}</div><p>${esc(q.ak)}</p>${sayBtn(q.a)}<p class="gd"><b>요령</b> ${esc(p[5])}</p>`;
+    <h3>가이드 답안</h3><div class="ans">${jaBlock(q.a)}</div><p>${esc(q.ak)}</p>${sayBtn(q.a)}${xAdd(q)}<p class="gd"><b>요령</b> ${esc(p[5])}</p>`;
   else b=`${ph==="ask"?`<div class="tm"><b>문제를 들으세요</b></div>`:ph==="prep"?tm("준비 시간",p[2]):ph==="ans"?tm("답변 시간",p[3]):`<div class="tm"><b>답변을 정리하고 있습니다…</b></div>`}${pic}<div class="q">${ruby(q.ja)}</div>${ko}
     ${ph==="ans"?`${engine()?"":`<div class="hear on"><label for="xsay">들린 말 (키보드의 마이크로 말하세요)</label><input type="text" id="xsay" lang="ja" autocomplete="off"></div>`}<p id="xr" class="note" ${rec?"":"hidden"}>녹음 중입니다. 일본어로 말하세요.</p><p id="xl" class="ans" lang="ja">${esc(X.text+(rec?.exam?rec.live:""))}</p>`:""}
     <div class="act">${ph==="ask"||ph==="prep"?`<button class="main" data-x="ans">바로 답하기</button>`:""}${ph==="ans"?`${engine()?`<button class="main" data-x="mic" ${rec?"hidden":""}>녹음 시작</button>`:""}<button data-x="stop">답변 마치기</button>`:""}</div>`;
@@ -16550,7 +16560,7 @@ const sbP=/^(.*(?:\]|[ァ-ヶー]))(を|に|で|が|~は)$/;
 const sbSame=(a,b)=>a.join("")===b.join("")||a.length===b.length&&a.at(-1)===b.at(-1)&&[...a].sort().join()===[...b].sort().join()&&b.slice(0,-1).every(x=>sbP.test(x)); // 조사 붙은 말끼리는 자리를 바꿔도 통한다
 // 놀이에서 틀린 문장을 골라 복습 카드로 넣는다. 오늘 복습에 이미 있으면 넣은 것으로 보인다
 const rvIn=id=>!!st.cards[id]&&st.cards[id].d<=dayKey();
-const rvAdd=a=>{a=a.filter(id=>cardOf(id)&&!rvIn(id));for(const id of a)missId(id);save();const y=scrollY;draw();scrollTo(0,y);if(a.length)toast(`문장 ${a.length}개를 오늘 복습에 넣었습니다.`)};
+const rvAdd=a=>{a=a.filter(id=>cardOf(id)&&!rvIn(id));for(const id of a)missId(id);save();xOp();const y=scrollY;draw();scrollTo(0,y);if(a.length)toast(`문장 ${a.length}개를 오늘 복습에 넣었습니다.`)};
 const rvList=a=>{const L=a.filter(x=>!rvIn(x.id)).length;return `${a.length>1?`<button class="ten" data-rvg="${esc(a.map(x=>x.id).join("|"))}" ${L?"":"disabled"}><b>${L?"모두 복습에 넣기":"모두 복습에 넣었습니다"}</b><span>${L?`문장 ${L}개`:""}</span></button>`:""}<ul class="mpw">${a.map(x=>`<li><div>${x.s?`<p class="note">${esc(x.s)}</p>`:""}${jaBlock(x.ja)}<p>${esc(x.ko)}</p><button class="say rvb" data-rvg="${esc(x.id)}" ${rvIn(x.id)?"disabled":""}>${rvIn(x.id)?"복습에 넣음":"복습에 넣기"}</button></div>${sayBtn(x.ja)}</li>`).join("")}</ul>`};
 // 문장 조립에서 틀린 문장을 30개까지 기억했다가 다음 판 처음에 세 개까지 먼저 낸다. 맞히면 지운다
 const sbOld=()=>{const k=st.done["fn:bx"]?.k;return Array.isArray(k)?k.filter(x=>typeof x==="string"):[]};
