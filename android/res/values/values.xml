@@ -3,9 +3,10 @@
   <string name="app_name">일본어 매일 회화</string>
   <string name="widget_name">남은 복습과 이어하기</string>
   <color name="w_bg">#ffffffff</color>
-  <color name="w_ink">#ff1a1817</color>
-  <color name="w_soft">#ff6a645f</color>
-  <color name="w_ac">#ffd13f0e</color>
+  <color name="w_ink">#ff16161b</color>
+  <color name="w_soft">#ff62626e</color>
+  <color name="w_ac">#ff2340e8</color>
+  <color name="icon_bg">#ffffcbdb</color>
   <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
     <item name="android:statusBarColor">#ffffffff</item>
     <item name="android:windowLightStatusBar">true</item>

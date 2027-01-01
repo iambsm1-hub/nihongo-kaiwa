@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <color name="w_bg">#ff22201e</color>
-  <color name="w_ink">#fff3f0ec</color>
-  <color name="w_soft">#ffaba49d</color>
-  <color name="w_ac">#ffff8558</color>
+  <color name="w_bg">#ff1a1a1e</color>
+  <color name="w_ink">#fff1f1f4</color>
+  <color name="w_soft">#ffa9a9b6</color>
+  <color name="w_ac">#ffa3b2ff</color>
 </resources>
