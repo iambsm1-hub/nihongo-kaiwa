@@ -947,7 +947,7 @@ const viewLearn=()=>{const L=S.L,c=chap(L.c),a=cardsOf(L),x=a[L.i],q=L.k==="a"?"
   return `<div class="learn">${top}<div class="lc" id="lc">${b}</div><div class="lf"><button data-a="lprev" ${L.i?"":"disabled"}>이전</button>${x.ja?`<button data-say="${esc(x.ja)}">듣기</button>`:""}<button class="main" id="ln" data-a="lnext">다음</button></div></div>`};
 
 /* ---------- 알람: 안드로이드 앱에서만. 실제 울림은 앱(Alarm.java)이 맡고 여기서는 설정만 바꾼다 ---------- */
-const VER="1.39", BUILD=50; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
+const VER="1.40", BUILD=51; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
 const alm=(c,a="")=>{try{return JSON.parse(window.KaiwaApp.alarm(c,a))}catch{return null}};
 const DAYS=["일","월","화","수","목","금","토"],AGAIN=[0,5,10,15,30],SND=[["alarm","알람음"],["chime","짧은 알림음"],["vib","진동만"]];
 const hm=c=>`${c.h<12?"오전":"오후"} ${c.h%12||12}:${String(c.m).padStart(2,"0")}`;
@@ -1000,6 +1000,7 @@ if(APP)window.__upd=(r,asked)=>{asked=updAsk;updAsk=false;if(r==="new"){updNew=t
 /* ---------- 새로워진 점 ---------- */
 // 내용을 올릴 때마다 맨 위에 한 묶음을 더한다. v는 VER와 같아야 한다. 항목: [제목, 설명, 여는 곳]
 const NEWS=[
+{v:"1.40",d:"1월 2일",x:[["문제의 보기를 더 헷갈리게","단어 퀴즈, 단어 암기, 실력 진단, 단어 스피드, 소리 잡기에서 한자나 소리, 주제가 비슷한 단어를 보기로 냅니다. 문장 듣기도 비슷한 문장이 나옵니다.","vocab"]]},
 {v:"1.39",d:"1월 2일",x:[["답의 히라가나를 크게","보기와 가이드 답안의 글자, 그 위에 붙는 읽기를 키웠습니다. 다른 화면의 읽기도 조금씩 커졌습니다.","sjpt"],["새로워진 점 보기","업데이트에서 바뀐 내용을 이 화면에 모았습니다. 처음 화면 아래쪽 목록과 설정의 ‘버전’에서 열 수 있습니다."]]},
 {v:"1.38",d:"1월 2일",x:[["SJPT 부별 결과","시험을 마치면 제1~7부마다 답한 문항 수와 말한 양을 보여 줍니다. 가장 적게 말한 부가 80% 미만이면 연습 버튼도 나옵니다.","sjpt"],["SJPT 답안을 복습에 넣기","제2부와 제3부의 가이드 답안을 복습 카드로 만들 수 있습니다.","sjpt"],["가로 화면 정리","휴대전화를 눕히거나 태블릿으로 볼 때 메뉴가 한 줄로 나오고 내용이 더 많이 보입니다."]]},
 {v:"1.37",d:"1월 2일",x:[["단어 퀴즈의 보기를 더 비슷하게","동사와 형용사 문제에서 정답만 ‘~다’로 끝나 쉽게 맞히던 것을 고쳤습니다. 단어 스피드에도 적용됩니다.","fun"],["문법 문제 3개 수정","똑같아 보이던 보기를 바꿨습니다.","gram"]]},
@@ -1048,22 +1049,46 @@ const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)
 const kq=()=>S.K?.q[S.K.i];
 const koSet=k=>k.replace(/\([^)]*\)/g,"").split(/[,·]/).map(x=>x.replace(/[~〜\s]/g,"")).filter(Boolean),koHit=(a,b)=>{const A=koSet(a);return koSet(b).some(x=>A.includes(x))};
 // 보기는 생김새가 같은 말끼리 먼저 낸다. 정답만 ‘~다’로 끝나면 뜻을 몰라도 맞힐 수 있다
-const isPr=(w,ja)=>ja?/[うくぐすつぬぶむるい]$/.test(plain(w.ja)):/다$/.test(w.ko.replace(/\([^)]*\)/g,"").trim())&&!/^(바다|수다|사이다|소다|판다)$/.test(w.ko.trim()),kin=(w,L,ja)=>{const k=isPr(w,ja),A=[],B=[];for(const x of L)(isPr(x,ja)===k?A:B).push(x);return [...A,...B]};
-const wordQ=(c,w,t)=>{const f=t==="kj"?"ja":"ko",near=CHAPS.filter(x=>x.id!==c.id&&Math.abs(x.no-c.no)<3).flatMap(x=>x.words);
-  const o=[];for(const x of kin(w,[...mix(c.words),...mix(near)],f==="ja")){if(o.length>2)break;if(x.ja!==w.ja&&x.ko!==w.ko&&!koHit(x.ko,w.ko)&&plain(x.ja)!==plain(w.ja)&&!o.includes(x[f]))o.push(x[f])}
+const isPr=(w,ja)=>ja?/[うくぐすつぬぶむるい]$/.test(plain(w.ja)):/다$/.test(w.ko.replace(/\([^)]*\)/g,"").trim())&&!/^(바다|수다|사이다|소다|판다)$/.test(w.ko.trim());
+/* 비슷한 단어 고르기: 뜻을 고를 때는 한자와 주제가, 들을 때는 소리가, 일본어를 고를 때는 글자 모양이 가까운 말을 보기로 낸다 */
+const rdOf=s=>s.replace(RB,"$2").replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+const edD=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=q}return p[b.length]};
+const koStem=x=>x.replace(/(스럽다|시키다|하다|되다|이다|하게|적인|적|함|임|히)$/,"");
+// 비슷한 뜻의 묶음 번호. 자료는 pair.js의 SYND
+const SYN=SYND.split("|").map(x=>x.split(" ").map(koStem)),SYI={};SYN.forEach((g,i)=>g.forEach(x=>(SYI[x]||=[]).push(i)));
+let simIx=null;
+const simF=()=>{if(simIx)return simIx;const F={},T={},K={},R={},add=(o,k,v)=>(o[k]||=[]).push(v);
+  for(const k in WMAP){const w=WMAP[k],j=JL.get(k),pr=!j&&trk(w.c.st)===2,r=rdOf(w.ja),kj=[...new Set(k.match(/[一-龯]/g)||[])],ko=w.ko.replace(/\([^)]*\)/g,"").trim();
+    const x=F[k]={k,ja:w.ja,ko:w.ko,r,kj,t:j?j[1]:pr?"z":"y",n:j?+j[0]:pr?2:Math.max(2,5-Math.floor((w.c.st||1)/2.5)),c:w.c.id,pj:isPr(w,true)&&isPr(w),aj:/い$/.test(k),pk:isPr(w),oku:/[ぁ-ゖ]*$/.exec(k)[0],ks:koSet(w.ko),kl:ko.length,pn:w.ko.includes("("),ke:ko.slice(-1)};
+    x.st=x.ks.map(koStem).filter(Boolean);x.sy=[...x.st,...x.ks].flatMap(y=>SYI[y]||[]);add(T,x.t,x);for(const c of kj)add(K,c,x);add(R,"<"+r.slice(0,2),x);add(R,r.slice(-2)+">",x)}
+  return simIx={F,T,K,R}};
+// 정답으로도 볼 수 있는 말은 뺀다: 뜻이 겹치는 말, 뜻을 나란히 비교하는 ‘헷갈리는 단어’ 묶음의 짝, 듣기에서 소리가 같은 말
+const simBad=(a,b,t)=>a.k===b.k||a.ko===b.ko||a.ks.some(x=>b.ks.includes(x))||a.st.some(x=>b.st.some(y=>x===y||(x.length===1?y.includes(x):y.length===1&&x.includes(y))&&a.kj.some(c=>b.kj.includes(c))))||a.sy.some(i=>b.sy.includes(i))||t!=="kj"&&t!=="jk"&&a.r===b.r||(PRW.get(a.ja)||[]).some(i=>(PRW.get(b.ja)||[]).includes(i));
+const simPt=(a,b,t)=>{const sh=a.kj.filter(c=>b.kj.includes(c)).length,m=Math.max(a.r.length,b.r.length),rs=Math.abs(a.r.length-b.r.length)>2?0:1-edD(a.r,b.r)/m;let n=0;
+  if(a.t===b.t)n+=t==="li"?2:3;if(a.c===b.c)n++;
+  n+=t==="li"?9*rs:(sh?3.5+Math.min(1.5,sh-1):0)+2*rs;
+  if(t==="kj"){if(a.oku===b.oku)n+=a.oku?1.5:.5;if(a.k.length===b.k.length)n++;if(a.pj!==b.pj)n-=6;else if(a.pj&&a.aj!==b.aj)n-=3}else{if(a.pk!==b.pk)n-=6;if(a.ke===b.ke&&!a.pk)n+=1;n-=Math.min(2,Math.abs(a.kl-b.kl)/4)+(a.pn!==b.pn?.8:0)+(a.ks.length>1!==b.ks.length>1?.5:0)}
+  const d=a.n-b.n;n-=Math.max(0,Math.abs(d)-1)*1.2+(d>0?.5*d:0);return n};
+const simTop=(k,t,m,ok)=>{const {F,T,K,R}=simF(),a=F[k],C=new Set();if(!a)return [];
+  for(const c of a.kj)for(const x of K[c])C.add(x);for(const x of [...R["<"+a.r.slice(0,2)],...R[a.r.slice(-2)+">"]])C.add(x);for(const x of T[a.t])if(Math.abs(x.n-a.n)<2)C.add(x);
+  const f=t==="kj"?"ja":"ko",L=[...C].filter(x=>!simBad(a,x,t)&&(!ok||ok(x.k))).map(x=>[simPt(a,x,t)+Math.random()*2.5,x]).sort((x,y)=>y[0]-x[0]),o=[];
+  for(const [,x] of L){if(o.length>=m)break;if(x[f]!==a[f]&&o.every(y=>!simBad(y,x,t)&&y[f]!==x[f]))o.push(x)}return o.map(x=>x.k)};
+const wordQ=(c,w,t)=>{const f=t==="kj"?"ja":"ko",o=simTop(plain(w.ja),t,3).map(k=>WMAP[k][f]);
   return {t,w:"w:"+plain(w.ja),ja:w.ja,ko:w.ko,o:mix([w[f],...o]),a:w[f]}};
 const fillQ=x=>({t:"c",s:x.s,ko:x.ko,o:mix(x.o),a:x.o[0],ja:x.s.replace("＿",x.o[0])});
 const ordQ=x=>{const n=x.ch.map((_,i)=>i);let m=mix(n);while(m.every((v,i)=>v===i))m=mix(n);return {t:"o",ch:x.ch.map(v=>v.replace(/[。、]$/,"")),ko:x.ko,ja:x.ja,o:m}};
 // 단어 예문의 빈칸 채우기. 예문에 그 단어가 그대로 나올 때만 낸다
 const gapQ=(c,w)=>{if(!w.ex||w.ex.split(w.ja).length!==2||!w.ja.includes("["))return wordQ(c,w,"kj");const q=wordQ(c,w,"kj");return {...q,t:"c",s:w.ex.replace(w.ja,"＿"),ko:w.exko,ja:w.ex}};
-const senQ=(c,x)=>{const o=mix(exs(c).filter(y=>y.ko!==x.ko)).slice(0,2).map(y=>y.ko);return {t:"li",ja:x.ja,ko:x.ko,o:mix([x.ko,...o]),a:x.ko}};
+// 문장 듣기의 보기는 같은 말이 많이 겹치는 문장부터 낸다
+const big=s=>{const p=rdOf(s).replace(/[。、？！\s]/g,""),o=new Set();for(let i=0;i<p.length-1;i++)o.add(p.slice(i,i+2));return o},bigS=(a,b)=>{let n=0;for(const x of a)if(b.has(x))n++;return n/Math.max(1,Math.min(a.size,b.size))};
+const senQ=(c,x)=>{const B=big(x.ja),o=exs(c).filter(y=>y.ko!==x.ko).map(y=>[bigS(B,big(y.ja))+Math.random()*.15,y.ko]).sort((a,b)=>b[0]-a[0]).slice(0,2).map(y=>y[1]);return {t:"li",ja:x.ja,ko:x.ko,o:mix([x.ko,...o]),a:x.ko}};
 // 글자 문제. 소리가 같은 글자(お/を, じ/ぢ, ず/づ)는 한 문제에 함께 내지 않고, 듣기로 묻지 않는다
 const kLab=x=>`${x.h} (${x.r})`,kDup=x=>/[をぢづヲヂヅ]/.test(x.c);
 const kanaQ=(c,x,t)=>{const all=KCH.filter(y=>y.st===c.st&&!y.all).flatMap(y=>y.items),sm=KSIM.filter(g=>g.includes(x.c)).join(""),o=[x];
   for(const y of [...mix(all.filter(y=>sm.includes(y.c))).slice(0,2),...mix(c.items),...mix(all)]){if(o.length>3)break;if(o.every(z=>z.h!==y.h&&z.r!==y.r))o.push(y)}
   const f=t==="jk"?kLab:y=>y.c;return {t,kn:1,ja:x.c,ko:kLab(x),o:mix(o.map(f)),a:f(x)}};
 const ruleQ=(c,x,t)=>{if(t==="lk")return {t,ja:x.ja,ko:`${x.h}, ${x.ko}`,o:mix([x.ja,x.x]),a:x.ja};const o=mix(ruleW(c).filter(y=>y.h!==x.h)).slice(0,2).map(y=>y.h);return {t:"jk",kn:1,ja:x.ja,ko:x.h,o:mix([x.h,...o]),a:x.h}};
-const kwQ=(c,x)=>{const p=c.items.filter(y=>y.w&&!/[ぁぃぅぇぉっをッ]/.test(y.w)&&y.w!==x.w),h=y=>hangul(y.w).trim(),o=[...new Set(mix(p).map(h))].filter(v=>v!==h(x)).slice(0,3);return {t:"jk",kn:1,ja:x.w,ko:h(x),o:mix([h(x),...o]),a:h(x)}};
+const kwQ=(c,x)=>{const p=c.items.filter(y=>y.w&&!/[ぁぃぅぇぉっをッ]/.test(y.w)&&y.w!==x.w),h=y=>hangul(y.w).trim(),o=[...new Set(mix(p).sort((a,b)=>edD(a.w,x.w)-edD(b.w,x.w)).map(h))].filter(v=>v!==h(x)).slice(0,3);return {t:"jk",kn:1,ja:x.w,ko:h(x),o:mix([h(x),...o]),a:h(x)}};
 const kQuiz=(c,k)=>{const n=dk(c,k)?.c||0;if(c.rule){const W=mix(ruleW(c));return k==="t"?[...W.map(x=>ruleQ(c,x,"jk")),...mix(W).map(x=>ruleQ(c,x,"lk"))].slice(0,15).sort(()=>Math.random()-.5):W.map(x=>ruleQ(c,x,k==="b"?"jk":"lk"))}
   const I=mix(c.items),L=mix(c.items.filter(x=>!kDup(x)));if(k==="b")return I.slice(0,c.all?20:18).map((x,i)=>kanaQ(c,x,(i+n)%3===2&&!kDup(x)?"kj":"jk"));if(k==="c")return L.slice(0,c.all?20:18).map(x=>kanaQ(c,x,"lk"));
   const w=mix(c.items.filter(x=>x.w&&!/[ぁぃぅぇぉっをッ]/.test(x.w))).slice(0,4).map(x=>kwQ(c,x)),r=mix(L).slice(0,5).map(x=>kanaQ(c,x,"lk")),g=[];while(g.length+w.length+r.length<15)for(const x of mix(c.items)){if(g.length+w.length+r.length>14)break;g.push(kanaQ(c,x,g.length%2&&!kDup(x)?"kj":"jk"))}return mix([...w,...r,...g])};
@@ -1754,7 +1779,7 @@ const fnGet=(G,xp,add,max)=>{const a=fnMs(),v={...fnDv()};for(const k in add)v[k
 const fnBar=x=>{const i=fnRk(x),n=FNR[i+1],a=FNR[i][2];return `<div class="fnb" aria-hidden="true"><i style="width:${n?100*(x-a)/(n[2]-a):100}%"></i></div><p class="note">${n?`${n[1]}까지 ${(n[2]-x).toLocaleString()}점`:"가장 높은 직급입니다."}</p>`};
 const fnUp=G=>{const u=G.up;if(!u)return "";const x=fnXp(),i=fnRk(x);return `<div class="fnu ${u.rk?"up":""}">${u.rk?`<span class="nwb">승진했습니다!</span>`:""}<div class="r"><div><p class="ja">${ruby(FNR[i][0])}</p><p>${FNR[i][1]}</p></div><b>+${u.tot.toLocaleString()}<small> 경험치</small></b></div>${fnBar(x)}${u.dn.map(t=>`<p class="fnc">오늘의 도전 완료: ${t} <b>+${FNM1}</b></p>`).join("")}${u.all?`<p class="fnc">오늘의 도전을 모두 끝냈습니다. <b>+${FNM3}</b></p>`:""}</div>`};
 const fsNew=()=>{const {all}=fnKs(),wk=wWeak().filter(k=>all.includes(k));S.Y={all,q:[],wk,left:FNT,at:0,pt:0,cb:0,mx:0,n:0,ok:0,no:[],ph:"in",sel:null,fv:0,fn:0,gn:0,gold:false,cut:[],it:{h:1,t:1},b0:fnBst("s")?.p||0}};
-const fsQ=()=>{const Y=S.Y;if(!Y.q.length)Y.q=mix([...new Set([...mix(Y.wk).slice(0,15),...mix(Y.all).slice(0,40)])]);if(Y.q[0]===Y.k&&Y.q.length>1)Y.q.push(Y.q.shift());const k=Y.k=Y.q.shift(),o=[k];for(const {k:x} of kin(WMAP[k],mix(Y.all).map(k=>({k,ja:WMAP[k].ja,ko:WMAP[k].ko})),FO.dir)){if(o.length>3)break;if(o.every(y=>fnDf(x,y)))o.push(x)}Y.o=mix(o);Y.sel=null;Y.cut=[];Y.gold=Y.n>1&&Math.random()<.12};
+const fsQ=()=>{const Y=S.Y;if(!Y.q.length)Y.q=mix([...new Set([...mix(Y.wk).slice(0,15),...mix(Y.all).slice(0,40)])]);if(Y.q[0]===Y.k&&Y.q.length>1)Y.q.push(Y.q.shift());const k=Y.k=Y.q.shift(),o=[k];o.push(...simTop(k,FO.dir?"kj":"jk",3));Y.o=mix(o);Y.sel=null;Y.cut=[];Y.gold=Y.n>1&&Math.random()<.12};
 const FNF=8000; // 피버 길이
 const fsItem=k=>{const Y=S.Y;if(!Y||Y.ph!=="go"||Y.sel!=null||!Y.it[k])return;Y.it[k]--;if(k==="h")Y.cut=mix(Y.o.filter(x=>x!==Y.k)).slice(0,2);else{Y.left+=5000;fnPop("+5초",1)}fnSnd("item");draw()};
 const FSS=[8,16,26]; // 별 1·2·3개에 필요한 정답 수
@@ -1787,7 +1812,7 @@ const viewFp=()=>{const Z=S.Z,end=Z.ok.length===Z.m,b=fnBst("p");return `${fnHea
 /* ---------- 소리 잡기: 듣고, 떨어지는 뜻 셋 가운데 맞는 것을 바닥에 닿기 전에 누른다 ---------- */
 const SHN=30,SHS=[8,16,24]; // 한 판의 단어 수, 별에 필요한 수
 const shNew=()=>{const {all}=fnKs(),wk=wWeak().filter(k=>all.includes(k));S.hg={all,q:[],wk,n:0,ok:0,pt:0,cb:0,mx:0,life:3,no:[],ph:"in",y:0,sel:null,o:[]}};
-const shQ=()=>{const H=S.hg;if(!H.q.length)H.q=mix([...new Set([...mix(H.wk).slice(0,10),...mix(H.all).slice(0,40)])]);if(H.q[0]===H.k&&H.q.length>1)H.q.push(H.q.shift());const k=H.k=H.q.shift(),o=[k];for(const x of mix(H.all)){if(o.length>2)break;if(o.every(y=>fnDf(x,y)))o.push(x)}H.o=mix(o);H.y=0;H.sel=null;H.dur=Math.max(3000,6500-H.ok*140)};
+const shQ=()=>{const H=S.hg;if(!H.q.length)H.q=mix([...new Set([...mix(H.wk).slice(0,10),...mix(H.all).slice(0,40)])]);if(H.q[0]===H.k&&H.q.length>1)H.q.push(H.q.shift());const k=H.k=H.q.shift(),o=[k];o.push(...simTop(k,"li",2));H.o=mix(o);H.y=0;H.sel=null;H.dur=Math.max(3000,6500-H.ok*140)};
 const shSay=()=>{const H=S.hg,k=H.k;speak(WMAP[k].ja,true).then(w=>{if(w&&w!=="stop"&&S.hg===H&&!H.mute){H.mute=true;if(S.view==="funh")draw()}})}; // 소리를 낼 수 없으면 글자로 보여 준다
 const shOn=H=>S.hg===H&&S.view==="funh";
 const shGo=async()=>{hush();fnClr();shNew();const H=S.hg;H.ph="cd";scrollTo(0,0);for(H.cd=3;H.cd>0;H.cd--){draw();fnSnd("go");await nap(650);if(!shOn(H))return}H.ph="go";H.at=performance.now();shQ();draw();shSay();
