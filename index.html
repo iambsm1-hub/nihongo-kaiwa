@@ -947,7 +947,7 @@ const viewLearn=()=>{const L=S.L,c=chap(L.c),a=cardsOf(L),x=a[L.i],q=L.k==="a"?"
   return `<div class="learn">${top}<div class="lc" id="lc">${b}</div><div class="lf"><button data-a="lprev" ${L.i?"":"disabled"}>이전</button>${x.ja?`<button data-say="${esc(x.ja)}">듣기</button>`:""}<button class="main" id="ln" data-a="lnext">다음</button></div></div>`};
 
 /* ---------- 알람: 안드로이드 앱에서만. 실제 울림은 앱(Alarm.java)이 맡고 여기서는 설정만 바꾼다 ---------- */
-const VER="1.41", BUILD=52; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
+const VER="1.42", BUILD=53; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
 const alm=(c,a="")=>{try{return JSON.parse(window.KaiwaApp.alarm(c,a))}catch{return null}};
 const DAYS=["일","월","화","수","목","금","토"],AGAIN=[0,5,10,15,30],SND=[["alarm","알람음"],["chime","짧은 알림음"],["vib","진동만"]];
 const hm=c=>`${c.h<12?"오전":"오후"} ${c.h%12||12}:${String(c.m).padStart(2,"0")}`;
@@ -1000,6 +1000,7 @@ if(APP)window.__upd=(r,asked)=>{asked=updAsk;updAsk=false;if(r==="new"){updNew=t
 /* ---------- 새로워진 점 ---------- */
 // 내용을 올릴 때마다 맨 위에 한 묶음을 더한다. v는 VER와 같아야 한다. 항목: [제목, 설명, 여는 곳]
 const NEWS=[
+{v:"1.42",d:"1월 2일",x:[["정답이 둘로 보이던 문제 정리","보기에 정답과 뜻이 거의 같은 단어가 함께 나오지 않게 했습니다. 사랑과 애정, 배달과 배송 같은 말입니다.","vocab"]]},
 {v:"1.41",d:"1월 2일",x:[["틀리면 내가 고른 말도 보기","단어 퀴즈와 단어 암기, 문장 듣기에서 틀리면 정답 아래에 내가 고른 말의 일본어와 뜻이 나옵니다. 소리도 들어 비교할 수 있습니다.","vocab"],["문법 목록 잘림 고침","장의 문법 목록에서 긴 뜻이 화면 밖으로 잘리던 것을 고쳤습니다."]]},
 {v:"1.40",d:"1월 2일",x:[["문제의 보기를 더 헷갈리게","단어 퀴즈, 단어 암기, 실력 진단, 단어 스피드, 소리 잡기에서 한자나 소리, 주제가 비슷한 단어를 보기로 냅니다. 문장 듣기도 비슷한 문장이 나옵니다.","vocab"]]},
 {v:"1.39",d:"1월 2일",x:[["답의 히라가나를 크게","보기와 가이드 답안의 글자, 그 위에 붙는 읽기를 키웠습니다. 다른 화면의 읽기도 조금씩 커졌습니다.","sjpt"],["새로워진 점 보기","업데이트에서 바뀐 내용을 이 화면에 모았습니다. 처음 화면 아래쪽 목록과 설정의 ‘버전’에서 열 수 있습니다."]]},
