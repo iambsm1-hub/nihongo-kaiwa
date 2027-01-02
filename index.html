@@ -661,7 +661,7 @@ const runPlan=k=>{const o={k,d:dayKey(),q0:today().q,s:[]},p=(...x)=>o.s.push([.
   const n=Math.min(10,due().length),c=curC();if(n)p("r10","복습",`카드 ${n}개`);const gn=Math.min(5,grDue().length);if(gn)p("gz","문법 복습",`${gn}문제`);const jn=Math.min(3,jqDue().length);if(jn)p("jq","시험 문제 복습",`${jn}문제`);const wg=!c.kana&&weakGo(1)[0];if(wg)p(wg[0],"약한 부분",wg[1]);
   if(c.kana){for(const[x]of stepsOf(c))if(x!=="t")p(x==="a"?`l-${c.id}-a`:`q-${c.id}-${x}`,NAME[x],cn(c));return o}
   const w=[...ALLC.slice(ALLC.indexOf(c)),...ALLC].find(x=>trk(x.st)===trk(c.st)&&setNow(x));
-  if(w){const i=setNow(w);p(`l-${w.id}-w${i}`,"새 단어 카드",`${w.no}장, ${wset(w,i).length}개`);p(`q-${w.id}-w${i}`,"단어 퀴즈",`${wset(w,i).length*2}문제`)}else p(`q-${c.id}-e`,"예문 듣기","10문제");const gi=grNew();if(gi>=0)p("gt-"+gi,"새 문법",`N${GRAMS[gi].lv} ${plain(GRAMS[gi].p)}, 3문제`);
+  if(w&&vGoal()){const i=setNow(w);p(`l-${w.id}-w${i}`,"새 단어 카드",`${w.no}장, ${wset(w,i).length}개`);p(`q-${w.id}-w${i}`,"단어 퀴즈",`${wset(w,i).length*2}문제`)}else p(`q-${c.id}-e`,"예문 듣기","10문제");const gi=grNew();if(gi>=0)p("gt-"+gi,"새 문법",`N${GRAMS[gi].lv} ${plain(GRAMS[gi].p)}, 3문제`);
   const bad=x=>weak().filter(k=>k.startsWith(x+":")).length,l=c.les.find(x=>!st.done[x])||[...c.les].sort((a,b)=>bad(b)-bad(a)||st.done[a].t-st.done[b].t)[0];p("s-"+l,"상황 대화",by(l).ko);return o};
 const hOk=h=>{const p=h[0],a=h.slice(2),L={m:MAILS,h:HEAR,t:TALKS}[p];return h==="r10"||h==="gz"||h==="jq"||(h.startsWith("gt-")?!!GRAMS[h.slice(3)]:false)||(/[sx]/.test(p)?!!by(a):p==="n"?NKS.some(x=>x[0]===a):L?L.some(x=>x.id===+a):!!chap(h.split("-")[1]))};
 const inRun=h=>{const r=RUN&&runOf(RUN.k);return r?.s.some(x=>x[0]===h)?r.k:"work"}; // 묶음에서 열었으면 묶음으로, 아니면 업무 실전으로 돌아간다
@@ -947,7 +947,7 @@ const viewLearn=()=>{const L=S.L,c=chap(L.c),a=cardsOf(L),x=a[L.i],q=L.k==="a"?"
   return `<div class="learn">${top}<div class="lc" id="lc">${b}</div><div class="lf"><button data-a="lprev" ${L.i?"":"disabled"}>이전</button>${x.ja?`<button data-say="${esc(x.ja)}">듣기</button>`:""}<button class="main" id="ln" data-a="lnext">다음</button></div></div>`};
 
 /* ---------- 알람: 안드로이드 앱에서만. 실제 울림은 앱(Alarm.java)이 맡고 여기서는 설정만 바꾼다 ---------- */
-const VER="1.43", BUILD=54; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
+const VER="1.44", BUILD=55; // BUILD: 내용 번호. 내용을 올릴 때마다 1 올린다
 const alm=(c,a="")=>{try{return JSON.parse(window.KaiwaApp.alarm(c,a))}catch{return null}};
 const DAYS=["일","월","화","수","목","금","토"],AGAIN=[0,5,10,15,30],SND=[["alarm","알람음"],["chime","짧은 알림음"],["vib","진동만"]];
 const hm=c=>`${c.h<12?"오전":"오후"} ${c.h%12||12}:${String(c.m).padStart(2,"0")}`;
@@ -1000,6 +1000,7 @@ if(APP)window.__upd=(r,asked)=>{asked=updAsk;updAsk=false;if(r==="new"){updNew=t
 /* ---------- 새로워진 점 ---------- */
 // 내용을 올릴 때마다 맨 위에 한 묶음을 더한다. v는 VER와 같아야 한다. 항목: [제목, 설명, 여는 곳]
 const NEWS=[
+{v:"1.44",d:"1월 2일",x:[["복습이 밀리면 새 단어를 줄이기","복습이 밀린 날은 새 단어를 줄이거나 쉬고, 줄어들면 원래대로 돌아옵니다. 잘 외운 단어는 60일, 120일 뒤에 나옵니다.","vocab"],["처음 배우는 단어는 조금 쉽게","처음에는 헷갈리는 보기를 하나만 섞고, 익숙해질수록 늘립니다."]]},
 {v:"1.43",d:"1월 2일",x:[["퀴즈도 더 재미있게","장별 퀴즈와 단어 암기에서도 맞히면 소리가 나고, 이어서 맞힌 개수와 별이 나옵니다. 소리는 단어 놀이의 소리 설정을 따릅니다.","vocab"],["긴 퀴즈 중간에 쉬어 가기","15문제가 넘는 퀴즈는 절반에서 알려 줍니다. 쉬었다 와도 그 문제부터 이어집니다."]]},
 {v:"1.42",d:"1월 2일",x:[["정답이 둘로 보이던 문제 정리","보기에 정답과 뜻이 거의 같은 단어가 함께 나오지 않게 했습니다. 사랑과 애정, 배달과 배송 같은 말입니다.","vocab"]]},
 {v:"1.41",d:"1월 2일",x:[["틀리면 내가 고른 말도 보기","단어 퀴즈와 단어 암기, 문장 듣기에서 틀리면 정답 아래에 내가 고른 말의 일본어와 뜻이 나옵니다. 소리도 들어 비교할 수 있습니다.","vocab"],["문법 목록 잘림 고침","장의 문법 목록에서 긴 뜻이 화면 밖으로 잘리던 것을 고쳤습니다."]]},
@@ -1076,11 +1077,17 @@ const simTop=(k,t,m,ok)=>{const {F,T,K,R}=simF(),a=F[k],C=new Set();if(!a)return
   for(const c of a.kj)for(const x of K[c])C.add(x);for(const x of [...R["<"+a.r.slice(0,2)],...R[a.r.slice(-2)+">"]])C.add(x);for(const x of T[a.t])if(Math.abs(x.n-a.n)<2)C.add(x);
   const f=t==="kj"?"ja":"ko",L=[...C].filter(x=>!simBad(a,x,t)&&(!ok||ok(x.k))).map(x=>[simPt(a,x,t)+Math.random()*2.5,x]).sort((x,y)=>y[0]-x[0]),o=[];
   for(const [,x] of L){if(o.length>=m)break;if(x[f]!==a[f]&&o.every(y=>!simBad(y,x,t)&&y[f]!==x[f]))o.push(x)}return o.map(x=>x.k)};
+// 비슷한 보기의 수: 처음 배우는 단어는 1개, 다음 날부터 2개, 한 번 떠올린 뒤로는 3개. 틀리면 2개로 돌아간다
+const simLv=k=>{const c=st.cards["w:"+k];return !c||!c.b&&(c.s||"")===dayKey()?1:c.b?3:2};
+// 나머지 보기는 품사와 수준은 같고 주제와 한자가 다른 말로 채운다
+const simMix=(k,t,m)=>{const o=simTop(k,t,m),{F}=simF(),a=F[k],f=t==="kj"?"ja":"ko";if(m>2)return o;const ks=simMix.k||=Object.keys(F);
+  for(let i=0;i<400&&o.length<3;i++){const x=F[ks[Math.random()*ks.length|0]];if(x.t!==a.t&&x.pj===a.pj&&x.pk===a.pk&&x.aj===a.aj&&x.pn===a.pn&&Math.abs(x.n-a.n)<2&&Math.abs(x.kl-a.kl)<4&&Math.abs(x.k.length-a.k.length)<3&&!x.kj.some(c=>a.kj.includes(c))&&[a,...o.map(y=>F[y])].every(y=>!simBad(y,x,t)&&y[f]!==x[f]))o.push(x.k)}
+  for(const y of o.length<3?simTop(k,t,8):[])if(o.length<3&&!o.includes(y)&&o.every(z=>!simBad(F[z],F[y],t)&&F[z][f]!==F[y][f]))o.push(y);return o};
 // 틀렸을 때 내가 고른 보기가 무슨 말이었는지 보여 준다. 뜻이 같은 말이 여럿이면 정답과 가장 비슷한 말
 const pkOf=(ja,v,t,c)=>{if(v==null||!/^(jk|kj|li)$/.test(t))return "";const k=plain(ja),a=simF().F[k];let x;
   if(!a)x=c&&t==="li"?exs(c).find(y=>y.ko===v):null;else if(t==="kj")x=WMAP[plain(v)];else{let m=-99;for(const y of Object.values(simF().F))if(y.ko===v&&y.k!==k){const n=simPt(a,y,t);if(n>m){m=n;x=y}}}
   return x?`<div class="pkd"><small>내가 고른 말</small><div>${jaBlock(x.ja)}${sayBtn(x.ja)}</div><div>${esc(x.ko)}</div></div>`:""};
-const wordQ=(c,w,t)=>{const f=t==="kj"?"ja":"ko",o=simTop(plain(w.ja),t,3).map(k=>WMAP[k][f]);
+const wordQ=(c,w,t,lv)=>{const f=t==="kj"?"ja":"ko",k0=plain(w.ja),o=simMix(k0,t,lv||simLv(k0)).map(k=>WMAP[k][f]);
   return {t,w:"w:"+plain(w.ja),ja:w.ja,ko:w.ko,o:mix([w[f],...o]),a:w[f]}};
 const fillQ=x=>({t:"c",s:x.s,ko:x.ko,o:mix(x.o),a:x.o[0],ja:x.s.replace("＿",x.o[0])});
 const ordQ=x=>{const n=x.ch.map((_,i)=>i);let m=mix(n);while(m.every((v,i)=>v===i))m=mix(n);return {t:"o",ch:x.ch.map(v=>v.replace(/[。、]$/,"")),ko:x.ko,ja:x.ja,o:m}};
@@ -1147,10 +1154,10 @@ const rvBtns=()=>RV.map(([k,n])=>`<button data-rv="${k}" aria-pressed="${st.opt.
 const rList=()=>S.drill||due(),rLis=id=>id[0]==="n"&&id[1]===":"||st.opt.rv==="li"||st.opt.rv==="mix"&&st.cards[id].b%2===1; // 섞어서: 카드마다 단계가 오를 때 번갈아 나온다
 const rPlay=()=>{const id=S.card;if(S.view!=="review"||!id||S.show||!rLis(id))return;speak(cardOf(id).ja,true).then(w=>{if(w&&w!=="stop"&&S.view==="review"&&S.card===id&&!S.show){S.rsee=true;draw()}})};
 const viewReview=()=>{const q=rList(),id=q.find(k=>!S.again.includes(k))||q[0];if(!id)S.again=[];S.card=id;
-  if(!id){const left=dueAll().length,w=weak().length;if(S.vr)return `<section class="sec"><div class="w"><h2>단어 복습을 마쳤습니다</h2><p class="note">떠올린 단어는 간격을 늘려 다시 나옵니다.</p><div class="row"><button class="main" data-a="vgo">${vPlan().nw?"다음으로":"이제 새 단어 배우기"}</button><button data-go="vocab">단어 암기로</button></div></div></section>`;if(S.r10)return `<section class="sec"><div class="w"><h2>복습을 마쳤습니다</h2><p class="gd">남은 카드는 ‘복습’ 메뉴에서 이어서 할 수 있습니다.</p><div class="row">${runBtn("r10")||`<button class="main" data-go="ten">오늘의 10분으로</button>`}</div></div></section>`;return `<section class="sec"><div class="w"><h2>${S.drill?"집중 복습을 마쳤습니다":left?"오늘 목표를 마쳤습니다":grDue().length+jqDue().length?"카드 복습을 마쳤습니다":"오늘 복습을 마쳤습니다"}</h2><p class="note">${!S.drill&&left?`오늘 ${today().q}개를 복습했습니다. 밀린 카드 ${left}개는 내일부터 오래된 것 먼저 나옵니다.`:`지금까지 모은 카드는 ${Object.keys(st.cards).length}개입니다.`}</p><p class="gd">카드는 1일, 3일, 7일, 14일, 30일 간격으로 다시 나옵니다.</p>${S.drill?"":grRv()+jqRv()}<div class="row"><button class="main" data-go="today">오늘의 학습 하러 가기</button>${!S.drill&&left?`<button data-a="more20">20개 더 하기</button>`:""}${w&&!S.drill?`<button data-go="drill">자주 틀리는 표현 ${w}개</button>`:""}</div></div></section>`}
+  if(!id){const left=dueAll().length,w=weak().length;if(S.vr)return `<section class="sec"><div class="w"><h2>단어 복습을 마쳤습니다</h2><p class="note">떠올린 단어는 간격을 늘려 다시 나옵니다.</p><div class="row"><button class="main" data-a="vgo">${(p=>p.nw?p.rest&&!(p.n&&!p.chk)?"단어 놀이 하기":"다음으로":"이제 새 단어 배우기")(vPlan())}</button><button data-go="vocab">단어 암기로</button></div></div></section>`;if(S.r10)return `<section class="sec"><div class="w"><h2>복습을 마쳤습니다</h2><p class="gd">남은 카드는 ‘복습’ 메뉴에서 이어서 할 수 있습니다.</p><div class="row">${runBtn("r10")||`<button class="main" data-go="ten">오늘의 10분으로</button>`}</div></div></section>`;return `<section class="sec"><div class="w"><h2>${S.drill?"집중 복습을 마쳤습니다":left?"오늘 목표를 마쳤습니다":grDue().length+jqDue().length?"카드 복습을 마쳤습니다":"오늘 복습을 마쳤습니다"}</h2><p class="note">${!S.drill&&left?`오늘 ${today().q}개를 복습했습니다. 밀린 카드 ${left}개는 내일부터 오래된 것 먼저 나옵니다.`:`지금까지 모은 카드는 ${Object.keys(st.cards).length}개입니다.`}</p><p class="gd">카드는 1일, 3일, 7일, 14일, 30일, 60일, 120일 간격으로 다시 나옵니다.</p>${S.drill?"":grRv()+jqRv()}<div class="row"><button class="main" data-go="today">오늘의 학습 하러 가기</button>${!S.drill&&left?`<button data-a="more20">20개 더 하기</button>`:""}${w&&!S.drill?`<button data-go="drill">자주 틀리는 표현 ${w}개</button>`:""}</div></div></section>`}
   const c=cardOf(id),L=rLis(id),m=st.cards[id].m;
   return `<section class="sec"><div class="w"><h2>${S.r10?"오늘의 10분 복습":S.vr?"단어 복습":S.drill?"집중 복습":"남은 카드"} ${q.length}개</h2>${S.r10||S.vr||S.drill?"":grRv()+jqRv()}<div class="seg" role="group" aria-label="복습 방식">${rvBtns()}</div><p class="gd">${L?"소리를 듣고 뜻을 떠올린 다음 ‘뜻 확인’을 누르세요.":"한국어를 보고 일본어로 소리 내어 말한 다음 ‘일본어 확인’을 누르세요."}</p>${opts()}<div class="flash"><p class="note">${esc(c.l.ko)}${m?` · ${m}번 틀림`:""}</p>${id[0]==="w"&&(!L||S.show)?picOf(c.ja):""}${L?S.show?`<div>${jaBlock(c.ja)}</div><b>${esc(c.ko)}</b>`:`${S.rsee?`<div>${jaBlock(c.ja)}</div>`:`<b>소리를 듣고 뜻을 떠올리세요</b>`}`:`<b>${esc(c.ko)}</b>${S.show?`<div>${jaBlock(c.ja)}</div>`:""}`}${S.show&&st.opt.acc&&id[0]==="w"&&pitch(c.ja)?`<div class="ptr" lang="ja">${pitch(c.ja)}</div>`:""}${S.show&&id[0]==="w"?kjOf(c.ja,c.ko)+memOf(c.ja):""}${S.show?flBtn(id):""}</div>
-  ${S.show||L?`<div class="row"><button data-say="${esc(c.ja)}">${L?"다시 듣기":"듣기"}</button>${L&&!S.show&&!S.rsee?`<button data-a="rsee">글자 보기</button>`:""}</div>`:""}<p class="gd">‘다시’는 오늘 한 번 더 나옵니다. ‘${L?"알아들었어요":"떠올렸어요"}’는 1일, 3일, 7일, 14일, 30일로 간격이 한 단계씩 늘고, ‘쉬웠어요’는 두 단계 늘어납니다. 자주 틀린 카드는 한 단계씩만 늘어납니다.</p>${bar(S.show?`<button data-g="0">다시</button><button data-g="1" class="main">${L?"알아들었어요":"떠올렸어요"}</button><button data-g="2">쉬웠어요</button>`:`<button class="main" data-a="flip">${L?"뜻 확인":"일본어 확인"}</button>`)}</div></section>`};
+  ${S.show||L?`<div class="row"><button data-say="${esc(c.ja)}">${L?"다시 듣기":"듣기"}</button>${L&&!S.show&&!S.rsee?`<button data-a="rsee">글자 보기</button>`:""}</div>`:""}<p class="gd">‘다시’는 오늘 한 번 더 나옵니다. ‘${L?"알아들었어요":"떠올렸어요"}’는 1일, 3일, 7일, 14일, 30일, 60일, 120일로 간격이 한 단계씩 늘고, ‘쉬웠어요’는 두 단계 늘어납니다. 자주 틀린 카드는 한 단계씩만 늘어납니다.</p>${bar(S.show?`<button data-g="0">다시</button><button data-g="1" class="main">${L?"알아들었어요":"떠올렸어요"}</button><button data-g="2">쉬웠어요</button>`:`<button class="main" data-a="flip">${L?"뜻 확인":"일본어 확인"}</button>`)}</div></section>`};
 
 /* ---------- 주간 리포트 ---------- */
 const viewReport=()=>{const wk=(new Date().getDay()+6)%7,W=[..."월화수목금토일"],D=o=>W.map((_,i)=>st.days[dayKey(i-wk+o)]||day0()),A=d=>d.n+d.s+d.r+d.f,sum=(x,f)=>x.reduce((n,d)=>n+f(d),0);
@@ -1210,7 +1217,7 @@ const next=()=>{stopMic(true);if(sqTry())return;const l=lesson();today().n++;S.i
 // 골라 말하기 정답: 고른 문장을 끝까지 읽은 뒤 넘어간다. 소리가 안 나면 2초 뒤에 넘어가고, 다른 소리를 누르면 ‘다음’을 기다린다
 const pickOk=async()=>{const r=S.res={pk:1},t0=Date.now();draw();$(".turn [data-a=next]")?.focus({preventScroll:true});const p=speak(lesson().lines[S.i].ja,true),my=sq,w=await p;
   if(sq!==my)return;await nap(w?Math.max(0,2000-(Date.now()-t0)):500);if(sq===my&&S.view==="talk"&&S.mode==="pick"&&S.res===r)next()};
-const IV=[1,3,7,14,30];
+const IV=[1,3,7,14,30,60,120]; // 다시 나오는 간격(일). 잘 외운 것은 두 달, 넉 달 뒤에 나와 복습이 끝없이 쌓이지 않는다
 const grade=g=>{const id=S.card,c=st.cards[id];if(!c)return;const early=c.d>dayKey(); // 집중 복습에서 아직 날짜가 안 된 카드
   if(g===0){c.b=0;c.d=dayKey();c.m=(c.m||0)+1;S.again=S.again.filter(k=>k!==id);S.again.push(id);if(rList().every(k=>S.again.includes(k)))S.again=[id]}
   else{if(!early){c.b=Math.min(c.b+(c.m>2?1:g),IV.length);c.d=dayKey(IV[c.b-1]);today().q++}if(S.drill)S.drill=S.drill.filter(k=>k!==id)} // 세 번 넘게 틀린 카드는 간격을 천천히 늘린다
@@ -1488,7 +1495,9 @@ const wDue=()=>{const C=st.cards;return dueAll().filter(k=>k.startsWith("w:")).s
 const vLeft=()=>Math.min(wDue().length,Math.max(0,VR-(today().w||0)));
 const wWeak=()=>weak().filter(k=>k.startsWith("w:")).map(k=>k.slice(2));
 const vChk=()=>{const o=st.done["b:voc"];return !!o&&dayKey()===(d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`)(new Date(o.t))};
-const vPlan=()=>{const n=vToday().length,g=st.opt.vn,l=vLeft(),f=vFresh().length;return {n,g,l,f,rev:!l,nw:n>=g||!f,chk:vChk()}};
+// 오늘 할 복습이 하루 복습량(정하지 않았으면 60개)의 60%를 넘으면 새 단어를 절반으로 줄이고, 하루치를 넘으면 쉰다. 이미 한 복습도 세어 하루 동안 바뀌지 않게 한다
+const vLoad=()=>dueAll().length+today().q,vGoal=(L=vLoad())=>{const c=st.opt.lim||60,g=st.opt.vn;return L>c?0:L>c*.6?Math.min(g,Math.max(5,Math.floor(g/10)*5)):g};
+const vPlan=()=>{const n=vToday().length,L=vLoad(),g=vGoal(L),l=vLeft(),f=vFresh().length;return {n,g,L,l,f,rev:!l,nw:n>=g||!f,chk:vChk(),rest:!g&&!!f,cut:g<st.opt.vn&&!!f}};
 // 하던 묶음은 기기에 남겨 두어 도중에 닫아도 이어진다
 const VK="kaiwa-voc";const vOk=V=>V&&Array.isArray(V.k)&&V.k.length&&Array.isArray(V.q)&&V.i<V.q.length&&[...V.k,...V.q.map(x=>x.k)].every(k=>WMAP[k]);
 S.V=null;S.VM={};try{const v=JSON.parse(localStorage.getItem(VK));for(const m of ["new","weak","chk","ear"]){const V=v?.o?.[m];if(vOk(V)&&(m!=="chk"||V.d===dayKey()))S.VM[m]=V}S.V=S.VM[v?.c]||null}catch{}
@@ -1496,10 +1505,10 @@ S.V=null;S.VM={};try{const v=JSON.parse(localStorage.getItem(VK));for(const m of
 const vKeep=()=>{const V=S.V;if(V&&V.i<V.q.length)S.VM[V.m]=V;try{localStorage.setItem(VK,JSON.stringify({c:V?.m,o:S.VM},(k,v)=>k==="r"||k==="o"&&v?.at!=null||k==="see"||k==="show"?undefined:v))}catch{}};
 const vEnd=()=>{if(S.V)delete S.VM[S.V.m];S.V=null;vKeep()};
 const VP=[["see","보기"],["jk","뜻"],["li","듣기"],["kj","일본어"],["say","떠올리기"]];
-const vStart=(m,ks)=>{const V0=S.VM[m];if(!ks&&vOk(V0)&&(m!=="chk"||V0.d===dayKey())){S.V=V0;vKeep();go("voc");return}const n=vToday().length,k=ks||(m==="new"?vFresh().slice(0,n<st.opt.vn?Math.min(VN,st.opt.vn-n):VN):m==="weak"?wWeak().slice(0,VN):m==="ear"?mix(hdNow()).slice(0,HN):mix(vToday()).slice(0,20));
+const vStart=(m,ks)=>{const V0=S.VM[m];if(!ks&&vOk(V0)&&(m!=="chk"||V0.d===dayKey())){S.V=V0;vKeep();go("voc");return}const n=vToday().length,k=ks||(m==="new"?vFresh().slice(0,(g=>n<g?Math.min(VN,g-n):VN)(vGoal())):m==="weak"?wWeak().slice(0,VN):m==="ear"?mix(hdNow()).slice(0,HN):mix(vToday()).slice(0,20));
   if(!k.length)return;S.V={m,d:dayKey(),k,i:0,er:{},n:0,q:m==="chk"||m==="ear"?k.map((k,i)=>({k,t:(m==="ear"?["li","kj"]:["kj","li","say"])[i%(m==="ear"?2:3)]})):[...k.map(k=>({k,t:"see"})),...["jk","li","kj","say"].flatMap(t=>mix(k).map(k=>({k,t})))]};vKeep();go("voc")};
 const vNow=()=>S.V?.q[S.V.i];
-const vPrep=()=>{const V=S.V,x=vNow();if(x&&/jk|kj|li/.test(x.t)&&(!V.o||V.o.at!==V.i)){const w=WMAP[x.k];V.o={...wordQ(w.c,w,x.t),at:V.i}}};
+const vPrep=()=>{const V=S.V,x=vNow();if(x&&/jk|kj|li/.test(x.t)&&(!V.o||V.o.at!==V.i)){const w=WMAP[x.k];V.o={...wordQ(w.c,w,x.t,V.m==="chk"?Math.max(2,simLv(x.k)):0),at:V.i}}};
 const vPlay=()=>{const x=vNow();if(S.view!=="voc"||!x)return;if(x.t==="see"&&st.opt.auto||x.t==="li")speak(WMAP[x.k].ja,x.t!=="li").then(w=>{if(w&&w!=="stop"&&x.t==="li"&&vNow()===x&&S.V){S.V.see=true;draw()}})};
 const vNext=()=>{const V=S.V;hush();V.i++;V.r=null;V.see=V.show=false;today().n++;if(V.i>=V.q.length)vDone();else vKeep();save();draw();scrollTo(0,0);setTimeout(vPlay,200)};
 // 틀린 것은 네 문제 뒤에 다시 낸다
@@ -1512,22 +1521,22 @@ const vDone=()=>{const V=S.V;if(V.m==="ear"){PL.hd={t:Date.now(),k:hdNow().filte
 // 이미 아는 단어: 두 주 뒤에 한 번만 확인하고, 그 자리에 다음 새 단어를 넣는다
 const vKnow=()=>{const V=S.V,k=vNow().k,nx=vFresh().find(x=>!V.k.includes(x));st.cards["w:"+k]={b:3,d:dayKey(14),t:Date.now()};
   V.k=nx?V.k.map(x=>x===k?nx:x):V.k.filter(x=>x!==k);V.q=nx?V.q.map(x=>x.k===k?{...x,k:nx}:x):V.q.filter(x=>x.k!==k);V.o=null;if(!V.k.length||V.i>=V.q.length){vEnd();save();go("vocab");return}vKeep();save();draw();vPlay()};
-const vGo=()=>{if(S.V){go("voc");return}const p=vPlan();if(!p.rev)go("wrev");else if(!p.nw)vStart("new");else if(p.n&&!p.chk)vStart("chk");else if(p.f)vStart("new");else go("wrev")};
-const vSum=()=>{const p=vPlan();return S.V?`하던 것 ${S.V.i} / ${S.V.q.length}`:p.rev&&p.nw&&(p.chk||!p.n)?"오늘 목표 완료":`복습 ${p.l}개 · 새 단어 ${Math.min(p.n,p.g)}/${p.g}`};
+const vGo=()=>{if(S.V){go("voc");return}const p=vPlan();if(!p.rev)go("wrev");else if(!p.nw)vStart("new");else if(p.n&&!p.chk)vStart("chk");else if(p.rest)go("fun");else if(p.f)vStart("new");else go("wrev")};
+const vSum=()=>{const p=vPlan();return S.V?`하던 것 ${S.V.i} / ${S.V.q.length}`:p.rev&&p.nw&&(p.chk||!p.n)?"오늘 목표 완료":`복습 ${p.l}개 · ${p.rest?"새 단어 쉬는 날":`새 단어 ${Math.min(p.n,p.g)}/${p.g}`}`};
 const vBar=ks=>{const n=[0,0,0,0];for(const k of ks)n[vStg(k)]++;return {n,h:`<span class="vbar" aria-hidden="true">${[3,2,1].map(s=>n[s]?`<i class="v${s}" style="width:${100*n[s]/ks.length}%"></i>`:"").join("")}</span>`}};
 const viewVocab=()=>{const p=vPlan(),V=S.V,all=Object.keys(WMAP),A=vBar(all),b=vBook(),B=vWords(b),bk=vBar(B),wk=wWeak(),done=p.rev&&p.nw&&(p.chk||!p.n),T=S.vt||b[0]||"J",jn=S.jn||(b[0]==="J"?b[1]:"5");
-  const next=V?`하던 단어 이어서 (${V.i}/${V.q.length})`:!p.rev?`단어 복습 ${p.l}개`:!p.nw?`새 단어 ${Math.min(VN,p.g-p.n)}개 배우기`:p.n&&!p.chk?"오늘 단어 모아 확인":p.f?`새 단어 ${VN}개 더 배우기`:"단어 복습";
+  const next=V?`하던 단어 이어서 (${V.i}/${V.q.length})`:!p.rev?`단어 복습 ${p.l}개`:!p.nw?`새 단어 ${Math.min(VN,p.g-p.n)}개 배우기`:p.n&&!p.chk?"오늘 단어 모아 확인":p.rest?"단어 놀이 하기":p.f?`새 단어 ${VN}개 더 배우기`:"단어 복습";
   const cur=V?({new:1,chk:2}[V.m]??-1):!p.rev?0:!p.nw?1:p.n&&!p.chk?2:-1;
   const row=(i,ok,t,d,a)=>`<li class="${i===cur?"cur":""}"><button ${a} class="vst"><i class="no">${ok?"✓":i+1}</i><span><b>${t}</b><small>${d}</small></span></button></li>`;
   const bks=(T==="J"?[["J"+jn,`N${jn} 전체`],...Object.keys(JT).filter(t=>jWords(jn,t).length).map(t=>["J"+jn+t,JT[t]])]:T==="T"?VT.map((x,i)=>["T"+i,x[0]]):LEVELS.map((x,i)=>["L"+(i+1),x[0]]));
   return `<section class="sec"><div class="w"><h2>단어 암기</h2><div class="seg vmo" role="group" aria-label="공부하는 방법"><button data-vm="0" aria-pressed="${!PL.e}">화면 보며</button><button data-vm="1" aria-pressed="${!!PL.e}">이어폰으로 듣기</button></div>${hdBtn()}${PL.e?vEar():`<p class="note">${done?"오늘 목표를 마쳤습니다.":"위에서부터 차례로 하면 됩니다."}</p>
-  <ol class="vtd">${row(0,p.rev,"복습",p.l?`잊을 때가 된 단어 ${p.l}개`:"오늘 할 것을 마쳤습니다",p.l?'data-go="wrev"':"disabled")}${row(1,p.nw,"새 단어",p.f?`${p.n} / ${p.g}개 · ${esc(vName(b))}`:"이 묶음의 단어를 모두 시작했습니다",p.f?'data-a="vnew"':"disabled")}${row(2,p.chk&&p.n,"모아 확인",p.n?`오늘 배운 ${p.n}개를 섞어서`:"새 단어를 배운 뒤에 합니다",p.n?'data-a="vchk"':"disabled")}</ol>
-  <p class="gd">하루 순서입니다. 잊을 때가 된 단어를 먼저 떠올리고, 새 단어를 5개씩 배운 다음, 오늘 배운 것을 섞어서 한 번 더 확인합니다. 외운 단어는 1일, 3일, 7일, 14일, 30일 뒤에 다시 나옵니다. 복습은 하루 ${VR}개까지만 냅니다.</p>
+  <ol class="vtd">${row(0,p.rev,"복습",p.l?`잊을 때가 된 단어 ${p.l}개`:"오늘 할 것을 마쳤습니다",p.l?'data-go="wrev"':"disabled")}${row(1,p.nw,"새 단어",p.rest?`복습이 많아 오늘은 쉽니다${p.n?` · ${p.n}개 배움`:""}. 누르면 더 배웁니다`:p.f?`${p.n} / ${p.g}개 · ${p.cut?`복습이 많아 ${st.opt.vn}개에서 줄임`:esc(vName(b))}`:"이 묶음의 단어를 모두 시작했습니다",p.f?'data-a="vnew"':"disabled")}${row(2,p.chk&&p.n,"모아 확인",p.n?`오늘 배운 ${p.n}개를 섞어서`:"새 단어를 배운 뒤에 합니다",p.n?'data-a="vchk"':"disabled")}</ol>
+  <p class="gd">하루 순서입니다. 잊을 때가 된 단어를 먼저 떠올리고, 새 단어를 5개씩 배운 다음, 오늘 배운 것을 섞어서 한 번 더 확인합니다. 외운 단어는 1일, 3일, 7일, 14일, 30일, 60일, 120일 뒤에 다시 나옵니다. 복습은 하루 ${VR}개까지만 냅니다.</p>
   <div class="row"><button class="main vgo" data-a="vgo">${next}</button></div>
   <div class="lnk"><button class="ln" data-go="fun"><b>단어 놀이</b><span>게임 6가지</span></button><button class="ln" data-go="flash"><b>깜빡이</b><span>빠르게 번갈아 보기</span></button><button class="ln" data-a="vweak" ${wk.length?"":"disabled"}><b>틀린 단어</b><span>${wk.length?`${wk.length}개 다시 배우기`:"없음"}</span></button><button class="ln" data-go="pair"><b>헷갈리는 단어</b><span>${prN(PAIRS).ok?`${prN(PAIRS).ok} / ${PAIRS.length}묶음 익힘`:"비슷한 말 구별하기"}</span></button><button class="ln" data-go="words"><b>단어장</b><span>${all.length}개 찾아보기</span></button></div>`}
   <h3>내 단어</h3><div class="vsum"><p><b>${A.n[3]}</b>개 외움 <small>/ ${all.length}개</small></p>${A.h}<ul>${[3,2,1,0].map(s=>`<li><i class="v${s}"></i>${VS[s]} <b>${A.n[s]}</b></li>`).join("")}</ul></div>
   <p class="gd">‘배우는 중’은 배운 지 얼마 안 됐거나 틀린 단어, ‘익숙해짐’은 며칠 뒤에도 떠올린 단어, ‘외움’은 두 주 간격까지 통과한 단어입니다. 틀리면 ‘배우는 중’으로 돌아갑니다. 챕터에서 퀴즈로 배운 단어도 함께 셉니다.</p>
-  ${PL.e?"":`<h3>하루에 배울 새 단어</h3><div class="seg" role="group" aria-label="하루 새 단어 수">${[5,10,15,20].map(n=>`<button data-vn="${n}" aria-pressed="${p.g===n}">${n}개</button>`).join("")}</div><p class="gd">처음에는 5개나 10개를 권합니다. 배운 단어는 며칠 뒤 복습으로 다시 나오기 때문에, 많이 잡을수록 복습도 늘어납니다.</p>`}
+  ${PL.e?"":`<h3>하루에 배울 새 단어</h3><div class="seg" role="group" aria-label="하루 새 단어 수">${[5,10,15,20].map(n=>`<button data-vn="${n}" aria-pressed="${st.opt.vn===n}">${n}개</button>`).join("")}</div><p class="gd">처음에는 5개나 10개를 권합니다. 배운 단어는 며칠 뒤 복습으로 다시 나오기 때문에, 많이 잡을수록 복습도 늘어납니다. 그날 할 복습이 하루 복습량의 60%를 넘으면 새 단어를 줄이고, 하루치를 넘으면 쉽니다.</p>`}
   <h3>어떤 단어를 ${PL.e?"들을":"외울"}까요?</h3><button class="ten lvb" data-go="level"><b>실력 진단</b><span>${lvTxt()}</span></button><button class="vbk all1" data-vb="" aria-pressed="${!b}"><b>과정 순서대로</b><small>지금 배우는 단계부터 차례로</small></button>
   <div class="seg" role="group" aria-label="묶음 나누는 방법"><button data-vt="J" aria-pressed="${T==="J"}">JLPT</button><button data-vt="T" aria-pressed="${T==="T"}">주제별</button><button data-vt="L" aria-pressed="${T==="L"}">단계별</button></div>
   ${T==="J"?`<div class="seg" role="group" aria-label="JLPT 급수">${[..."54321"].map(n=>`<button data-jn="${n}" aria-pressed="${jn===n}">N${n}</button>`).join("")}</div><p class="note">N${jn} 단어 ${JW[jn].length}개</p><p class="gd">N5가 가장 쉽습니다. JLPT는 공식 단어 목록을 공개하지 않아서, 널리 쓰이는 공개 목록을 기준으로 나눴습니다. 실제 시험 범위와 조금 다를 수 있습니다.</p>${jn>2&&!PL.e?`<button class="ln" data-go="${grH(+jn)}"><b>N${jn} 문법</b><span>${grTxt(+jn)}</span></button>`:""}`:""}<div class="vbs">${bks.map(([k,n])=>{const w=vWords(k),x=vBar(w);return `<button class="vbk" data-vb="${k}" aria-pressed="${b===k}"><b>${esc(n)}</b><small>외움 ${x.n[3]} · 배움 ${w.length-x.n[0]} / ${w.length}</small>${x.h}</button>`}).join("")}</div>
@@ -1574,7 +1583,7 @@ const lvPass=()=>{const R=lvRes(),t=Date.now(),no=new Set(R.no||[]);let i=0;for(
 const lvZ=()=>Object.keys(st.cards).filter(k=>zNew(st.cards[k])),lvLeft=r=>lvUp(r).flatMap(n=>JW[n]).filter(k=>!st.cards["w:"+k]).length,lvUndo=()=>{const a=lvZ();for(const k of a)delete st.cards[k];save();return a.length};
 const lvTxt=()=>{const R=lvRes();return S.T?`하던 진단 이어서 (N${S.T.n} ${S.T.i}/${S.T.q.length})`:R?`지난 결과: N${lvRec(R.r)}부터 권함`:"약 5분, 시작할 급수 찾기"};
 const viewLevel=()=>{const T=S.T,R=lvRes(),head=(t,sub,p)=>`<section class="dh"><div class="w"><div class="r"><h2>${t}</h2><button data-go="vocab">${T?"그만하기":"닫기"}</button></div><p>${sub}</p><div class="tb"><i style="width:${p}%"></i></div></div></section>`;
-  if(T){const w=WMAP[T.q[T.i]];T.o||=wordQ(w.c,w,"jk");return `${head("실력 진단",`N${T.n} · ${T.i+1} / ${T.q.length}`,100*T.i/T.q.length)}<div class="w talk xb"><p class="note">뜻을 고르세요. 모르면 찍지 말고 ‘모르겠어요’를 누르세요.</p><div class="q">${ruby(w.ja)}</div><div class="pick">${T.o.o.map((o,i)=>`<button data-lv5="${i}">${esc(o)}</button>`).join("")}</div>${bar(`<button data-lv5="-1">모르겠어요</button>`)}<p class="gd">맞고 틀림은 끝난 뒤에 보여 줍니다. 도중에 그만두어도 이어서 할 수 있습니다.</p></div>`}
+  if(T){const w=WMAP[T.q[T.i]];T.o||=wordQ(w.c,w,"jk",3);return `${head("실력 진단",`N${T.n} · ${T.i+1} / ${T.q.length}`,100*T.i/T.q.length)}<div class="w talk xb"><p class="note">뜻을 고르세요. 모르면 찍지 말고 ‘모르겠어요’를 누르세요.</p><div class="q">${ruby(w.ja)}</div><div class="pick">${T.o.o.map((o,i)=>`<button data-lv5="${i}">${esc(o)}</button>`).join("")}</div>${bar(`<button data-lv5="-1">모르겠어요</button>`)}<p class="gd">맞고 틀림은 끝난 뒤에 보여 줍니다. 도중에 그만두어도 이어서 할 수 있습니다.</p></div>`}
   if(!R)return `${head("실력 진단","아는 단어를 한꺼번에 걸러 냅니다.",0)}<div class="w talk xb"><p class="cue">N5부터 급수마다 단어 ${LVN}개의 뜻을 묻습니다.</p><p class="note">${LVP}개 이상 맞히면 다음 급수로 올라가고, 그보다 적으면 거기서 끝납니다. 끝까지 올라가면 약 5분 걸립니다.</p><p class="gd">통과한 급수의 단어는 한 번에 ‘아는 단어’로 넘길 수 있습니다. 뽑아서 묻는 것이라 결과는 어림값입니다.</p>${bar(`<button class="main" data-a="lvgo">진단 시작</button>`)}</div>`;
   const r=R.r,up=lvUp(r),rec=lvRec(r),left=lvLeft(r),z=lvZ().length,all=up.length===5;
   return `${head("진단 결과",new Date(R.t).toLocaleDateString("ko-KR"),100)}<div class="w talk xb"><p class="cue">${all?"N1까지 통과했습니다.":`N${rec}부터 외우기를 권합니다.`}</p>
@@ -1624,7 +1633,7 @@ const grLv=v=>GRAMS.filter(g=>g.lv===v),grH=v=>v<5?"gram"+v:"gram",grHome=g=>grH
 const grTxt=v=>{const A=grLv(v),n=grCnt(A);return A.some(g=>grSt(g)>=0)?`${A.length}개 중 ${n}개 익힘`:`문형 ${A.length}개`};
 // 홈에서 열 급수: 마지막에 푼 급수. 다 익혔으면 다음 급수
 const grNow=()=>{const l=GRAMS.filter(g=>grSt(g)>=0).sort((a,b)=>st.done[grId(b)].t-st.done[grId(a)].t)[0];return !l?5:l.lv>3&&grLv(l.lv).every(grOk)?l.lv-1:l.lv};
-// 복습할 날: b는 잇따라 떠올린 날의 수, d는 다음에 풀 날(1·3·7·14·30일 뒤). 하루에 여러 번 맞혀도 한 번만 는다. 1.25까지의 기록에는 b와 d가 없어 n으로 어림한다
+// 복습할 날: b는 잇따라 떠올린 날의 수, d는 다음에 풀 날(1·3·7·14·30·60·120일 뒤). 하루에 여러 번 맞혀도 한 번만 는다. 1.25까지의 기록에는 b와 d가 없어 n으로 어림한다
 const grB=o=>o?.b??Math.min(o?.n||0,3),grD=g=>{const o=st.done[grId(g)];return o?o.d||dayKey(IV[Math.max(0,grB(o)-1)],o.t):null};
 const grSet=(g,ok)=>{const o=st.done[grId(g)],x={t:Date.now(),c:(o?.c||0)+1,n:ok?(o?.n||0)+1:0,b:grB(o),d:grD(g)};if(!ok){x.b=0;x.d=dayKey(1)}else if(!o||x.d<=dayKey()){x.b=Math.min(x.b+1,IV.length);x.d=dayKey(IV[x.b-1])}st.done[grId(g)]=x};
 const grDue=()=>GRAMS.map((g,i)=>[i,grD(g),grSt(g)]).filter(x=>x[1]&&x[1]<=dayKey()).sort((x,y)=>(x[2]>0)-(y[2]>0)||(x[1]<y[1]?-1:x[1]>y[1]?1:x[0]-y[0])).map(x=>x[0]);
@@ -1644,7 +1653,7 @@ const grForm=()=>all("동사 모양 표",`<p class="note">‘붙이는 법’에
 const viewGram=()=>{const L=S.gl||5,A=grLv(L),US=[...new Set(A.map(g=>g.u))],n=grCnt(A),go1=A.filter(g=>grSt(g)>=0&&!grOk(g)).length;let nx=GRAMS.findIndex(g=>g.lv===L&&grSt(g)<0);if(nx<0)nx=GRAMS.findIndex(g=>g.lv===L&&!grOk(g));const cu=nx<0?-1:GRAMS[nx].u;
   return `<section class="sec"><div class="w"><h2>JLPT 문법</h2><div class="seg mt" role="group" aria-label="급수">${[5,4,3].map(v=>`<button data-go="${grH(v)}" aria-pressed="${L===v}">N${v}</button>`).join("")}</div><p class="note">N${L} 문형 ${A.length}개를 ${US.length}단원으로 나눴습니다. 설명과 예문을 보고 빈칸 문제를 풉니다.</p><p class="gd">JLPT는 공식 문법 목록을 공개하지 않습니다. N${L} 교재에서 널리 다루는 문형을 골라 이 앱에서 새로 썼기 때문에 실제 시험 범위와 조금 다를 수 있습니다.</p>
   <div class="vsum"><p><b>${n}</b>개 익힘 <small>/ ${A.length}개</small></p><span class="vbar" aria-hidden="true"><i class="v3" style="width:${100*n/A.length}%"></i><i class="v1" style="width:${100*go1/A.length}%"></i></span></div>
-  <div class="row">${nx<0?"":`<button class="main vgo" data-go="gr-${nx}">${go1||n?"이어서":"처음부터"} 배우기</button>`}<button class="${nx<0?"main ":""}vgo" data-gq="m${L}">${GRQ}문제 섞어 풀기</button></div><p class="gd">한 문형에서 잇따라 ${GRN}번 맞히면 ‘익힘’이 됩니다. 배운 문형은 1일, 3일, 7일, 14일, 30일 뒤에 ‘문법 복습’으로 다시 나옵니다. 틀리면 다음 날 다시 나옵니다. 틀린 문장은 말하기 복습에도 들어갑니다.</p>${grRv()}${L>3?`<button class="ten" data-go="jt"><b>N${L} 모의시험</b><span>실력 확인</span></button>`:""}<button class="ten" data-gl="${L}"><b>예문 듣기</b><span>소리로만 ${A.length*2}문장</span></button><p class="gd">일본어, 한국어 뜻, 다시 일본어 순서로 들려줍니다. 듣는 방법은 홈의 ‘틀어 놓고 듣기’에서 바꿀 수 있습니다. 하던 곳부터 이어집니다. 듣기만 해서는 익힌 문형으로 세지 않습니다.</p>${grForm()}
+  <div class="row">${nx<0?"":`<button class="main vgo" data-go="gr-${nx}">${go1||n?"이어서":"처음부터"} 배우기</button>`}<button class="${nx<0?"main ":""}vgo" data-gq="m${L}">${GRQ}문제 섞어 풀기</button></div><p class="gd">한 문형에서 잇따라 ${GRN}번 맞히면 ‘익힘’이 됩니다. 배운 문형은 1일, 3일, 7일, 14일, 30일, 60일, 120일 뒤에 ‘문법 복습’으로 다시 나옵니다. 틀리면 다음 날 다시 나옵니다. 틀린 문장은 말하기 복습에도 들어갑니다.</p>${grRv()}${L>3?`<button class="ten" data-go="jt"><b>N${L} 모의시험</b><span>실력 확인</span></button>`:""}<button class="ten" data-gl="${L}"><b>예문 듣기</b><span>소리로만 ${A.length*2}문장</span></button><p class="gd">일본어, 한국어 뜻, 다시 일본어 순서로 들려줍니다. 듣는 방법은 홈의 ‘틀어 놓고 듣기’에서 바꿀 수 있습니다. 하던 곳부터 이어집니다. 듣기만 해서는 익힌 문형으로 세지 않습니다.</p>${grForm()}
   ${US.map(u=>{const t=GUN[u],a=GRAMS.map((g,i)=>[g,i]).filter(([g])=>g.u===u);return `<details class="all" ${u===cu?"open":""}><summary>${grNo(u)}. ${esc(t)} <small>${grCnt(a.map(x=>x[0]))} / ${a.length}</small></summary><div class="grl">${a.map(([g,i])=>`<button class="ln" data-go="gr-${i}"><b>${ruby(g.p)}<small>${esc(g.ko)}</small></b><span>${grSay(g)}</span></button>`).join("")}</div><div class="row"><button data-gq="u${u}">${a.length*GRN}문제 풀기</button><button data-gl="${L}:${u}">예문 ${a.length*2}개 듣기</button></div></details>`}).join("")}</div></section>`};
 const viewGram1=()=>{const i=S.gi,g=GRAMS[i],a=GRAMS.filter(x=>x.u===g.u);
   return `<section class="dh"><div class="w"><div class="r"><h2>N${g.lv} 문법</h2><button data-go="${S.gt?"ten":grHome(g)}">목록으로</button></div><p>${grNo(g.u)}. ${esc(GUN[g.u])} · ${a.indexOf(g)+1} / ${a.length} · ${grSay(g)}</p><div class="tb"><i style="width:${100*(a.indexOf(g)+1)/a.length}%"></i></div></div></section><div class="w talk xb"><div class="grh"><b>${ruby(g.p)}</b><p>${esc(g.ko)}</p></div>
